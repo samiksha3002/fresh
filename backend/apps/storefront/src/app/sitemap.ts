@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next"
 import { sdk } from "@lib/config"
+import { allPublishedBlogPosts } from "@lib/data/blog"
 
 export const revalidate = 3600
 
@@ -30,6 +31,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { cache: "force-cache", next: { revalidate } }
   )
   const urls = new Set<string>()
+  // Keep the existing commerce sitemap available during a journal API outage.
+  const blogPosts = await allPublishedBlogPosts().catch(() => [])
+  const blogModified = new Map<string, string>()
   const categories: Category[] = []
 
   for (let offset = 0; ; offset += PAGE_SIZE) {
@@ -69,6 +73,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     for (const country of countries) {
       urls.add(`${SITE_URL}/${country}`)
       urls.add(`${SITE_URL}/${country}/store`)
+      urls.add(`${SITE_URL}/${country}/blog`)
+      for (const post of blogPosts) {
+        const url = `${SITE_URL}/${country}/blog/${encodeURIComponent(post.slug)}`
+        urls.add(url)
+        blogModified.set(url, post.updated_at)
+      }
       for (const category of categories) {
         if (category.handle && category.is_active && !category.is_internal) {
           urls.add(`${SITE_URL}/${country}/categories/${encodeHandle(category.handle)}`)
@@ -97,5 +107,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
-  return Array.from(urls).sort().map((url) => ({ url }))
+  return Array.from(urls).sort().map((url) => ({ url, ...(blogModified.has(url) ? { lastModified: blogModified.get(url) } : {}) }))
 }

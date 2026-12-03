@@ -210,6 +210,11 @@ export default async function Footer() {
                 </LocalizedClientLink>
               </li>
               <li>
+                <LocalizedClientLink href="/blog" className={footerLinkClass}>
+                  Blog — The Kovea Edit
+                </LocalizedClientLink>
+              </li>
+              <li>
                 <LocalizedClientLink
                   href="/contact"
                   className={footerLinkClass}

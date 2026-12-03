@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "incremental": false
+  },
+  "include": [
+    "next-env.d.ts",
+    "src/lib/data/blog.ts",
+    "src/lib/util/blog*.ts",
+    "src/modules/blog/**/*.tsx",
+    "src/app/**/blog/**/*.tsx"
+  ],
+  "exclude": ["node_modules", ".next"]
+}
