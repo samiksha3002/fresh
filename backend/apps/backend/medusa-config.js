@@ -226,5 +226,10 @@ module.exports = defineConfig({
     {
       resolve: testimonialsModulePath,
     },
+    {
+      resolve: fs.existsSync(path.resolve(process.cwd(), ".medusa/server/src/modules/blog"))
+        ? path.resolve(process.cwd(), ".medusa/server/src/modules/blog")
+        : path.resolve(process.cwd(), "src/modules/blog"),
+    },
   ],
 })

@@ -28,14 +28,14 @@ export default async function Nav() {
             <div className="flex-1 basis-0 h-full flex items-center gap-6">
 
               {/* Mobile Menu */}
-              <div className="h-full flex items-center lg:hidden">
+              <div className="h-full flex items-center xl:hidden">
                 <Suspense fallback={null}>
                   <SideMenu regions={regions} />
                 </Suspense>
               </div>
 
               {/* Desktop Navigation */}
-              <div className="hidden lg:flex items-center gap-6 theme-text-muted font-medium">
+              <div className="hidden xl:flex items-center gap-4 2xl:gap-6 whitespace-nowrap theme-text-muted font-medium">
 
                 {/* Home */}
                 <LocalizedClientLink
@@ -311,6 +311,10 @@ export default async function Nav() {
                     </div>
                   </div>
                 </div>
+
+                <LocalizedClientLink href="/blog" className="hover:theme-text transition-colors">
+                  Blog
+                </LocalizedClientLink>
 
                 {/* About Us */}
                 <LocalizedClientLink

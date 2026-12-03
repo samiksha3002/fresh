@@ -1,7 +1,54 @@
-import { defineMiddlewares } from "@medusajs/framework/http"
+import { authenticate, defineMiddlewares, validateAndTransformBody, validateAndTransformQuery } from "@medusajs/framework/http"
+import { AdminBlogQuery, CreateBlogPost, EmptyBlogAction, PublicBlogQuery, UpdateBlogPost } from "./blog/validators"
+import { authenticateN8nBlogDraft } from "./integrations/n8n/blog-drafts/auth"
+import { CreateN8nBlogDraft, N8nBlogDraftQuery } from "./integrations/n8n/blog-drafts/validators"
 
 export default defineMiddlewares({
   routes: [
+    {
+      matcher: "/integrations/n8n/blog-drafts",
+      middlewares: [authenticateN8nBlogDraft],
+    },
+    {
+      matcher: "/integrations/n8n/blog-drafts",
+      method: "POST",
+      bodyParser: { sizeLimit: "1mb" },
+      middlewares: [validateAndTransformQuery(N8nBlogDraftQuery, {}), validateAndTransformBody(CreateN8nBlogDraft)],
+    },
+    {
+      matcher: "/admin/blog-posts*",
+      middlewares: [authenticate("user", ["session", "bearer", "api-key"])],
+    },
+    {
+      matcher: "/admin/blog-posts",
+      method: "POST",
+      middlewares: [validateAndTransformBody(CreateBlogPost)],
+    },
+    {
+      matcher: "/admin/blog-posts/:id",
+      method: "POST",
+      middlewares: [validateAndTransformBody(UpdateBlogPost)],
+    },
+    {
+      matcher: "/admin/blog-posts/:id/publish",
+      method: "POST",
+      middlewares: [validateAndTransformBody(EmptyBlogAction)],
+    },
+    {
+      matcher: "/admin/blog-posts/:id/unpublish",
+      method: "POST",
+      middlewares: [validateAndTransformBody(EmptyBlogAction)],
+    },
+    {
+      matcher: "/admin/blog-posts",
+      method: "GET",
+      middlewares: [validateAndTransformQuery(AdminBlogQuery, {})],
+    },
+    {
+      matcher: "/store/blog-posts",
+      method: "GET",
+      middlewares: [validateAndTransformQuery(PublicBlogQuery, {})],
+    },
     {
       matcher: "/store/carts/*",
 

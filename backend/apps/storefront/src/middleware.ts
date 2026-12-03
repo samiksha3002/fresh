@@ -88,6 +88,12 @@ function getCountryFromVercel(request: NextRequest) {
 export function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname
 
+  // Validate blog countries without changing existing commerce routing.
+  const blogCountry = /^\/([^/]+)\/blog(?:\/|$)/.exec(pathname)?.[1]
+  if (blogCountry && !SUPPORTED_COUNTRIES.has(blogCountry.toLowerCase())) {
+    return new NextResponse("Not Found", { status: 404 })
+  }
+
   /**
    * --------------------------------------------------------
    * 1. Static / internal requests

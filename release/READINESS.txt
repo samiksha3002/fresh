@@ -1,0 +1,138 @@
+BLOG-ONLY RELEASE FROM VERIFIED LIVE BASE
+Prepared 2026-12-03 (Asia/Calcutta). Controlled backend rollout plan ready for approval; no production execution authorized.
+
+Identity
+- Repository: samiksha3002/fresh
+- Base: 5083ab49bab1edb83f811505465ad8bbf1b376f4
+- Local branch: release/blog-live-5083ab4
+- Worktree: C:/Users/hp/fresh-blog-live-5083ab4
+- Render workspace: My Workspace (tea-db2hn6flk1mc73bfg250)
+- Render service: fresh (srv-db2k0sgm7kps73914qeg), Virginia
+- Backend: https://fresh-rmed.onrender.com
+- Live deployment: dep-dc3h7ds9v7es73b4tl7g; status live; commit matches base.
+- Render tracks perf-virginia; auto-deploy is disabled.
+
+Scope and compatibility
+- Blog module, two new migrations, authenticated admin management, draft-only
+  n8n integration, public published-only APIs, regional journal UI and tests.
+- Backend blog middleware added ahead of the original /store/carts/* handler.
+  Original cart handler retained. No broad store/admin timing rewrite.
+- Header conflict resolved by adding Blog before the existing About Us link.
+  Responsive header spacing accommodates the extra navigation entry.
+- canonical-url.ts included explicitly; existing commerce pages do not import it.
+- Base has no sitemap: new sitemap contains journal URLs only. No later-base
+  commerce sitemap, analytics, catalogue assets or product-page changes included.
+- Country routing is the live implementation with an additive blog-country guard.
+  Supported-country configuration and region-fetch behavior are unchanged.
+- Existing direct dependency versions retained. Blog Markdown and admin-test
+  dependencies added; lockfile was accepted by a clean frozen pnpm install.
+
+Validation
+- Clean isolated pnpm 9.15.9 frozen install passed (lifecycle scripts disabled).
+- Backend Node 22.12.0: 9 unit suites / 83 tests passed.
+- Admin: 3 suites / 34 tests passed. Cancellation test now explicitly awaits
+  React's async action; it verifies cancellation makes no API writes.
+- Backend tsc --noEmit --incremental false passed.
+- Storefront Node 24.15.0: 22 blog unit tests and focused blog typecheck passed.
+- Isolated actual Next production blog build and HTTP integration passed:
+  regional routes, pagination, unsafe Markdown, metadata/JSON-LD, unpublished
+  404/noindex, immediate unpublish, sitemap, outages and public-key-only reads.
+- Disposable loopback PostgreSQL test passed: both migration up scripts, real
+  Medusa model/service/workflow/auth middleware, concurrent retries, transaction
+  rollback, editor preservation, permanent idempotency reservations and no
+  authentication secrets in captured responses/logs. No production DB used.
+- Commerce regression: 122 protected files unchanged after Git's CRLF handling;
+  312 country/cookie/geo/path routing cases match live; original cart middleware
+  and existing direct dependency declarations match live.
+- Full backend/admin and storefront production builds passed (301 storefront
+  pages generated). Full storefront typecheck has exactly the same 24 errors as
+  untouched 5083ab4 with the same installed dependencies: no new diagnostics.
+  Full-app read-only smoke passed; no-cart checkout retains its expected 404,
+  and /gb/store retains the default-country redirect. See VALIDATION.json for
+  final results. Next's existing build config skips lint/TS, so separate checks
+  are recorded, and build success alone is not treated as type safety.
+- React review: server-only data reads and Markdown rendering; small client
+  cover component; stable list keys; labelled form fields; effect cleanup;
+  authenticated admin mutation routes; async action lock and cancellation checks.
+
+Production reads
+- Health and regions return 200. Three regions: US/USD, Australia/AUD, UK/GBP.
+- Product reads in each region return 200 and report 80 products. The sampled
+  product has USD calculated pricing but no AUD/GBP calculated price. This is
+  existing production data, not changed by this candidate; not proof that all
+  regional pricing/checkout works. See production-api-check.json.
+- Blog Store API returns 404 with the valid public key; backend-first rollout
+  is required. Local fixture results do not certify a deployed blog API.
+
+PRODUCTION DATABASE / BACKUP GATE: RECOVERY AND BLOG REHEARSAL PASS
+- Existing verified Supabase target reused over TLS with read-only source
+  queries. Fresh full custom archive created 2026-12-03; backup is outside Git
+  under C:/Users/hp/DatabaseBackups/kovea-touch/2026-12-03T12-04-17.567Z.
+- Snapshot-consistent pg_dump and source fingerprints; SHA-256, listing and full
+  decode pass. Isolated Supabase PostgreSQL 17.6 restore passes: all 188 table
+  row counts/content fingerprints, owners and effective ACLs match source.
+- Source event triggers require a documented restore-only bootstrap privilege
+  step. It was exercised only on the disconnected local target and reversed.
+  Global role passwords/memberships and external services/files are not in a
+  database dump. The source vault table currently has zero rows.
+- Both blog migrations pass on a separate restored clone. Required tables,
+  indexes and two local ledger entries verified; preexisting table data intact.
+- Redis six and feature-flag six migrations were reviewed and passed separately
+  on snapshot clones. Redis migrations rebuild indexes/PK and backfill data;
+  translation/RBAC add eight tables. Those operations are outside blog scope.
+- Runtime selection now confirmed from user production listing: Redis enabled;
+  translation and RBAC unset/default false; caching settings preserved. Exact
+  isolated blog SQL plan prepared; never use the broad migrator or forge the
+  alternate workflow-engine ledger entries.
+- Production post-check: 181 migrations, 147 public tables, 80 products and no
+  blog tables. No production migration, restore, data or role change occurred.
+- Local restore container and its disposable databases removed after checks;
+  the restricted backup files and reports remain. See backup-restore/READINESS.txt.
+
+Migration plan for later review; NOTHING EXECUTED IN PRODUCTION
+1. Preserve the verified production identity evidence and recheck it at release.
+2. Fresh local archive and isolated restore are now verified. Recheck backup age
+   and production identity at release; retain the exact recovery runbook. Provider
+   managed retention/PITR and external storage/service recovery are separate.
+3. Review pending core/custom migrations and link actions. Expected new blog
+   migrations are Migration20261202012749 and Migration20261202021125 only.
+   The first creates blog_post and live slug/status indexes. The second creates
+   blog_draft_request and a permanent unique key_hash index. Do not edit either
+   migration already applied elsewhere. First migration also drops an old named
+   slug constraint if present: inspect any preexisting blog schema before use.
+4. The earlier broad CLI proposal is superseded. Use only the guarded one-time
+   operator SQL in deployment-plan/blog-only.sql through its secure helper. It
+   contains exactly the two previously rehearsed payloads and their ledger rows,
+   with no unrelated modules, links, scripts or search actions. Full commands
+   and hashes are in deployment-plan/DEPLOYMENT.txt. Nothing was executed.
+5. Backend before storefront before enabling n8n. Check both tables/indexes,
+   draft/public/admin authorization and unchanged commerce after promotion.
+6. Roll back application code only if needed; retain additive blog data/receipts.
+   Down migrations DROP tables and are not a safe production rollback.
+
+Render configuration plan - READY FOR APPROVAL
+- Current root remains backend/apps/backend/. Native services can access parent
+  workspace files; earlier documentation claiming otherwise was incorrect.
+- Production NODE_VERSION unset; live .node-version pins 22.12.0. Proposed build
+  asserts that version, changes directory to backend, uses exact pnpm 9.15.9 with
+  the frozen workspace lock and explicit build dependencies, then builds backend.
+- Proposed start invokes the pinned CLI from compiled .medusa/server and retains
+  parent workspace dependencies; no second npm/runtime install or resolution.
+- Keep pre-deploy migration command empty; run the exact blog SQL once from the
+  operator connection after approval. Keep auto-deploy off and use the new
+  release commit SHA explicitly. No environment changes or root change required.
+- Redis remains enabled (REDIS_URL set, DISABLE_REDIS unset); translation/RBAC
+  remain off by default. CACHE_REDIS_URL and MEDUSA_FF_CACHING stay unchanged.
+  No linked environment groups, per production states supplied by user.
+- Current build/start were read back through Render and remain unchanged. The
+  proposed settings and exact future commands are in deployment-plan/DEPLOYMENT.txt.
+- No tests, build/install, backup, migration or deployment was repeated during
+  final planning. The prepared wrapper/guards were statically reviewed only;
+  the migration SQL payloads and recovery were already rehearsed previously.
+- Backend rollout plan ready for approval. Storefront and n8n promotion remain
+  separate phases after the backend API is healthy; preserve existing credentials.
+
+Browser visual signoff and authenticated cart/payment/order flows are not certified.
+
+No commit, push, deploy, production migration, data import, order or payment was
+performed. Build/check files and local disposable test databases are local only.
