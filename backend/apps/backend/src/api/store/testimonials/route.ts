@@ -44,7 +44,15 @@ export async function GET(
     )
 
   res.json({
-    testimonials,
+    testimonials: testimonials.map((testimonial: any) => ({
+      id: testimonial.id,
+      customer_name: testimonial.customer_name,
+      rating: testimonial.rating,
+      review: testimonial.review,
+      avatar: testimonial.avatar,
+      product_id: testimonial.product_id,
+      created_at: testimonial.created_at,
+    })),
   })
 }
 
