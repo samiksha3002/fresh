@@ -223,13 +223,6 @@ export default async function Nav() {
                       </LocalizedClientLink>
 
                       <LocalizedClientLink
-                        href="/store?concern=hair-loss-care"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Hair Loss/Care
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
                         href="/store?concern=kp-strawberry-legs"
                         className="hover:theme-text hover:translate-x-1 transition-transform"
                       >
