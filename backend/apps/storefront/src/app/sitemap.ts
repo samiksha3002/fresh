@@ -17,6 +17,7 @@ const supportedCountries = new Set(
     .split(",")
     .map((country) => country.trim().toLowerCase())
     .filter(Boolean)
+    .concat("gb")
 )
 
 // Category routing joins catch-all segments back into the stored handle.

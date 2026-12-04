@@ -27,6 +27,7 @@ const SUPPORTED_COUNTRIES = new Set(
     .split(",")
     .map((country) => country.trim().toLowerCase())
     .filter(Boolean)
+    .concat("gb")
 )
 
 /**

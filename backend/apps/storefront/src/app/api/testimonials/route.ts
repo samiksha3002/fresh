@@ -36,12 +36,27 @@ export async function GET() {
 
     const data = await response.json()
 
-    return NextResponse.json(data, {
-      status: response.status,
-    })
-  } catch (error) {
-    console.error("Testimonials proxy error:", error)
+    const headers = { "Cache-Control": "no-store" }
+    if (!response.ok || !Array.isArray(data?.testimonials)) {
+      return NextResponse.json(
+        { error: "Failed to load testimonials" },
+        { status: 502, headers }
+      )
+    }
 
+    // Keep this boundary safe even when an upstream backend returns full records.
+    const testimonials = data.testimonials.map((testimonial: any) => ({
+      id: testimonial.id,
+      customer_name: testimonial.customer_name,
+      rating: testimonial.rating,
+      review: testimonial.review,
+      avatar: testimonial.avatar,
+      product_id: testimonial.product_id,
+      created_at: testimonial.created_at,
+    }))
+
+    return NextResponse.json({ testimonials }, { headers })
+  } catch {
     return NextResponse.json(
       {
         error: "Failed to load testimonials",
