@@ -1,4 +1,10 @@
 
+type DetailTab = {
+  id: string
+  label: string
+  content: string
+}
+
 function parseProductDescription(description: string): DetailTab[] {
   const sections = new Map<string, string[]>()
   const headingPattern =

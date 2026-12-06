@@ -4,6 +4,7 @@ import LocalizedClientLink from "../localized-client-link"
 
 type InteractiveLinkProps = {
   href: string
+  className?: string
   children?: React.ReactNode
   onClick?: () => void
 }
