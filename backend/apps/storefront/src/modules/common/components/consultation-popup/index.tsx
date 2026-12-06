@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { usePathname } from "next/navigation"
 
 const CONSULTATION_EMAIL = "support@koveatouch.com"
 
@@ -15,6 +16,7 @@ My question is:
 Thank you.`
 
 export default function ConsultationPopup() {
+  const pathname = usePathname()
   const [isOpen, setIsOpen] = useState(false)
   const [showButton, setShowButton] = useState(false)
 
@@ -35,6 +37,8 @@ export default function ConsultationPopup() {
   }
 
   if (!showButton) return null
+
+  if (/^\/[a-z]{2}\/checkout(?:\/|$)/i.test(pathname)) return null
 
   return (
     <div className="fixed bottom-[92px] right-5 z-[99] sm:bottom-[98px] sm:right-6">

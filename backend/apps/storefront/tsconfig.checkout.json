@@ -1,0 +1,54 @@
+{
+  "compilerOptions": {
+    "target": "es5",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "allowJs": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "forceConsistentCasingInFileNames": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "node",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": false,
+    "baseUrl": "./src",
+    "paths": {
+      "@lib/*": [
+        "lib/*"
+      ],
+      "@modules/*": [
+        "modules/*"
+      ],
+      "@pages/*": [
+        "pages/*"
+      ]
+    },
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
+  },
+  "include": [
+    "src/lib/data/checkout.ts",
+    "src/lib/util/checkout.ts",
+    "src/modules/checkout/templates/checkout-form/index.tsx",
+    "src/modules/checkout/components/delivery/index.tsx",
+    "src/app/**/(checkout)/**/*.tsx",
+    "next-env.d.ts",
+    "src/modules/common/components/analytics-consent/index.tsx",
+    "src/modules/common/components/consultation-popup/index.tsx",
+    "src/modules/common/components/whatsapp-popup/index.tsx"
+  ],
+  "exclude": [
+    "node_modules",
+    ".next"
+  ]
+}

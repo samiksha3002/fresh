@@ -24,7 +24,7 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
     !cart.email ||
     (cart.shipping_methods?.length ?? 0) < 1
 
-  const paymentSession = cart.payment_collection?.payment_sessions?.[0]
+  const paymentSession = cart.payment_collection?.payment_sessions?.find(session => session.status === "pending")
 
   switch (true) {
     case isStripeLike(paymentSession?.provider_id):
@@ -78,8 +78,9 @@ const StripePaymentButton = ({
 
   const handlePayment = async () => {
     setSubmitting(true)
+    setErrorMessage(null)
 
-    if (!stripe || !elements || !card || !cart) {
+    if (!stripe || !elements || !card || !cart || !session?.data?.client_secret) {
       setSubmitting(false)
       return
     }
@@ -114,7 +115,7 @@ const StripePaymentButton = ({
             (pi && pi.status === "requires_capture") ||
             (pi && pi.status === "succeeded")
           ) {
-            onPaymentCompleted()
+            return onPaymentCompleted()
           }
 
           setErrorMessage(error.message || null)
@@ -123,12 +124,18 @@ const StripePaymentButton = ({
 
         if (
           (paymentIntent && paymentIntent.status === "requires_capture") ||
-          paymentIntent.status === "succeeded"
+          paymentIntent?.status === "succeeded"
         ) {
           return onPaymentCompleted()
         }
 
         return
+      })
+      .catch(() => {
+        setErrorMessage("We couldn't confirm your payment. Please try again.")
+      })
+      .finally(() => {
+        setSubmitting(false)
       })
   }
 

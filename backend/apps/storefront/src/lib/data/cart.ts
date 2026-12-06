@@ -16,6 +16,7 @@
   } from "./cookies"
 
   import { getRegion } from "./regions"
+import { CHECKOUT_COUNTRIES, countryPath, isCheckoutCountry } from "@lib/util/checkout"
   import { getLocale } from "@lib/data/locale-actions"
 
   /**
@@ -1008,69 +1009,23 @@
    * Updates the country code parameter and 
    * revalidates region/product caches.
    */
-  export async function updateRegion(
-    countryCode: string,
-    currentPath: string
-  ) {
-    const cartId =
-      await getCartId()
-
-    const region =
-      await getRegion(
-        countryCode
-      )
-
-    if (!region) {
-      throw new Error(
-        `Region not found for country code: ${countryCode}`
-      )
+  export async function updateRegion(countryCode: string, currentPath: string) {
+    if (!isCheckoutCountry(countryCode)) throw new Error("Shipping is available to US, GB and AU only.")
+    const region = await getRegion(countryCode)
+    if (!region || region.currency_code !== CHECKOUT_COUNTRIES[countryCode].currency) {
+      throw new Error("Country and currency configuration do not match.")
     }
-
-    /**
-     * Update cart region if cart exists.
-     */
+    const cartId = await getCartId()
     if (cartId) {
       await updateCart({
         region_id: region.id,
+        shipping_address: { country_code: countryCode, province: "", city: "", postal_code: "", address_1: "", address_2: "" },
       })
-
-      const cartCacheTag =
-        await getCacheTag(
-          "carts"
-        )
-
-      revalidateTag(
-        cartCacheTag
-      )
+      revalidateTag(await getCacheTag("fulfillment"))
     }
-
-    /**
-     * Revalidate region cache.
-     */
-    const regionCacheTag =
-      await getCacheTag(
-        "regions"
-      )
-
-    revalidateTag(
-      regionCacheTag
-    )
-
-    /**
-     * Revalidate products.
-     */
-    const productsCacheTag =
-      await getCacheTag(
-        "products"
-      )
-
-    revalidateTag(
-      productsCacheTag
-    )
-
-    redirect(
-      `/${countryCode}${currentPath}`
-    )
+    revalidateTag(await getCacheTag("regions"))
+    revalidateTag(await getCacheTag("products"))
+    redirect(countryPath(countryCode, currentPath))
   }
 
   /**

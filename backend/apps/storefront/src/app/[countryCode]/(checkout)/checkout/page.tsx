@@ -1,4 +1,6 @@
-import { retrieveCart } from "@lib/data/cart"
+import { synchronizeCheckoutCart } from "@lib/data/checkout"
+import { isCheckoutCountry } from "@lib/util/checkout"
+import { CheckoutState } from "@modules/checkout/components/checkout-state"
 import { retrieveCustomer } from "@lib/data/customer"
 import { cartEcommerceData } from "@lib/util/ecommerce"
 import EcommerceEvent from "@modules/common/components/ecommerce-event"
@@ -20,16 +22,18 @@ export default async function Checkout(props: {
   const params = await props.params
   const { countryCode } = params
 
-  const cart = await retrieveCart()
+  if (!isCheckoutCountry(countryCode)) return notFound()
+  const cart = await synchronizeCheckoutCart(countryCode)
 
   if (!cart) {
     return notFound()
   }
 
-  const customer = await retrieveCustomer()
+  const customer = await retrieveCustomer().catch(() => null)
 
   return (
-    <div className="grid grid-cols-1 small:grid-cols-[1fr_416px] content-container gap-x-40 py-12">
+    <CheckoutState>
+    <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-4 py-8 md:px-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16 lg:py-12">
       <EcommerceEvent
         name="begin_checkout"
         data={cartEcommerceData(cart)}
@@ -45,5 +49,6 @@ export default async function Checkout(props: {
 
       <CheckoutSummary cart={cart} />
     </div>
+    </CheckoutState>
   )
 }

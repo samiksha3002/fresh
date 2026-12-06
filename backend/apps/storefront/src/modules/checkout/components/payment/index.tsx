@@ -1,5 +1,6 @@
 "use client"
 
+import { useCheckoutState } from "../checkout-state"
 import { RadioGroup } from "@headlessui/react"
 import { isStripeLike, paymentInfoMap } from "@lib/constants"
 import { initiatePaymentSession } from "@lib/data/cart"
@@ -20,6 +21,7 @@ const Payment = ({
   cart: any
   availablePaymentMethods: any[]
 }) => {
+  const { ready, setPaymentBusy, setPaymentProvider } = useCheckoutState()
   const activeSession = cart.payment_collection?.payment_sessions?.find(
     (paymentSession: any) => paymentSession.status === "pending"
   )
@@ -36,17 +38,20 @@ const Payment = ({
   const router = useRouter()
   const pathname = usePathname()
 
-  const isOpen = searchParams.get("step") === "payment"
+  const isOpen = true
 
   const setPaymentMethod = async (method: string) => {
     setError(null)
     setSelectedPaymentMethod(method)
-    if (isStripeLike(method)) {
-      await initiatePaymentSession(cart, {
-        provider_id: method,
-      })
-    }
+    setPaymentProvider(method)
+    setPaymentBusy(true)
+    try {
+      if (isStripeLike(method)) await initiatePaymentSession(cart, { provider_id: method })
+    } catch { setError("Unable to initialize payment. Please try again.") }
+    finally { setPaymentBusy(false) }
   }
+
+  useEffect(() => { setPaymentProvider(selectedPaymentMethod) }, [selectedPaymentMethod, setPaymentProvider])
 
   const paidByGiftcard =
     cart?.gift_cards && cart?.gift_cards?.length > 0 && cart?.total === 0
@@ -72,6 +77,7 @@ const Payment = ({
 
   const handleSubmit = async () => {
     setIsLoading(true)
+    setPaymentBusy(true)
     try {
       const shouldInputCard =
         isStripeLike(selectedPaymentMethod) && !activeSession
@@ -97,6 +103,7 @@ const Payment = ({
       setError(err.message)
     } finally {
       setIsLoading(false)
+      setPaymentBusy(false)
     }
   }
 
@@ -106,11 +113,13 @@ const Payment = ({
 
   return (
     <div className="bg-white">
+      {!ready && <p className="mb-4 text-sm text-stone-600">Complete your delivery address and select a shipping method to enable payment.</p>}
+      <fieldset disabled={!ready} inert={!ready}>
       <div className="flex flex-row items-center justify-between mb-6">
         <Heading
           level="h2"
           className={clx(
-            "flex flex-row text-3xl-regular gap-x-2 items-baseline",
+            "flex flex-row text-2xl font-medium text-stone-900 gap-x-2 items-baseline",
             {
               "opacity-50 pointer-events-none select-none":
                 !isOpen && !paymentReady,
@@ -196,7 +205,7 @@ const Payment = ({
           >
             {!activeSession && isStripeLike(selectedPaymentMethod)
               ? " Enter card details"
-              : "Continue to review"}
+              : "Save payment details"}
           </Button>
         </div>
 
@@ -251,6 +260,7 @@ const Payment = ({
           ) : null}
         </div>
       </div>
+      </fieldset>
       <Divider className="mt-8" />
     </div>
   )

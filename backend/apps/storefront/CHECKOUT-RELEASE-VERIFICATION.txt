@@ -1,0 +1,38 @@
+Checkout release verification - 2026-12-06
+
+Local release candidate only. No push or deployment performed.
+This change preserves the blog, testimonial privacy, UK routing and navigation
+fixes already present in its parent commits.
+
+Single-page checkout supports US/USD, GB/GBP and AU/AUD, country-specific state
+and postal validation, address synchronization, current eligible shipping
+methods and server-calculated order totals. Regional payment methods are fetched
+without reusing a stale Manual-only cache. Stripe errors and cancellations
+release the submit button for retry.
+
+Isolated checkout_local + Stripe sandbox verification passed:
+- USD, GBP and AUD authorization/order amounts and shipping totals.
+- Decline and actual 3DS cancellation both created no order before retry;
+  replacement cards recovered on the same PaymentIntent with one order/payment.
+- Authentic signed webhook delivery created an order without client completion.
+- Exact signed HTTP replay: original raw body and Stripe signature retained only
+  in relay memory, then retransmitted unchanged. Both deliveries HTTP200;
+  signature age at replay 23.686 seconds. Test order #24 authorized GBP96.57,
+  Stripe requires_capture, livemode false. After 18 seconds, order, collection,
+  payment and session snapshots (including update timestamps) were identical;
+  global order/payment/capture counts unchanged. No duplicate order or payment.
+  Retained payload buffer was cleared after replay; no signature or key logged.
+- Invalid signatures did not produce payment/order processing.
+
+Validation: 28 storefront regression tests passed (checkout, Stripe recovery,
+UK routing and testimonial privacy); four backend shipping safety tests passed.
+git diff --check passed.
+
+Outstanding release gate: pnpm exec tsc --noEmit --project tsconfig.checkout.json
+fails on pre-existing unchanged components: line-item-price and
+line-item-unit-price optional amount types, and duplicate aspect-[4/5] property
+in products/components/thumbnail. No clean typecheck/build is claimed.
+
+No production settings, product prices, shipping IDs or live credentials are
+modified by this commit. Sandbox launchers, test fixtures, replay relay and
+private state are outside this release commit.

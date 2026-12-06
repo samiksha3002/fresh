@@ -1,12 +1,14 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { usePathname } from "next/navigation"
 
 const WHATSAPP_NUMBER = "918668782155"
 
 const MESSAGE = "Hi Kovea Touch, I need help choosing a product."
 
 export default function WhatsAppPopup() {
+  const pathname = usePathname()
   const [isOpen, setIsOpen] = useState(false)
   const [showPopup, setShowPopup] = useState(false)
 
@@ -25,6 +27,8 @@ export default function WhatsAppPopup() {
 
     window.open(url, "_blank", "noopener,noreferrer")
   }
+
+  if (/^\/[a-z]{2}\/checkout(?:\/|$)/i.test(pathname)) return null
 
   return (
     <div className="fixed bottom-6 right-6 z-[100]">
