@@ -32,7 +32,6 @@ const Thumbnail: React.FC<ThumbnailProps> = ({
         "transition-colors duration-300",
         className,
         {
-          "aspect-[4/5]": isFeatured,
           "aspect-[4/5]": !isFeatured && size !== "square",
           "aspect-square": size === "square",
           "w-[180px]": size === "small",
