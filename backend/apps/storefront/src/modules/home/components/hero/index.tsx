@@ -5,7 +5,20 @@ import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
-const heroSlides = [
+type HeroSlide = {
+  id: number
+  eyebrow: string
+  title: string[]
+  description: string
+  buttonText: string
+  buttonLink: string
+  before: string
+  after: string
+  duration?: string
+  concern?: string
+}
+
+const heroSlides: HeroSlide[] = [
   {
     id: 1,
     eyebrow: "THE KOVEA TOUCH RITUAL",

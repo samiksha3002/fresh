@@ -37,7 +37,7 @@ const ProductTemplate = ({
   countryCode,
   images = [],
 }: ProductTemplateProps) => {
-  const productImages =
+  const productImages: { id?: string; url: string }[] =
     images.length > 0
       ? images
       : product.images ||

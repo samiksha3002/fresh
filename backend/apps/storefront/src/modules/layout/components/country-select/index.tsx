@@ -16,9 +16,9 @@ import { updateRegion } from "@lib/data/cart"
 import { HttpTypes } from "@medusajs/types"
 
 type CountryOption = {
-  country: string
+  country: string | undefined
   region: string
-  label: string
+  label: string | undefined
 }
 
 type CountrySelectProps = {
@@ -57,7 +57,8 @@ const CountrySelect = ({ toggleState, regions }: CountrySelectProps) => {
     }
   }, [options, countryCode])
 
-  const handleChange = (option: CountryOption) => {
+  const handleChange = (option: CountryOption | undefined) => {
+    if (!option?.country) return
     updateRegion(option.country, currentPath)
     close()
   }
@@ -78,7 +79,6 @@ const CountrySelect = ({ toggleState, regions }: CountrySelectProps) => {
             <span>Shipping to:</span>
             {current && (
               <span className="txt-compact-small flex items-center gap-x-2">
-                {/* @ts-ignore */}
                 <ReactCountryFlag
                   svg
                   style={{
@@ -111,7 +111,6 @@ const CountrySelect = ({ toggleState, regions }: CountrySelectProps) => {
                     value={o}
                     className="py-2 hover:bg-gray-200 px-3 cursor-pointer flex items-center gap-x-2"
                   >
-                    {/* @ts-ignore */}
                     <ReactCountryFlag
                       svg
                       style={{
