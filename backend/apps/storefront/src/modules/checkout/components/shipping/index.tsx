@@ -17,11 +17,19 @@ import { useEffect, useState } from "react"
 const PICKUP_OPTION_ON = "__PICKUP_ON"
 const PICKUP_OPTION_OFF = "__PICKUP_OFF"
 
+type ShippingAddress = {
+  address_1?: string | null
+  address_2?: string | null
+  postal_code?: string | null
+  city?: string | null
+  country_code?: string | null
+}
+
 type ShippingOption = HttpTypes.StoreCartShippingOption & {
   service_zone?: {
     fulfillment_set?: {
       type?: string
-      location?: { address?: HttpTypes.StoreCartAddress | null } | null
+      location?: { address?: ShippingAddress | null } | null
     } | null
   } | null
 }
@@ -32,7 +40,7 @@ type ShippingProps = {
   countryCode: string
 }
 
-function formatAddress(address?: HttpTypes.StoreCartAddress | null) {
+function formatAddress(address?: ShippingAddress | null) {
   if (!address) {
     return ""
   }

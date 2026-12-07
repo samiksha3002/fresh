@@ -1,0 +1,12 @@
+const test = require("node:test")
+const assert = require("node:assert/strict")
+const fs = require("node:fs")
+const path = require("node:path")
+const root = path.resolve(__dirname, "../src")
+test("shipping copy makes no free-shipping or promotion promise", () => {
+  const banner = fs.readFileSync(path.join(root, "modules/layout/announcement-bar.tsx"), "utf8")
+  const layout = fs.readFileSync(path.join(root, "app/[countryCode]/(main)/layout.tsx"), "utf8")
+  assert.ok(banner.includes("Shipping charges are shown at checkout."))
+  assert.ok(!/free shipping|GLOW20/i.test(banner))
+  assert.ok(!layout.includes("FreeShippingPriceNudge") && !layout.includes("listCartOptions"))
+})

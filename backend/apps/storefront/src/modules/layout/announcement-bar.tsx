@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react"
 
 const ANNOUNCEMENTS = [
-  <>✨ Free shipping on all orders over $50 | Use code <span className="underline font-bold text-white">GLOW20</span> for 20% off</>,
+  <>Shipping charges are shown at checkout.</>,
   <>🌿 Formulated for sensitive skin | Dermatologist Approved</>,
   <>💫 New Arrivals: Shop the Advanced Anti-Aging Collection</>
 ]
