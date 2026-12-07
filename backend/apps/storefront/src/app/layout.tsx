@@ -27,9 +27,7 @@ export default function RootLayout(props: { children: React.ReactNode }) {
           {props.children}
         </main>
 
-        <ConsultationPopup />
-        <WhatsAppPopup />
-        <AnalyticsConsentBanner />
+
       </body>
     </html>
   )

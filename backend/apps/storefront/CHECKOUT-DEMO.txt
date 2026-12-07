@@ -1,0 +1,32 @@
+Read-only checkout client demonstration ? 2026-12-07
+
+Based on the preserved full checkout release 3bfe3a11ca28e5f6be202cc863682fa758214a1d.
+This is a separate branch. Do not promote this demo to the production domain.
+
+Routes: /us/checkout, /gb/checkout, /au/checkout.
+Other application routes redirect to the corresponding checkout demo.
+Deployment must retain Vercel Authentication / Standard Protection.
+Client access requires an authorized Vercel team member. No public bypass link
+or new credential is created by this branch.
+
+Safety is hardcoded, not controlled by a browser flag:
+- Middleware rejects every non-GET/HEAD request before server actions/API routes.
+- The Medusa SDK rejects non-GET/HEAD calls before contacting a backend.
+- Order completion and payment-session server actions throw immediately.
+- The payment wrapper performs no Stripe initialization.
+- The order button is disabled. No card inputs, PayPal or payment selection.
+- Contact/address/shipping interactions use component state and existing client
+  validation only, with no cart/address/inventory writes or browser persistence.
+- No analytics/consultation widgets mount from the demo root layout.
+- Noindex headers and metadata apply to checkout routes.
+
+Only fictional contact/address details should be used. Form state resets on
+navigation/refresh. Public product prices and four regional shipping amounts are
+snapshots stored in src/lib/demo/snapshot.json, captured using GET requests only.
+Totals are illustrative; the displayed zero tax is explicitly labelled. They are
+not live checkout calculations, and this preview does not authorize a purchase.
+
+The original full checkout and Stripe backend branches remain untouched.
+The backend need not be redeployed or configured for this demonstration.
+No Stripe credentials or database connection strings are needed in this branch.
+Existing project public catalog variables may be used only for build-time reads.

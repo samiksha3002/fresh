@@ -64,10 +64,21 @@ function AddressFields({ value, onChange, prefix, onCountryChange }: {
   </div>
 }
 
-export default function CheckoutDelivery({ cart, customer, countryCode }: {
-  cart: HttpTypes.StoreCart
+type DeliveryCart = Pick<HttpTypes.StoreCart, "email" | "shipping_address" | "billing_address" | "currency_code">
+export type DemoDeliveryActions = {
+  saveDelivery: (input: Parameters<typeof saveCheckoutDelivery>[0]) => Promise<{
+    shipping_options: Pick<HttpTypes.StoreCartShippingOption, "id" | "name" | "amount">[]
+    cart: { shipping_methods?: { shipping_option_id?: string }[] } | null
+  }>
+  selectShipping: (id: string) => Promise<unknown>
+  changeCountry: (country: CheckoutCountry) => Promise<unknown>
+}
+
+export default function CheckoutDelivery({ cart, customer, countryCode, demoActions }: {
+  cart: DeliveryCart
   customer: HttpTypes.StoreCustomer | null
   countryCode: string
+  demoActions?: DemoDeliveryActions
 }) {
   const router = useRouter()
   const pathname = usePathname()
@@ -78,7 +89,7 @@ export default function CheckoutDelivery({ cart, customer, countryCode }: {
   const [address, setAddress] = useState(() => initialAddress(cart.shipping_address, countryCode))
   const [billing, setBilling] = useState(() => initialAddress(cart.billing_address, cart.billing_address?.country_code || countryCode))
   const [sameBilling, setSameBilling] = useState(() => !cart.billing_address || !cart.shipping_address || compareAddresses(cart.shipping_address, cart.billing_address))
-  const [options, setOptions] = useState<HttpTypes.StoreCartShippingOption[]>([])
+  const [options, setOptions] = useState<Pick<HttpTypes.StoreCartShippingOption, "id" | "name" | "amount">[]>([])
   const [selected, setSelected] = useState("")
   const [savedKey, setSavedKey] = useState("")
   const [busy, setBusy] = useState(false)
@@ -104,7 +115,7 @@ export default function CheckoutDelivery({ cart, customer, countryCode }: {
       setBusy(true)
       setError("")
       try {
-        const result = await saveCheckoutDelivery(JSON.parse(key))
+        const result = await (demoActions?.saveDelivery ?? saveCheckoutDelivery)(JSON.parse(key))
         if (current !== sequence.current) return
         setOptions([...result.shipping_options].sort((a, b) => (a.amount ?? Infinity) - (b.amount ?? Infinity)))
         setSavedKey(key)
@@ -113,20 +124,20 @@ export default function CheckoutDelivery({ cart, customer, countryCode }: {
         if (key === initialKey.current && existing && result.shipping_options.some(option => option.id === existing)) {
           setSelected(existing)
         }
-        startTransition(() => router.refresh())
+        if (!demoActions) startTransition(() => router.refresh())
       } catch {
         if (current === sequence.current) setError("We couldn't save this address or load shipping methods. Please check your address and try again.")
       } finally { setBusy(false) }
     }, 700)
     return () => clearTimeout(timer)
-  }, [key, valid, router, setReady, attempt])
+  }, [key, valid, router, setReady, attempt, demoActions])
 
   const editAddress = (next: CheckoutAddress) => { setReady(false); setAddress(next) }
   const changeCountry = async (country: CheckoutCountry) => {
     setReady(false)
     setBusy(true)
     setError("")
-    try { await updateRegion(country, pathname) }
+    try { await (demoActions ? demoActions.changeCountry(country) : updateRegion(country, pathname)) }
     catch { setError("We couldn't change your country. Your cart items are still saved. Please try again."); setBusy(false) }
   }
   const choose = async (id: string) => {
@@ -134,9 +145,9 @@ export default function CheckoutDelivery({ cart, customer, countryCode }: {
     setBusy(true)
     setError("")
     try {
-      await selectCheckoutShipping(id)
+      await (demoActions?.selectShipping ?? selectCheckoutShipping)(id)
       setSelected(id)
-      startTransition(() => router.refresh())
+      if (!demoActions) startTransition(() => router.refresh())
     } catch { setSelected(""); setError("This method could not be selected. Please try again.") }
     finally { setBusy(false) }
   }

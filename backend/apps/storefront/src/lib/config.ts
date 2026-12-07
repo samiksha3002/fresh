@@ -20,6 +20,9 @@ sdk.client.fetch = async <T>(
   input: FetchInput,
   init?: FetchArgs
 ): Promise<T> => {
+  if (!["GET", "HEAD"].includes((init?.method ?? "GET").toUpperCase())) {
+    throw new Error("Read-only demonstration: backend writes are disabled.")
+  }
   const headers = init?.headers ?? {}
   let localeHeader: Record<string, string | null> | undefined
   try {

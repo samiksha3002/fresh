@@ -36,7 +36,7 @@ export default function CheckoutLayout({
       </div>
       <div className="relative" data-testid="checkout-container">{children}</div>
       <div className="py-4 w-full flex items-center justify-center">
-        <p className="text-xs text-stone-500">Kovea Touch | Secure checkout</p>
+        <p className="text-xs text-stone-500">Read-only client demonstration | No orders or payments</p>
       </div>
     </div>
   )

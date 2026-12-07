@@ -625,36 +625,12 @@ import { CHECKOUT_COUNTRIES, countryPath, isCheckoutCountry } from "@lib/util/ch
    * ============================================================
    */
   export async function initiatePaymentSession(
-    cart: HttpTypes.StoreCart,
-    data: HttpTypes.StoreInitializePaymentSession
-  ) {
-    const headers = {
-      ...(await getAuthHeaders()),
-    }
-
-    return sdk.store.payment
-      .initiatePaymentSession(
-        cart,
-        data,
-        {},
-        headers
-      )
-      .then(async (resp) => {
-        const cartCacheTag =
-          await getCacheTag("carts")
-
-        revalidateTag(cartCacheTag)
-
-        return resp
-      })
-      .catch(medusaError)
+    _cart: HttpTypes.StoreCart,
+    _data: HttpTypes.StoreInitializePaymentSession
+  ): Promise<never> {
+    throw new Error("Read-only demonstration: payments are disabled.")
   }
 
-  /**
-   * ============================================================
-   * APPLY PROMOTIONS
-   * ============================================================
-   */
   export async function applyPromotions(
     codes: string[]
   ) {
@@ -927,88 +903,10 @@ import { CHECKOUT_COUNTRIES, countryPath, isCheckoutCountry } from "@lib/util/ch
    * PLACE ORDER
    * ============================================================
    */
-  export async function placeOrder(
-    cartId?: string
-  ) {
-    const id =
-      cartId ||
-      (await getCartId())
-
-    if (!id) {
-      throw new Error(
-        "No existing cart found when placing order"
-      )
-    }
-
-    const headers = {
-      ...(await getAuthHeaders()),
-    }
-
-    const cartRes =
-      await sdk.store.cart
-        .complete(
-          id,
-          {},
-          headers
-        )
-        .then(async (cartRes) => {
-          const cartCacheTag =
-            await getCacheTag(
-              "carts"
-            )
-
-          revalidateTag(
-            cartCacheTag
-          )
-
-          return cartRes
-        })
-        .catch(medusaError)
-
-    /**
-     * ----------------------------------------------------------
-     * Order successfully created
-     * ----------------------------------------------------------
-     */
-    if (
-      cartRes?.type === "order"
-    ) {
-      const countryCode =
-        cartRes.order
-          .shipping_address
-          ?.country_code
-          ?.toLowerCase()
-
-      const orderCacheTag =
-        await getCacheTag(
-          "orders"
-        )
-
-      revalidateTag(
-        orderCacheTag
-      )
-
-      /**
-       * Remove cart cookie after successful order.
-       */
-      removeCartId()
-
-      redirect(
-        `/${countryCode}/order/${cartRes?.order.id}/confirmed`
-      )
-    }
-
-    return cartRes.cart
+  export async function placeOrder(_cartId?: string): Promise<never> {
+    throw new Error("Read-only demonstration: order submission is disabled.")
   }
 
-  /**
-   * ============================================================
-   * UPDATE REGION
-   * ============================================================
-   *
-   * Updates the country code parameter and 
-   * revalidates region/product caches.
-   */
   export async function updateRegion(countryCode: string, currentPath: string) {
     if (!isCheckoutCountry(countryCode)) throw new Error("Shipping is available to US, GB and AU only.")
     const region = await getRegion(countryCode)

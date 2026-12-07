@@ -1,0 +1,98 @@
+{
+  "captured_at": "2026-12-07T13:04:41.618Z",
+  "markets": {
+    "us": {
+      "currency": "usd",
+      "product": {
+        "title": "Ezanic Azelaic Acid",
+        "image": "https://res.cloudinary.com/ynbrnt7h/image/upload/v1792914151/Ezanic_Azelaic_Acid.png",
+        "unit_price": 21.98
+      },
+      "shipping": [
+        {
+          "id": "so_01M910C9JPWNE91MA2QBMTHX7Z",
+          "name": "ITPS - International Tracked Packet Service",
+          "amount": 21.51
+        },
+        {
+          "id": "so_01M910K5SVK1ZRRRGDTT8MXW1W",
+          "name": "EMS - Express Mail Service",
+          "amount": 32.27
+        },
+        {
+          "id": "so_01M910P1NE1AD8AXEHYS4WFVEX",
+          "name": "Aramex Shipping",
+          "amount": 50.55
+        },
+        {
+          "id": "so_01M910WJVTK8EH3XDQDYRH4E5D",
+          "name": "DHL Shipping",
+          "amount": 76.37
+        }
+      ],
+      "catalog_count": 80
+    },
+    "gb": {
+      "currency": "gbp",
+      "product": {
+        "title": "Ezanic Azelaic Acid",
+        "image": "https://res.cloudinary.com/ynbrnt7h/image/upload/v1792914151/Ezanic_Azelaic_Acid.png",
+        "unit_price": 16.93
+      },
+      "shipping": [
+        {
+          "id": "so_01M910C9JPWNE91MA2QBMTHX7Z",
+          "name": "ITPS - International Tracked Packet Service",
+          "amount": 16.57
+        },
+        {
+          "id": "so_01M910K5SVK1ZRRRGDTT8MXW1W",
+          "name": "EMS - Express Mail Service",
+          "amount": 24.86
+        },
+        {
+          "id": "so_01M910P1NE1AD8AXEHYS4WFVEX",
+          "name": "Aramex Shipping",
+          "amount": 38.94
+        },
+        {
+          "id": "so_01M910WJVTK8EH3XDQDYRH4E5D",
+          "name": "DHL Shipping",
+          "amount": 58.82
+        }
+      ],
+      "catalog_count": 80
+    },
+    "au": {
+      "currency": "aud",
+      "product": {
+        "title": "Ezanic Azelaic Acid",
+        "image": "https://res.cloudinary.com/ynbrnt7h/image/upload/v1792914151/Ezanic_Azelaic_Acid.png",
+        "unit_price": 33.22
+      },
+      "shipping": [
+        {
+          "id": "so_01M910C9JPWNE91MA2QBMTHX7Z",
+          "name": "ITPS - International Tracked Packet Service",
+          "amount": 32.51
+        },
+        {
+          "id": "so_01M910K5SVK1ZRRRGDTT8MXW1W",
+          "name": "EMS - Express Mail Service",
+          "amount": 48.77
+        },
+        {
+          "id": "so_01M910P1NE1AD8AXEHYS4WFVEX",
+          "name": "Aramex Shipping",
+          "amount": 76.4
+        },
+        {
+          "id": "so_01M910WJVTK8EH3XDQDYRH4E5D",
+          "name": "DHL Shipping",
+          "amount": 115.41
+        }
+      ],
+      "catalog_count": 80
+    }
+  }
+}
