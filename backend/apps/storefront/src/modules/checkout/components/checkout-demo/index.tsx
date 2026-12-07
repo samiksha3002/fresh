@@ -32,7 +32,7 @@ export default function CheckoutDemo({ countryCode }: { countryCode: CheckoutCou
   return <CheckoutState>
     <div className="mx-auto w-full max-w-6xl px-4 py-8 md:px-8">
       <aside className="mb-8 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950" role="status">
-        <strong>Client demonstration ? no purchasing.</strong> Use fictional details only. Form entries stay in this browser component and are discarded when you leave. No orders, payments or cart updates are sent. Stripe and PayPal are disabled.
+        <strong>Client demonstration: no purchasing.</strong> Use fictional details only. Form entries stay in this browser component and are discarded when you leave. No orders, payments or cart updates are sent. Stripe and PayPal are disabled.
       </aside>
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_380px] lg:gap-16">
         <div className="space-y-10">
@@ -47,7 +47,7 @@ export default function CheckoutDemo({ countryCode }: { countryCode: CheckoutCou
           <h2 className="mb-5 text-2xl font-medium">Order Summary</h2>
           <div className="mb-5 flex gap-4">
             {market.product.image && <img src={market.product.image} alt="" className="h-20 w-20 object-contain" />}
-            <div><p className="text-sm font-medium">{market.product.title}</p><p className="mt-2 text-sm text-stone-500">Quantity: 1 ? sample basket</p></div>
+            <div><p className="text-sm font-medium">{market.product.title}</p><p className="mt-2 text-sm text-stone-500">Quantity: 1 (sample basket)</p></div>
           </div>
           <CartTotals totals={{ currency_code: market.currency, item_subtotal: market.product.unit_price, shipping_subtotal: shipping, tax_total: 0, total: market.product.unit_price + shipping }} />
           <p className="mt-4 text-xs leading-5 text-stone-500">Read-only price and shipping snapshot: {snapshot.captured_at.slice(0, 10)}. Tax is illustrative (zero), not a live quotation. Refreshing resets the demonstration.</p>
