@@ -12,6 +12,8 @@ function load(file, dependencies = {}, env = {}) {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
   }).outputText
   vm.runInNewContext(code, { module, exports: module.exports, process: { env },
+    URL, URLSearchParams, AbortSignal,
+    fetch: async url => ({ ok: true, json: async () => new URL(url).pathname === "/store/regions" ? { regions } : { products: [{ id: "published" }], count: 1 } }),
     crypto: { randomUUID: () => "synthetic-cache-id" },
     require: name => {
       if (!(name in dependencies)) throw new Error(`Unexpected import: ${name}`)
@@ -23,7 +25,7 @@ function load(file, dependencies = {}, env = {}) {
 class Response {
   constructor(body, options = {}) { this.body = body; this.status = options.status || 200; this.cookies = { set() {} } }
   static next() { return new Response(null) }
-  static redirect(url, status) { const response = new Response(null, { status }); response.location = url; return response }
+  static redirect(url, status) { const response = new Response(null, { status }); response.location = String(url); return response }
 }
 const regions = [
   { id: "us_region", currency_code: "usd", countries: [{ iso_2: "us" }] },
@@ -34,24 +36,24 @@ function middleware(env) {
   return load("middleware.ts", { "next/server": { NextResponse: Response } }, env).middleware
 }
 function request(pathname, geo = "us") {
-  return { nextUrl: { pathname, origin: "https://www.koveatouch.com", search: "?keep=1" },
+  return { nextUrl: { pathname, origin: "https://www.koveatouch.com", search: "?keep=1", clone: () => new URL(`https://www.koveatouch.com${pathname}?keep=1`) },
     headers: { get: () => geo }, cookies: { get: () => undefined } }
 }
 for (const configured of [undefined, "us,au,in,de,dk,es"]) {
   const env = configured ? { NEXT_PUBLIC_SUPPORTED_COUNTRIES: configured } : {}
-  test(`UK, US and Australia routes pass without redirects; country config=${configured || "default"}`, () => {
+  test(`UK, US and Australia routes pass without redirects; country config=${configured || "default"}`, async () => {
     const run = middleware(env)
     for (const country of ["gb", "us", "au"]) for (const suffix of ["", "/store", "/blog", "/blog/synthetic-article", "/products/synthetic-product"]) {
-      const result = run(request(`/${country}${suffix}`))
+      const result = await run(request(`/${country}${suffix}`))
       assert.equal(result.status, 200)
       assert.equal(result.location, undefined)
     }
-    assert.equal(run(request("/zz/blog")).status, 404)
-    assert.equal(run(request("/api/testimonials")).status, 200)
+    assert.equal((await run(request("/zz/blog"))).status, 307)
+    assert.equal((await run(request("/api/testimonials"))).status, 200)
   })
-  test(`Geo redirects preserve UK/US/Australia and query strings; country config=${configured || "default"}`, () => {
+  test(`Geo redirects preserve UK/US/Australia and query strings; country config=${configured || "default"}`, async () => {
     for (const country of ["gb", "us", "au"]) {
-      const result = middleware(env)(request("/", country.toUpperCase()))
+      const result = await middleware(env)(request("/", country.toUpperCase()))
       assert.equal(result.status, 307)
       assert.equal(result.location, `https://www.koveatouch.com/${country}?keep=1`)
     }

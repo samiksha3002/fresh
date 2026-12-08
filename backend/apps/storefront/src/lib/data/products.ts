@@ -56,15 +56,20 @@ export const listProducts = async ({
     query: {
       limit,
       offset,
-      region_id: region.id,
       fields:
         "*variants.calculated_price,+variants.inventory_quantity,*variants.images,+metadata,+tags,",
       ...queryParams,
+      region_id: region.id,
     },
     headers,
-    next: { ...next, revalidate: 60 },
-    cache: "force-cache",
+    ...(queryParams?.handle
+      ? { cache: "no-store" as const }
+      : { next: { ...next, revalidate: 60 }, cache: "force-cache" as const }),
   })
+
+  if (!Array.isArray(products) || typeof count !== "number") {
+    throw new Error("Invalid Store API product response")
+  }
 
   const nextPage = count > offset + limit ? pageParam + 1 : null
 
