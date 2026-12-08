@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "env": {
+    "MEDUSA_BACKEND_URL": "https://fresh-rmed.onrender.com/__indexing_read_only_failure_probe__"
+  },
+  "build": {
+    "env": {
+      "MEDUSA_BACKEND_URL": "https://fresh-rmed.onrender.com"
+    }
+  }
+}
