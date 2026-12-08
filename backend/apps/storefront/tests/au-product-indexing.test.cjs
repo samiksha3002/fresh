@@ -87,7 +87,7 @@ test("region changes are observed without restarting; errors propagate instead o
     "@lib/config": { sdk: { client: { fetch: async (_url, options) => {
       calls.push(options)
       if (failed) throw Error("backend down")
-      return { regions: [{ id, countries: [{ iso_2: "au" }] }] }
+      return { regions: [{ id, countries: [{}, { iso_2: "au" }] }] }
     } } } },
     "@lib/util/medusa-error": { default: error => { throw error } },
     "./cookies": { getCacheOptions: async () => ({}) },

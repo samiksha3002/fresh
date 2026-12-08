@@ -35,6 +35,6 @@ export const getRegion = async (countryCode: string) => {
   const regions = await listRegions()
   const country = (countryCode || "us").toLowerCase()
   return regions.find((region) =>
-    region.countries?.some((entry) => entry.iso_2.toLowerCase() === country)
+    region.countries?.some((entry) => entry.iso_2?.toLowerCase() === country)
   ) ?? null
 }
