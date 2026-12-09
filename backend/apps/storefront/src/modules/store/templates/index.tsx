@@ -5,16 +5,23 @@ import RefinementList from "@modules/store/components/refinement-list"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 
 import PaginatedProducts from "./paginated-products"
+import type { CatalogPage } from "@lib/data/catalog-page"
+import { listIndexableCategories } from "@lib/data/regional-indexing"
+import { categoryPath } from "@lib/util/category-path"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
-const StoreTemplate = ({
+const StoreTemplate = async ({
   sortBy,
   page,
   countryCode,
+  listing,
 }: {
   sortBy?: SortOptions
   page?: string
   countryCode: string
+  listing?: CatalogPage
 }) => {
+  const categories = await listIndexableCategories()
   const pageNumber = page ? parseInt(page) : 1
   const sort = sortBy || "created_at"
 
@@ -28,11 +35,24 @@ const StoreTemplate = ({
         <div className="mb-8 text-2xl-semi">
           <h1 data-testid="store-page-title">All products</h1>
         </div>
+        <nav aria-label="Shop by category" className="mb-8">
+          <h2 className="mb-3 text-lg">Shop by category</h2>
+          <ul className="flex flex-wrap gap-3">
+            {categories.map(category => (
+              <li key={category.handle}>
+                <LocalizedClientLink href={categoryPath(category.handle)} className="text-sm underline">
+                  {category.name || category.handle}
+                </LocalizedClientLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
         <Suspense fallback={<SkeletonProductGrid />}>
           <PaginatedProducts
             sortBy={sort}
             page={pageNumber}
             countryCode={countryCode}
+            listing={listing}
           />
         </Suspense>
       </div>

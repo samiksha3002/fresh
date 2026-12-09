@@ -37,12 +37,15 @@ const normalize = (value = "") =>
   value.toLowerCase().replace(/[^a-z0-9]/g, "")
 
 const HomeCategories = async () => {
-  const categories = await listCategories({ limit: 100 })
+  const categories = await listCategories({
+    limit: 100, fields: "id,name,handle,is_active,is_internal",
+  })
 
   // Display only the six selected categories, in our preferred order.
   // Backend categories and product relationships remain unchanged.
   const selectedCategories = HOME_CATEGORY_ORDER.flatMap((item) => {
     const match = categories.find((category) => {
+      if (category.is_active !== true || category.is_internal !== false) return false
       const name = normalize(category.name)
       const handle = normalize(category.handle)
 

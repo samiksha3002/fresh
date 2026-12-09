@@ -25,7 +25,7 @@ const mock = http.createServer((req, res) => {
   if (outage && url.pathname.startsWith("/store/blog-posts")) { res.statusCode = 503; return send({ message: "PRIVATE_BACKEND_DIAGNOSTIC" }) }
   if (url.pathname === "/store/regions") return send({ regions: [{ id: "region", name: "Fixture region", currency_code: "usd", countries: [{ iso_2: "us" }, { iso_2: "au" }] }] })
   if (url.pathname === "/store/product-categories") return send({ product_categories: [], count: 0 })
-  if (url.pathname === "/store/products") return send({ products: [{ id: "p1", title: "Gentle Cleanser", handle: "gentle-cleanser", thumbnail: null, variants: [] }], count: 1 })
+  if (url.pathname === "/store/products") return send({ products: [{ id: "p1", title: "Gentle Cleanser", handle: "gentle-cleanser", status: "published", thumbnail: null, variants: [] }], count: 1 })
   if (url.pathname === "/store/blog-posts") {
     const published = rows.filter(post => post.status === "published")
     const offset = Number(url.searchParams.get("offset") || 0), limit = Number(url.searchParams.get("limit") || 12)
@@ -144,8 +144,8 @@ async function main() {
   assert.ok(!failed.html.includes("Our journal is taking shape"))
   assert.ok(!failed.html.includes("PRIVATE_BACKEND_DIAGNOSTIC"))
   const outageSitemap = await get("/sitemap.xml")
-  assert.equal(outageSitemap.status, 200)
-  assert.ok(outageSitemap.html.includes("/us/products/gentle-cleanser"))
+  assert.ok(outageSitemap.status >= 500)
+  assert.ok(!outageSitemap.html.includes("<urlset"))
   results.push("Empty collection and API outage behavior passed without exposing backend diagnostics")
   const blogCalls = requests.filter(request => request.path.startsWith("/store/blog-posts"))
   assert.ok(blogCalls.length)

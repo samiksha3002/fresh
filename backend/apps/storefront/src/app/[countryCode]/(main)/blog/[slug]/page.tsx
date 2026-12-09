@@ -1,3 +1,4 @@
+import { getRegionalCountries } from "@lib/data/regional-indexing"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { countryCode, slug } = await params
   const post = await retrieveBlogPost(slug)
   if (!post) notFound()
-  return blogArticleMetadata(post, countryCode)
+  return blogArticleMetadata(post, countryCode, await getRegionalCountries())
 }
 
 export default async function BlogArticlePage({ params }: Props) {

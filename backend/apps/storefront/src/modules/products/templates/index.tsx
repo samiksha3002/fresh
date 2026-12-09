@@ -5,6 +5,7 @@ import { memo, useState } from "react"
 import { HttpTypes } from "@medusajs/types"
 import dynamic from "next/dynamic"
 import ProductActions from "@modules/products/components/product-actions"
+import ProductTabs from "@modules/products/components/product-tabs"
 
 // Lazy-load reviews because they are below the main product content.
 const ProductReviews = dynamic(
@@ -12,15 +13,6 @@ const ProductReviews = dynamic(
   {
     ssr: false,
     loading: () => <p>Loading reviews...</p>,
-  }
-)
-
-// Lazy-load product tabs to reduce the initial JavaScript bundle.
-const ProductTabs = dynamic(
-  () => import("@modules/products/components/product-tabs"),
-  {
-    ssr: false,
-    loading: () => <p>Loading details...</p>,
   }
 )
 

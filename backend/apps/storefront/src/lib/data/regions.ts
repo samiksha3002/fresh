@@ -4,16 +4,18 @@ import { sdk } from "@lib/config"
 import medusaError from "@lib/util/medusa-error"
 import { HttpTypes } from "@medusajs/types"
 import { getCacheOptions } from "./cookies"
+import { cache } from "react"
 
-export const listRegions = async () => {
+export const listRegions = cache(async () => {
   return sdk.client
     .fetch<{ regions: HttpTypes.StoreRegion[] }>(`/store/regions`, {
       method: "GET",
       cache: "no-store",
+      signal: AbortSignal.timeout(10000),
     })
     // Preserve SDK failures and Next.js dynamic-render control flow unchanged.
     .then(({ regions }) => regions)
-}
+})
 
 export const retrieveRegion = async (id: string) => {
   const next = {

@@ -1,8 +1,12 @@
+import { regionalAlternates } from "@lib/util/regional-alternates"
+import { getCategoryCountries } from "@lib/data/regional-indexing"
+import { getCatalogPage } from "@lib/data/catalog-page"
 // Target path in your repo:
 // backend/apps/storefront/src/app/[countryCode]/(main)/categories/[...category]/page.tsx
 
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
+import { CanonicalSearchParams } from "@lib/util/canonical-url"
 
 import { getCategoryByHandle, listCategories } from "@lib/data/categories"
 import { listRegions } from "@lib/data/regions"
@@ -12,7 +16,7 @@ import { SortOptions } from "@modules/store/components/refinement-list/sort-prod
 
 type Props = {
   params: Promise<{ category: string[]; countryCode: string }>
-  searchParams: Promise<{
+  searchParams: Promise<CanonicalSearchParams & {
     sortBy?: SortOptions
     page?: string
   }>
@@ -38,7 +42,7 @@ export async function generateStaticParams() {
       ?.map((countryCode: string | undefined) =>
         categoryHandles.map((handle: any) => ({
           countryCode,
-          category: [handle],
+          category: handle.split("/"),
         }))
       )
       .flat()
@@ -60,22 +64,28 @@ export async function generateStaticParams() {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params
-  try {
-    const productCategory = await getCategoryByHandle(params.category)
+  const searchParams = await props.searchParams
+  const productCategory = await getCategoryByHandle(params.category)
+  if (!productCategory) notFound()
 
-    const title = productCategory.name + " | Medusa Store"
+  const [countries] = await Promise.all([
+    getCategoryCountries(productCategory.handle),
+    getCatalogPage(params.countryCode, searchParams.page, searchParams.sortBy, productCategory.id),
+  ])
+  if (!countries.includes(params.countryCode)) notFound()
 
-    const description = productCategory.description ?? `${title} category.`
+  const title = productCategory.name + " | Kovea Touch"
 
-    return {
-      title: `${title} | Medusa Store`,
-      description,
-      alternates: {
-        canonical: `${params.category.join("/")}`,
-      },
-    }
-  } catch (error) {
-    notFound()
+  const description = productCategory.description ?? `${title} category.`
+
+  return {
+    title,
+    description,
+    alternates: regionalAlternates({
+        countryCode: params.countryCode,
+        segments: ["categories", ...productCategory.handle.split("/")],
+        searchParams,
+      }, countries),
   }
 }
 
@@ -90,12 +100,15 @@ export default async function CategoryPage(props: Props) {
     notFound()
   }
 
+  const listing = await getCatalogPage(params.countryCode, page, sortBy, productCategory.id)
+
   return (
     <CategoryTemplate
       category={productCategory}
       sortBy={sortBy}
       page={page}
       countryCode={params.countryCode}
+      listing={listing}
     />
   )
 }

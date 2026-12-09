@@ -73,7 +73,7 @@ export default async function Nav() {
 
   <div className="bg-white border border-gray-200 shadow-xl p-4 flex flex-col gap-3 text-gray-700 font-normal rounded-b-md max-h-[70vh] overflow-y-auto">
                       <LocalizedClientLink
-                        href="/store?category=all-skincare"
+                        href="/store"
                         className="hover:theme-text hover:translate-x-1 transition-transform"
                       >
                         All Skincare
@@ -108,7 +108,7 @@ export default async function Nav() {
                       </LocalizedClientLink>
 
                       <LocalizedClientLink
-                        href="/store?category=hair-care"
+                        href="/categories/hair-loss/care"
                         className="hover:theme-text hover:translate-x-1 transition-transform"
                       >
                         Hair Care
@@ -188,112 +188,112 @@ export default async function Nav() {
 <div className="bg-white border border-gray-200 shadow-xl p-4 flex flex-col gap-3 text-gray-700 font-normal rounded-b-md max-h-[70vh] overflow-y-auto">
 
                       <LocalizedClientLink
-                        href="/store?concern=acne-texture"
+                        href="/categories/acne"
                         className="hover:theme-text hover:translate-x-1 transition-transform"
                       >
                         Acne/Texture
                       </LocalizedClientLink>
 
                       <LocalizedClientLink
-                        href="/store?concern=aging"
+                        href="/categories/aging"
                         className="hover:theme-text hover:translate-x-1 transition-transform"
                       >
                         Aging
                       </LocalizedClientLink>
 
                       <LocalizedClientLink
-                        href="/store?concern=body-pigmentation"
+                        href="/categories/body-pigmentation"
                         className="hover:theme-text hover:translate-x-1 transition-transform"
                       >
                         Body Pigmentation
                       </LocalizedClientLink>
 
                       <LocalizedClientLink
-                        href="/store?concern=dark-knees-elbows"
+                        href="/categories/dark-knees-%26-elbows"
                         className="hover:theme-text hover:translate-x-1 transition-transform"
                       >
                         Dark Knees & Elbows
                       </LocalizedClientLink>
 
                       <LocalizedClientLink
-                        href="/store?concern=dark-underarms-dark-neck"
+                        href="/categories/dark-underarms-%26-dark-neck"
                         className="hover:theme-text hover:translate-x-1 transition-transform"
                       >
                         Dark Underarms & Dark Neck
                       </LocalizedClientLink>
 
                       <LocalizedClientLink
-                        href="/store?concern=kp-strawberry-legs"
+                        href="/categories/kp-%26-strawberry-legs"
                         className="hover:theme-text hover:translate-x-1 transition-transform"
                       >
                         KP & Strawberry Legs
                       </LocalizedClientLink>
 
                       <LocalizedClientLink
-                        href="/store?concern=large-pores-texture"
+                        href="/categories/large-pores/texture"
                         className="hover:theme-text hover:translate-x-1 transition-transform"
                       >
                         Large Pores/Texture
                       </LocalizedClientLink>
 
                       <LocalizedClientLink
-                        href="/store?concern=lip-eye-care"
+                        href="/categories/lip-%26-eye-care"
                         className="hover:theme-text hover:translate-x-1 transition-transform"
                       >
                         Lip & Eye Care
                       </LocalizedClientLink>
 
                       <LocalizedClientLink
-                        href="/store?concern=mild-moderate-pigmentation"
+                        href="/categories/mild---moderate-pigmentation"
                         className="hover:theme-text hover:translate-x-1 transition-transform"
                       >
                         Mild - Moderate Pigmentation
                       </LocalizedClientLink>
 
                       <LocalizedClientLink
-                        href="/store?concern=oily-skin"
+                        href="/categories/oily-skin"
                         className="hover:theme-text hover:translate-x-1 transition-transform"
                       >
                         Oily Skin
                       </LocalizedClientLink>
 
                       <LocalizedClientLink
-                        href="/store?concern=pregnancy-safe"
+                        href="/categories/pregnancy-safe"
                         className="hover:theme-text hover:translate-x-1 transition-transform"
                       >
                         Pregnancy Safe
                       </LocalizedClientLink>
 
                       <LocalizedClientLink
-                        href="/store?concern=scar-treatment"
+                        href="/categories/scar-treatment"
                         className="hover:theme-text hover:translate-x-1 transition-transform"
                       >
                         Scar Treatment
                       </LocalizedClientLink>
 
                       <LocalizedClientLink
-                        href="/store?concern=sensitive-skin-barrier-repair-dry-skin"
+                        href="/categories/sensitive-skin/barrier-repair/dry-skin"
                         className="hover:theme-text hover:translate-x-1 transition-transform"
                       >
                         Sensitive Skin/Barrier Repair/Dry Skin
                       </LocalizedClientLink>
 
                       <LocalizedClientLink
-                        href="/store?concern=skintags-razor-bumps"
+                        href="/categories/skintags/razor-bumps"
                         className="hover:theme-text hover:translate-x-1 transition-transform"
                       >
                         Skintags/Razor Bumps
                       </LocalizedClientLink>
 
                       <LocalizedClientLink
-                        href="/store?concern=stubborn-pigmentation"
+                        href="/categories/stubborn-pigmentation"
                         className="hover:theme-text hover:translate-x-1 transition-transform"
                       >
                         Stubborn Pigmentation
                       </LocalizedClientLink>
 
                       <LocalizedClientLink
-                        href="/store?concern=tinea-versicolor-dandruff-hibiclens"
+                        href="/categories/tinea-versicolor/dandruff/hibiclens"
                         className="hover:theme-text hover:translate-x-1 transition-transform"
                       >
                         Tinea Versicolor/Dandruff/Hibiclens
@@ -304,7 +304,7 @@ export default async function Nav() {
                 </div>
 {/* Hair */}
 <LocalizedClientLink
-  href="/store?category=hair-care"
+  href="/categories/hair-loss/care"
   className="hover:theme-text transition-colors"
 >
   Hair Care

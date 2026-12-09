@@ -24,7 +24,7 @@ function fixture({ fetcher, products, overrides = {} } = {}) {
     "server-only": {},
     "@lib/config": { sdk: { client: { fetch: async (url, options) => {
       calls.push({ url, options })
-      return fetcher ? fetcher(url, options) : url === "/store/blog-posts" ? { blog_posts: [article()], count: 1 } : { blog_post: article() }
+      return fetcher ? fetcher(url, options) : url === "/store/regions" ? { regions: [{ id: "region", countries: [{ iso_2: "us" }, { iso_2: "gb" }, { iso_2: "au" }] }] } : url === "/store/blog-posts" ? { blog_posts: [article()], count: 1 } : { blog_post: article() }
     } } } },
     "@lib/data/products": { listProducts: async input => { productCalls.push(input); if (products instanceof Error) throw products; return { response: { products: products || [] } } } },
     "next/navigation": { notFound: () => { throw Error("NEXT_NOT_FOUND") }, useParams: () => ({ countryCode: "au" }), unstable_rethrow: error => { if (error?.digest === "DYNAMIC_SERVER_USAGE") throw error } },
@@ -164,7 +164,7 @@ test("metadata and BlogPosting use country canonicals, editorial SEO, image alt 
 })
 
 test("listing rendering, pagination, empty states and canonical pages use country paths", async () => {
-  const f = fixture({ fetcher: () => ({ blog_posts: [article()], count: 25 }) }), page = f.load(routeRoot + "(index)/page.tsx")
+  const f = fixture({ fetcher: url => url === "/store/regions" ? { regions: [{ id: "region", countries: [{ iso_2: "us" }, { iso_2: "gb" }, { iso_2: "au" }] }] } : ({ blog_posts: [article()], count: 25 }) }), page = f.load(routeRoot + "(index)/page.tsx")
   const props = { params: Promise.resolve({ countryCode: "au" }), searchParams: Promise.resolve({ page: "2" }) }
   const metadata = await page.generateMetadata(props)
   assert.equal(metadata.alternates.canonical, "https://www.koveatouch.com/au/blog?page=2")
@@ -212,7 +212,7 @@ test("sitemap adds every published slug only for supported region countries and 
     if (url === "/store/regions") return { regions: [{ id: "region", countries: [{ iso_2: "us" }, { iso_2: "au" }, { iso_2: "zz" }] }] }
     if (url === "/store/blog-posts") return { blog_posts: [article()], count: 1 }
     if (url === "/store/product-categories") return { product_categories: [{ handle: "skin/care", is_active: true, is_internal: false }], count: 1 }
-    if (url === "/store/products") return { products: [{ handle: "cream" }], count: 1 }
+    if (url === "/store/products") return { products: [{ handle: "cream", status: "published" }], count: 1 }
     throw Error(`Unexpected API ${url}`)
   } })
   const rows = await f.load("app/sitemap.ts").default(), urls = rows.map(row => row.url)
@@ -228,12 +228,10 @@ test("sitemap adds every published slug only for supported region countries and 
     if (url === "/store/regions") return { regions: [{ id: "region", countries: [{ iso_2: "us" }] }] }
     if (url === "/store/blog-posts") throw Error("offline")
     if (url === "/store/product-categories") return { product_categories: [], count: 0 }
-    if (url === "/store/products") return { products: [{ handle: "cream" }], count: 1 }
+    if (url === "/store/products") return { products: [{ handle: "cream", status: "published" }], count: 1 }
     throw Error(`Unexpected API ${url}`)
   } })
-  const outageUrls = (await outage.load("app/sitemap.ts").default()).map(row => row.url)
-  assert.ok(outageUrls.includes("https://www.koveatouch.com/us/products/cream"))
-  assert.ok(!outageUrls.includes(`https://www.koveatouch.com/us/blog/${article().slug}`))
+  await assert.rejects(() => outage.load("app/sitemap.ts").default(), /offline|unavailable/i)
 })
 
 test("loading, error, not-found and header/footer/mobile Blog navigation are present", () => {

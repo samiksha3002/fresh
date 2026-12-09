@@ -8,17 +8,20 @@ import { SortOptions } from "@modules/store/components/refinement-list/sort-prod
 import PaginatedProducts from "@modules/store/templates/paginated-products"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { HttpTypes } from "@medusajs/types"
+import type { CatalogPage } from "@lib/data/catalog-page"
 
 export default function CategoryTemplate({
   category,
   sortBy,
   page,
   countryCode,
+  listing,
 }: {
   category: HttpTypes.StoreProductCategory
   sortBy?: SortOptions
   page?: string
   countryCode: string
+  listing?: CatalogPage
 }) {
   const pageNumber = page ? parseInt(page) : 1
   const sort = sortBy || "created_at"
@@ -77,6 +80,12 @@ export default function CategoryTemplate({
               {category.description}
             </p>
           )}
+          {listing?.count === 0 && (
+            <p className="mt-4 text-sm text-zinc-600">
+              No products are currently available in this collection.{" "}
+              <LocalizedClientLink href="/store" className="underline">Browse all products</LocalizedClientLink>
+            </p>
+          )}
         </div>
 
         {/* Sub-categories List (if any) */}
@@ -111,6 +120,7 @@ export default function CategoryTemplate({
             page={pageNumber}
             categoryId={category.id}
             countryCode={countryCode}
+            listing={listing}
           />
         </Suspense>
       </div>

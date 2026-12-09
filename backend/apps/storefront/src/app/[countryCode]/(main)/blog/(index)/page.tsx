@@ -1,9 +1,10 @@
+import { regionalAlternates } from "@lib/util/regional-alternates"
+import { getRegionalCountries } from "@lib/data/regional-indexing"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { listBlogPosts } from "@lib/data/blog"
 import { BLOG_PAGE_SIZE, blogPageNumber } from "@lib/util/blog"
-import { buildCanonicalUrl } from "@lib/util/canonical-url"
 import ArticleCard from "@modules/blog/components/article-card"
 import BlogShopNote from "@modules/blog/components/shop-note"
 
@@ -20,10 +21,11 @@ async function articles(rawPage?: string | string[]) {
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { countryCode } = await params
   const { page } = await articles((await searchParams).page)
-  const url = buildCanonicalUrl({ countryCode, segments: ["blog"], searchParams: page > 1 ? { page: String(page) } : {} })
+  const alternates = regionalAlternates({ countryCode, segments: ["blog"], searchParams: page > 1 ? { page: String(page) } : {} }, await getRegionalCountries())
+  const url = alternates.canonical
   const title = `The Kovea Edit${page > 1 ? ` — Page ${page}` : ""} | Skincare Journal | Kovea Touch`
   const description = "Thoughtful skincare stories, everyday rituals and a closer look at the ingredients in your routine. Explore the Kovea Touch journal."
-  return { title, description, alternates: { canonical: url },
+  return { title, description, alternates,
     openGraph: { type: "website", siteName: "Kovea Touch", title, description, url },
     twitter: { card: "summary", title, description },
   }

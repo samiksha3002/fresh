@@ -3,6 +3,7 @@
 import { useRef } from "react"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { HttpTypes } from "@medusajs/types"
+import { categoryPath } from "@lib/util/category-path"
 
 type Props = {
   categories: HttpTypes.StoreProductCategory[]
@@ -104,7 +105,7 @@ function getCategoryImage(category: HttpTypes.StoreProductCategory) {
             return (
               <LocalizedClientLink
                 key={category.id}
-                href={`/store?category=${category.handle}`}
+                href={categoryPath(category.handle)}
                 className="
                   group
                   min-w-[82%]

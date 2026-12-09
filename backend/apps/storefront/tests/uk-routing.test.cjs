@@ -16,7 +16,14 @@ function load(file, dependencies = {}, env = {}) {
     fetch: async url => ({ ok: true, json: async () => new URL(url).pathname === "/store/regions" ? { regions } : { products: [{ id: "published" }], count: 1 } }),
     crypto: { randomUUID: () => "synthetic-cache-id" },
     require: name => {
-      if (!(name in dependencies)) throw new Error(`Unexpected import: ${name}`)
+      if (!(name in dependencies)) {
+        if (name === "server-only") return {}
+        if (name === "react") return { cache: fn => fn }
+        if (name === "./cookies") return { getCacheOptions: async () => ({}) }
+        const resolved = name.startsWith("@lib/") ? "lib/" + name.slice(5) : name.startsWith(".") ? path.join(path.dirname(file), name) : null
+        if (resolved) return load(resolved + (path.extname(resolved) ? "" : ".ts"), dependencies, env)
+        throw new Error(`Unexpected import: ${name}`)
+      }
       return dependencies[name]
     },
   })
@@ -65,7 +72,7 @@ for (const configured of [undefined, "us,au,in,de,dk,es"]) {
         calls.push({url, options})
         if (url === "/store/regions") return { regions }
         if (url === "/store/product-categories") return { product_categories: [{handle:"skin", is_active:true, is_internal:false}], count:1 }
-        if (url === "/store/products") return { products: [{handle:"synthetic-product"}], count:1 }
+        if (url === "/store/products") return { products: [{handle:"synthetic-product",status:"published"}], count:1 }
         throw new Error("Unexpected endpoint")
       } } } },
       "@lib/data/blog": { allPublishedBlogPosts: async () => [{ slug: "synthetic-article", updated_at: "2026-12-01T00:00:00Z" }] },

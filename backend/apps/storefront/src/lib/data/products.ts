@@ -84,7 +84,7 @@ export const listProducts = async ({
  * List products with sorting
  */
 export const listProductsWithSort = async ({
-  page = 0,
+  page = 1,
   queryParams,
   sortBy = "created_at",
   countryCode,
@@ -100,17 +100,39 @@ export const listProductsWithSort = async ({
 }> => {
   const limit = queryParams?.limit || 12
 
-  const {
-    response: { products, count },
-  } = await listProducts({
-    pageParam: 0,
-    queryParams: { ...queryParams, limit: 100 },
-    countryCode,
-  })
+  // Default date sorting is supported by the Store API: request only this page.
+  if (sortBy === "created_at") {
+    return listProducts({
+      pageParam: page,
+      queryParams: { ...queryParams, limit, order: "-created_at" },
+      countryCode,
+    })
+  }
 
+  // Price sorting needs the complete matching set, including batches beyond 100.
+  const products: HttpTypes.StoreProduct[] = []
+  let count = 0
+  let batch = 1
+  let next: number | null = 1
+  const seen = new Set<string>()
+  while (next !== null) {
+    const result = await listProducts({
+      pageParam: batch++, queryParams: { ...queryParams, limit: 100 }, countryCode,
+    })
+    for (const product of result.response.products) {
+      if (seen.has(product.id)) throw new Error("Product pagination repeated a row")
+      seen.add(product.id)
+      products.push(product)
+    }
+    count = result.response.count
+    next = result.nextPage
+    if (next !== null && !result.response.products.length) throw new Error("Product pagination stalled")
+  }
+
+  /* The complete set is sorted before selecting the requested page. */
   const sortedProducts = sortProducts(products, sortBy)
   const pageParam = (page - 1) * limit
-  const nextPage = count > pageParam + limit ? pageParam + limit : null
+  const nextPage = count > pageParam + limit ? page + 1 : null
   const paginatedProducts = sortedProducts.slice(pageParam, pageParam + limit)
 
   return {
