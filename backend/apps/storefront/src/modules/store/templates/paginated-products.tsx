@@ -3,6 +3,7 @@ import { getRegion } from "@lib/data/regions"
 import ProductPreview from "@modules/products/components/product-preview"
 import { Pagination } from "@modules/store/components/pagination"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
+import type { CatalogPage } from "@lib/data/catalog-page"
 
 const PRODUCT_LIMIT = 12
 
@@ -21,6 +22,7 @@ export default async function PaginatedProducts({
   categoryId,
   productsIds,
   countryCode,
+  listing,
 }: {
   sortBy?: SortOptions
   page: number
@@ -28,6 +30,7 @@ export default async function PaginatedProducts({
   categoryId?: string
   productsIds?: string[]
   countryCode: string
+  listing?: CatalogPage
 }) {
   const queryParams: PaginatedProductsParams = {
     limit: 12,
@@ -49,7 +52,7 @@ export default async function PaginatedProducts({
     queryParams["order"] = "created_at"
   }
 
-  const region = await getRegion(countryCode)
+  const region = listing?.region || await getRegion(countryCode)
 
   if (!region) {
     return null
@@ -57,7 +60,7 @@ export default async function PaginatedProducts({
 
   let {
     response: { products, count },
-  } = await listProductsWithSort({
+  } = listing ? { response: listing } : await listProductsWithSort({
     page,
     queryParams,
     sortBy,

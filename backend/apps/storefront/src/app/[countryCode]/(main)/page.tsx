@@ -1,5 +1,7 @@
+import { regionalAlternates } from "@lib/util/regional-alternates"
+import { getRegionalCountries } from "@lib/data/regional-indexing"
 import { Metadata } from "next"
-import { buildCanonicalUrl, CanonicalSearchParams } from "@lib/util/canonical-url"
+import { CanonicalSearchParams } from "@lib/util/canonical-url"
 
 import FeaturedProducts from "@modules/home/components/featured-products"
 import Hero from "@modules/home/components/hero"
@@ -27,7 +29,7 @@ export async function generateMetadata(props: {
     title: "Kovea Touch | Skincare E-Commerce",
     description:
       "Discover our exclusive collections designed for modern skincare routine.",
-    alternates: { canonical: buildCanonicalUrl({ countryCode, searchParams }) },
+    alternates: regionalAlternates({ countryCode, searchParams }, await getRegionalCountries()),
   }
 }
 

@@ -1,7 +1,8 @@
 "use client"
 
 import { clx } from "@medusajs/ui"
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import Link from "next/link"
+import { usePathname, useSearchParams } from "next/navigation"
 
 export function Pagination({
   page,
@@ -12,7 +13,6 @@ export function Pagination({
   totalPages: number
   'data-testid'?: string
 }) {
-  const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
 
@@ -21,10 +21,11 @@ export function Pagination({
     Array.from({ length: stop - start + 1 }, (_, index) => start + index)
 
   // Function to handle page changes
-  const handlePageChange = (newPage: number) => {
+  const pageHref = (newPage: number) => {
     const params = new URLSearchParams(searchParams)
-    params.set("page", newPage.toString())
-    router.push(`${pathname}?${params.toString()}`)
+    if (newPage === 1) params.delete("page")
+    else params.set("page", newPage.toString())
+    return `${pathname}${params.size ? `?${params.toString()}` : ""}`
   }
 
   // Function to render a page button
@@ -33,16 +34,18 @@ export function Pagination({
     label: string | number,
     isCurrent: boolean
   ) => (
-    <button
+    <Link
       key={p}
       className={clx("txt-xlarge-plus text-ui-fg-muted", {
         "text-ui-fg-base hover:text-ui-fg-subtle": isCurrent,
       })}
-      disabled={isCurrent}
-      onClick={() => handlePageChange(p)}
+      href={pageHref(p)}
+      prefetch={false}
+      aria-label={`Page ${p}`}
+      aria-current={isCurrent ? "page" : undefined}
     >
       {label}
-    </button>
+    </Link>
   )
 
   // Function to render ellipsis
@@ -107,8 +110,8 @@ export function Pagination({
 
   // Render the component
   return (
-    <div className="flex justify-center w-full mt-12">
+    <nav aria-label="Product pagination" className="flex justify-center w-full mt-12">
       <div className="flex gap-3 items-end" data-testid={dataTestid}>{renderPageButtons()}</div>
-    </div>
+    </nav>
   )
 }

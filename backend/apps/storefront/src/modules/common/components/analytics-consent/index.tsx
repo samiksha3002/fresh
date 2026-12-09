@@ -206,14 +206,14 @@ export default function AnalyticsConsentBanner() {
           setOpen(true)
           requestAnimationFrame(() => acceptButton.current?.focus())
         }}
-        className="fixed bottom-3 left-3 z-[110] min-h-11 rounded border border-[#2b2724]/30 bg-white px-3 py-2 text-xs text-[#2b2724] shadow focus-visible:outline focus-visible:outline-2"
+        className="fixed bottom-[calc(0.75rem+var(--mobile-cart-height,0px))] lg:bottom-3 left-3 z-[110] min-h-11 rounded border border-[#2b2724]/30 bg-white px-3 py-2 text-xs text-[#2b2724] shadow focus-visible:outline focus-visible:outline-2"
       >
         Cookie preferences
       </button>
       {storageFailed && !open && (
         <p
           role="status"
-          className="fixed bottom-16 left-3 z-[110] max-w-xs rounded bg-white p-3 text-xs text-[#2b2724] shadow"
+          className="fixed bottom-[calc(4rem+var(--mobile-cart-height,0px))] lg:bottom-16 left-3 z-[110] max-w-xs rounded bg-white p-3 text-xs text-[#2b2724] shadow"
         >
           Your choice applies to this tab. Browser storage is unavailable, so we
           will ask again next visit.
@@ -223,7 +223,7 @@ export default function AnalyticsConsentBanner() {
         <section
           id="cookie-preferences"
           aria-labelledby="cookie-preferences-title"
-          className="fixed inset-x-0 bottom-0 z-[120] max-h-[85dvh] overflow-y-auto border-t border-[#2b2724]/20 bg-[#faf8f5] p-4 text-[#2b2724] shadow-xl sm:p-6"
+          className="fixed inset-x-0 bottom-[var(--mobile-cart-height,0px)] lg:bottom-0 z-[120] max-h-[calc(85dvh-var(--mobile-cart-height,0px))] lg:max-h-[85dvh] overflow-y-auto border-t border-[#2b2724]/20 bg-[#faf8f5] p-4 text-[#2b2724] shadow-xl sm:p-6"
         >
           <div className="mx-auto flex max-w-6xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="max-w-2xl">

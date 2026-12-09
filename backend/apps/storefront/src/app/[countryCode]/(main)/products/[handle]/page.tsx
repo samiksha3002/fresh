@@ -1,10 +1,24 @@
+import { regionalAlternates } from "@lib/util/regional-alternates"
+import { buildCanonicalUrl } from "@lib/util/canonical-url"
+import { productJsonLd, serializeProductJsonLd } from "@lib/util/product-jsonld"
+import { getProductCountries } from "@lib/data/regional-indexing"
 import { Metadata } from "next"
-import { buildCanonicalUrl, CanonicalSearchParams } from "@lib/util/canonical-url"
+import { CanonicalSearchParams } from "@lib/util/canonical-url"
 import { notFound } from "next/navigation"
 import { listProducts } from "@lib/data/products"
 import { getRegion, listRegions } from "@lib/data/regions"
 import ProductTemplate from "@modules/products/templates"
 import { HttpTypes } from "@medusajs/types"
+import { cache } from "react"
+
+// Share the regional product read between metadata and rendering in this request.
+const getPageProduct = cache(async (countryCode: string, handle: string) => listProducts({
+  countryCode,
+  queryParams: {
+    handle,
+    fields: "id,title,handle,status,description,subtitle,thumbnail,metadata,*variants,*variants.calculated_price,+variants.inventory_quantity,*variants.images,images",
+  },
+}))
 
 type Props = {
   params: Promise<{ countryCode: string; handle: string }>
@@ -97,13 +111,7 @@ export async function generateMetadata(
   // Parallelize region + product fetch
   const [region, productResponse] = await Promise.all([
     getRegion(params.countryCode),
-    listProducts({
-      countryCode: params.countryCode,
-      queryParams: {
-        handle,
-        fields: "title,thumbnail",
-      },
-    }),
+    getPageProduct(params.countryCode, handle),
   ])
 
   if (!region) {
@@ -116,16 +124,19 @@ export async function generateMetadata(
     notFound()
   }
 
-  const canonical = buildCanonicalUrl({
+  const countries = await getProductCountries(handle)
+  if (!countries.includes(params.countryCode)) notFound()
+  const alternates = regionalAlternates({
     countryCode: params.countryCode,
     segments: ["products", handle],
     searchParams,
     equivalentProductVariants: true,
-  })
+  }, countries)
+  const canonical = alternates.canonical
   return {
     title: `${product.title} | Kovea Touch`,
     description: `${product.title}`,
-    alternates: { canonical },
+    alternates,
     openGraph: {
       title: `${product.title} | Kovea Touch`,
       description: `${product.title}`,
@@ -147,14 +158,7 @@ export default async function ProductPage(
   // Parallelize region + product fetch
   const [region, productResponse] = await Promise.all([
     getRegion(params.countryCode),
-    listProducts({
-      countryCode: params.countryCode,
-      queryParams: {
-        handle: params.handle,
-        fields:
-          "id,title,handle,thumbnail,variants.calculated_price,images",
-      },
-    }),
+    getPageProduct(params.countryCode, params.handle),
   ])
 
   if (!region) {
@@ -174,12 +178,20 @@ export default async function ProductPage(
     selectedVariantId
   )
 
+  const structuredData = productJsonLd(pricedProduct, params.countryCode, buildCanonicalUrl({
+    countryCode: params.countryCode, segments: ["products", params.handle],
+    searchParams, equivalentProductVariants: true,
+  }))
+
   return (
+    <>
+    {structuredData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeProductJsonLd(structuredData) }} />}
     <ProductTemplate
       product={pricedProduct}
       region={region}
       countryCode={params.countryCode}
       images={images}
     />
+    </>
   )
 }

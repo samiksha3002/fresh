@@ -113,7 +113,7 @@ export default function CurrencySelector({
       try {
         await updateRegion(
           countryCode,
-          pathname
+          pathname.replace(/^\/(us|gb|au)(?=\/|$)/, "")
         )
       } catch (error) {
         console.error(
