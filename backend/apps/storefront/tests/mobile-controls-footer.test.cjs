@@ -29,7 +29,7 @@ test("floating controls track actual cart-bar height, resizing and transition un
   const properties = new Map()
   let resize, observed, disconnected = false
   const Mobile = load("modules/products/components/product-actions/mobile-actions.tsx", {
-    react: { useMemo: fn => fn(), useCallback: fn => fn },
+    react: { useMemo: fn => fn(), useCallback: fn => fn, useRef: () => ({ current: null }) },
     "@headlessui/react": { Dialog: { Panel: "panel" }, Transition: { Child: "transition-child" } },
     "@medusajs/ui": { Button: "button", clx: () => "" },
     "@lib/hooks/use-toggle-state": { __esModule: true, default: () => ({ state: false }) },
@@ -50,13 +50,13 @@ test("floating controls track actual cart-bar height, resizing and transition un
   const actions = nodes(tree).find(node => node.props?.["data-testid"] === "mobile-actions")
   let height = 109
   const element = { getBoundingClientRect: () => ({ height }) }
-  const cleanup = actions.props.ref(element)
+  actions.props.ref(element)
   assert.equal(observed, element)
   assert.equal(properties.get("--mobile-cart-height"), "109px")
   height = 157
   resize()
   assert.equal(properties.get("--mobile-cart-height"), "157px")
-  cleanup()
+  actions.props.ref(null)
   assert.equal(disconnected, true)
   assert.equal(properties.has("--mobile-cart-height"), false)
   assert.equal(actions.props.ref(null), undefined)

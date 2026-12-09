@@ -42,7 +42,7 @@ for (const [country, currency, amount] of [["us", "usd", 21.98], ["gb", "gbp", 1
     const expected = new Intl.NumberFormat("en-US", { style: "currency", currency }).format(amount)
     assert.equal(price.variantPrice.calculated_price, expected)
     const Mobile = load("modules/products/components/product-actions/mobile-actions.tsx", {
-      react: { useMemo: fn => fn(), useCallback: fn => fn },
+      react: { useMemo: fn => fn(), useCallback: fn => fn, useRef: () => ({ current: null }) },
       "@headlessui/react": { Dialog: { Panel: "panel" }, Transition: { Child: "transition-child" } },
       "@lib/hooks/use-toggle-state": { __esModule: true, default: () => ({ state: false }) },
     }).default
