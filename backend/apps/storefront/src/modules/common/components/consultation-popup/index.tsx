@@ -37,7 +37,7 @@ export default function ConsultationPopup() {
   if (!showButton) return null
 
   return (
-    <div className="fixed bottom-[92px] right-5 z-[99] sm:bottom-[98px] sm:right-6">
+    <div className="fixed bottom-[calc(92px+var(--mobile-cart-height,0px))] right-5 z-[99] sm:bottom-[calc(98px+var(--mobile-cart-height,0px))] lg:bottom-[98px] sm:right-6">
       {/* ====================================================== */}
       {/* CONSULTATION POPUP */}
       {/* ====================================================== */}

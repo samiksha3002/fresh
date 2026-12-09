@@ -8,8 +8,13 @@ const footerLinkClass =
 const footerHeadingClass =
   "mb-5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--kt-primary)]"
 
-export default async function Footer() {
+export default async function Footer({ countryCode }: { countryCode: string }) {
   const year = new Date().getFullYear()
+  const currencyBadge: Record<string, string> = {
+    us: "USD $",
+    gb: "GBP £",
+    au: "AUD A$",
+  }
 
   return (
     <footer
@@ -425,7 +430,7 @@ export default async function Footer() {
             className="flex items-center gap-3"
             style={{ color: "var(--kt-secondary, #766c63)" }}
           >
-            <span>USD $</span>
+            <span data-testid="footer-currency">{currencyBadge[countryCode] ?? currencyBadge.us}</span>
             <span
               className="h-3 w-px"
               style={{ backgroundColor: "var(--kt-border-strong, rgba(43,39,36,0.18))" }}

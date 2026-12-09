@@ -17,7 +17,9 @@ export const metadata: Metadata = {
 
 export default async function PageLayout(props: {
   children: React.ReactNode
+  params: Promise<{ countryCode: string }>
 }) {
+  const { countryCode } = await props.params
   const customer = await retrieveCustomer()
   const cart = await retrieveCart()
 
@@ -35,7 +37,7 @@ export default async function PageLayout(props: {
 
       {props.children}
 
-      <Footer />
+      <Footer countryCode={countryCode} />
     </>
   )
 }

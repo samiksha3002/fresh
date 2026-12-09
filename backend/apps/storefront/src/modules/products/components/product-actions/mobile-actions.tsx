@@ -1,6 +1,6 @@
 import { Dialog, Transition } from "@headlessui/react"
 import { Button, clx } from "@medusajs/ui"
-import React, { Fragment, useMemo } from "react"
+import React, { Fragment, useCallback, useMemo } from "react"
 
 import useToggleState from "@lib/hooks/use-toggle-state"
 import ChevronDown from "@modules/common/icons/chevron-down"
@@ -36,6 +36,25 @@ const MobileActions: React.FC<MobileActionsProps> = ({
 }) => {
   const { state, open, close } = useToggleState()
 
+  const setActionsRef = useCallback((element: HTMLDivElement | null) => {
+    if (!element) return
+
+    const updateHeight = () => {
+      document.documentElement.style.setProperty(
+        "--mobile-cart-height",
+        `${element.getBoundingClientRect().height}px`
+      )
+    }
+    const observer = new ResizeObserver(updateHeight)
+    updateHeight()
+    observer.observe(element)
+
+    return () => {
+      observer.disconnect()
+      document.documentElement.style.removeProperty("--mobile-cart-height")
+    }
+  }, [])
+
   const price = getProductPrice({
     product: product,
     variantId: variant?.id,
@@ -70,6 +89,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
           leaveTo="opacity-0"
         >
           <div
+            ref={setActionsRef}
             className="bg-white flex flex-col gap-y-3 justify-center items-center text-large-regular p-4 h-full w-full border-t border-gray-200"
             data-testid="mobile-actions"
           >

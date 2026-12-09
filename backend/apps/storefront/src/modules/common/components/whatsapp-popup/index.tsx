@@ -27,7 +27,7 @@ export default function WhatsAppPopup() {
   }
 
   return (
-    <div className="fixed bottom-6 right-6 z-[100]">
+    <div className="fixed bottom-[calc(1.5rem+var(--mobile-cart-height,0px))] lg:bottom-6 right-6 z-[100]">
       {/* WhatsApp Popup */}
       {showPopup && isOpen && (
         <div className="absolute bottom-[72px] right-0 w-[300px] overflow-hidden rounded-2xl border border-[#2b2724]/10 bg-white shadow-[0_12px_40px_rgba(43,39,36,0.16)]">
