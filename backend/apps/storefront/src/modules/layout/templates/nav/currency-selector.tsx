@@ -1,8 +1,9 @@
 "use client"
 
-import { usePathname, useRouter } from "next/navigation"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useState, useTransition } from "react"
 import { updateRegion } from "@lib/data/cart"
+import { countrySwitchPath } from "@lib/util/country-switch-path"
 
 type Region = {
   id: string
@@ -49,6 +50,7 @@ export default function CurrencySelector({
   regions,
 }: CurrencySelectorProps) {
   const pathname = usePathname()
+  const searchParams = useSearchParams()
   const router = useRouter()
 
   const [open, setOpen] = useState(false)
@@ -113,7 +115,7 @@ export default function CurrencySelector({
       try {
         await updateRegion(
           countryCode,
-          pathname.replace(/^\/(us|gb|au)(?=\/|$)/, "")
+          countrySwitchPath(pathname, searchParams)
         )
       } catch (error) {
         console.error(

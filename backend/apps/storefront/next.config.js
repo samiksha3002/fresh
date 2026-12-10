@@ -14,6 +14,10 @@ const S3_PATHNAME = process.env.MEDUSA_CLOUD_S3_PATHNAME
 const nextConfig = {
   reactStrictMode: true,
 
+  // Next 15 streamed metadata can retain the previous route's hoisted links
+  // during client navigation. Resolve a single head before streaming the UI.
+  htmlLimitedBots: /.*/,
+
   logging: {
     fetches: {
       fullUrl: true,
