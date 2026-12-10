@@ -1,0 +1,91 @@
+const test = require("node:test")
+const assert = require("node:assert/strict")
+const fs = require("node:fs")
+const path = require("node:path")
+const vm = require("node:vm")
+const { createRequire } = require("node:module")
+const ts = require("typescript")
+const React = require("react")
+const { renderToStaticMarkup } = require("react-dom/server")
+const root = path.resolve(__dirname, "../src")
+function load(file, mocks = {}) {
+  const filename = path.join(root, file), module = { exports: {} }
+  vm.runInNewContext(ts.transpileModule(fs.readFileSync(filename, "utf8"), {
+    fileName: filename,
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, jsx: ts.JsxEmit.ReactJSX },
+  }).outputText, { module, exports: module.exports, URL, console, crypto: { randomUUID: () => "fixture" },
+    require: name => Object.hasOwn(mocks, name) ? mocks[name] : createRequire(filename)(name) })
+  return module.exports
+}
+const canonical = load("lib/util/canonical-url.ts")
+const alternates = load("lib/util/regional-alternates.ts", { "./canonical-url": canonical })
+function support(country, countries = ["us", "gb", "au"]) {
+  return load("modules/support/templates/index.tsx", {
+    "@lib/data/regional-indexing": { getRegionalCountries: async () => countries },
+    "@lib/util/regional-alternates": alternates,
+    "next/navigation": { notFound: () => { throw Error("NEXT_NOT_FOUND") } },
+    "@modules/common/components/localized-client-link": { default: ({ href, children, ...props }) => React.createElement("a", { href: `/${country}${href}`, ...props }, children) },
+  })
+}
+for (const country of ["us", "gb", "au"]) {
+  test(`${country}: support pages have regional metadata and working localized navigation`, async () => {
+    const api = support(country)
+    const descriptions = new Set()
+    for (const kind of ["contact", "faq", "track-order"]) {
+      const metadata = await api.supportMetadata(kind, country)
+      assert.equal(metadata.alternates.canonical, `https://www.koveatouch.com/${country}/${kind}`)
+      assert.equal(metadata.robots, undefined)
+      assert.equal(Object.keys(metadata.alternates.languages).length, 3)
+      descriptions.add(metadata.description)
+      const html = renderToStaticMarkup(React.createElement(api.default, { kind }))
+      for (const route of ["contact", "faq", "track-order"]) assert.ok(html.includes(`href="/${country}/${route}"`))
+      assert.ok(html.includes("<h1"))
+      assert.ok(!html.includes("<form"), "Support guidance must not pretend to submit or look up orders")
+      if (kind !== "faq") {
+        assert.ok(html.includes('href="mailto:support@koveatouch.com"'))
+        assert.ok(html.includes('href="https://wa.me/918668782155"'))
+      } else {
+        assert.ok(html.includes(`href="/${country}/shipping-policy"`))
+        assert.ok(html.includes(`href="/${country}/refund-policy"`))
+      }
+      const route = load(`app/[countryCode]/(main)/${kind}/page.tsx`, { "@modules/support/templates": { ...api, default: api.default } })
+      assert.equal((await route.generateMetadata({ params: Promise.resolve({ countryCode: country }) })).alternates.canonical, metadata.alternates.canonical)
+      assert.equal(route.default().props.kind, kind)
+    }
+    assert.equal(descriptions.size, 3)
+  })
+}
+test("support metadata does not invent unavailable regional equivalents", async () => {
+  await assert.rejects(support("gb", ["us", "au"]).supportMetadata("contact", "gb"), /NEXT_NOT_FOUND/)
+  const metadata = await support("us", ["us", "au"]).supportMetadata("faq", "us")
+  assert.equal(metadata.alternates.languages["en-GB"], undefined)
+})
+test("unprefixed support navigation gets the requested region; existing regional support URLs do not redirect", async () => {
+  class Response {
+    constructor() { this.status = 200; this.cookies = { set() {} } }
+    static next() { return new Response() }
+    static redirect(url, status) { return { status, location: String(url) } }
+  }
+  const { middleware } = load("middleware.ts", { "next/server": { NextResponse: Response } })
+  for (const country of ["us", "gb", "au"]) for (const route of ["contact", "faq", "track-order"]) {
+    const request = pathname => ({ nextUrl: { pathname, clone: () => new URL(`https://www.koveatouch.com${pathname}?keep=1`) }, headers: { get: () => country.toUpperCase() }, cookies: { get: () => "fixture" } })
+    const result = await middleware(request(`/${route}`))
+    assert.equal(result.status, 307)
+    assert.equal(result.location, `https://www.koveatouch.com/${country}/${route}?keep=1`)
+    assert.equal((await middleware(request(`/${country}/${route}`))).status, 200)
+  }
+})
+
+test("legacy COSRX redirects are permanent, regional and query-preserving before any catalog read", async () => {
+  const { middleware } = load("middleware.ts", {
+    "next/server": { NextResponse: { redirect: (url, status) => ({ status, location: String(url) }) } },
+  })
+  for (const country of ["us", "gb", "au"]) {
+    const input = new URL(`https://www.koveatouch.com/${country}/products/cosrx-salicylic-acid-daily-gentle-cleanser?v_id=variant&utm_source=bing&tag=one&tag=two`)
+    const result = await middleware({ nextUrl: { pathname: input.pathname, clone: () => new URL(input) } })
+    assert.equal(result.status, 308)
+    const destination = new URL(result.location)
+    assert.equal(destination.pathname, `/${country}/products/salicylic-acid-cleanser-cosrx`)
+    assert.equal(destination.search, input.search)
+  }
+})

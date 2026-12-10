@@ -5,6 +5,7 @@ const unprefixedRoutes = new Set([
   "store", "products", "categories", "collections", "cart", "checkout",
   "account", "order", "about", "blog", "privacy-policy", "refund-policy",
   "shipping-policy", "terms-of-service", "dermatologist-consultation",
+  "contact", "faq", "track-order",
 ])
 
 type Region = { id: string; countries: { iso_2: string }[] }
@@ -60,6 +61,14 @@ export async function middleware(request: NextRequest) {
     const suffix = countrySegment ? segments.slice(1).join("/") : segments.join("/")
     url.pathname = `/${country}${suffix ? `/${suffix}` : ""}`
     return NextResponse.redirect(url, 307)
+  }
+
+  // Resolve the known legacy handle before the publication lookup rejects it.
+  if (segments[1] === "products" && segments.length === 3 &&
+    segments[2] === "cosrx-salicylic-acid-daily-gentle-cleanser") {
+    const url = request.nextUrl.clone()
+    url.pathname = `/${explicitMarket}/products/salicylic-acid-cleanser-cosrx`
+    return NextResponse.redirect(url, 308)
   }
 
   // Check before Next starts streaming. Only an authoritative empty Store API

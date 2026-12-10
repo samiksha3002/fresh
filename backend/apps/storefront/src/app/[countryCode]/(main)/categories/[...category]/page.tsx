@@ -22,6 +22,11 @@ type Props = {
   }>
 }
 
+const categoryDescriptions: Record<string, string> = {
+  "kp-&-strawberry-legs": "Explore body skincare for rough texture, KP and strawberry legs. Browse targeted body care and find products for your everyday routine at Kovea Touch.",
+  "lip-&-eye-care": "Explore lip and eye care at Kovea Touch, including products for hydration and everyday care around the lips and delicate eye area.",
+}
+
 export async function generateStaticParams() {
   try {
     const product_categories = await listCategories()
@@ -76,7 +81,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
   const title = productCategory.name + " | Kovea Touch"
 
-  const description = productCategory.description ?? `${title} category.`
+  const description = categoryDescriptions[productCategory.handle] ?? productCategory.description ?? `${title} category.`
 
   return {
     title,

@@ -44,6 +44,25 @@ function page(api, categories = []) {
 }
 const props = (country, category, searchParams = {}) => ({ params: Promise.resolve({ countryCode: country, category }), searchParams: Promise.resolve(searchParams) })
 const ampersands = ["dark-knees-&-elbows", "dark-underarms-&-dark-neck", "kp-&-strawberry-legs", "lip-&-eye-care"]
+
+test("KP and lip/eye descriptions remain category-specific even when catalog descriptions are duplicated", async () => {
+  for (const country of ["us", "gb", "au"]) {
+    const descriptions = []
+    for (const handle of ["kp-&-strawberry-legs", "lip-&-eye-care"]) {
+      const category = { id: "category", handle, name: handle, description: "Duplicated catalog description" }
+      const metadata = await page(data(() => [category])).generateMetadata(props(country, handle.split("/")))
+      assert.notEqual(metadata.description, category.description)
+      assert.ok(metadata.description.length > 100 && metadata.description.length <= 160)
+      assert.equal(metadata.robots, undefined)
+      descriptions.push(metadata.description)
+    }
+    assert.notEqual(descriptions[0], descriptions[1])
+    assert.match(descriptions[0], /KP and strawberry legs/)
+    assert.match(descriptions[1], /lip and eye care/)
+    const category = { id: "acne", handle: "acne", name: "Acne", description: "Existing acne description" }
+    assert.equal((await page(data(() => [category])).generateMetadata(props(country, ["acne"]))).description, category.description)
+  }
+})
 for (const handle of ampersands) {
   test(`escaped route handle resolves the real category: ${handle}`, async () => {
     const category = { id: "category", handle, name: handle, products: [{ id: "p1" }], category_children: [] }
