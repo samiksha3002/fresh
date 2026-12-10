@@ -1,6 +1,6 @@
 import { regionalAlternates } from "@lib/util/regional-alternates"
 import { getRegionalCountries, listIndexableCategories } from "@lib/data/regional-indexing"
-import { getCatalogPage } from "@lib/data/catalog-page"
+import { getStoreCatalogPage } from "@lib/data/store-filters"
 import { storeCategoryRedirect } from "@lib/util/store-category-redirect"
 import { redirect } from "next/navigation"
 import { Metadata } from "next"
@@ -20,14 +20,13 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
   }
   const [countries] = await Promise.all([
     getRegionalCountries(),
-    getCatalogPage(countryCode, searchParams.page, searchParams.sortBy),
+    getStoreCatalogPage(countryCode, searchParams.page, searchParams.sortBy, searchParams.category, searchParams.concern),
     listIndexableCategories(),
   ])
   return {
     title: "Store | Kovea Touch",
     description: "Explore all of our products.",
-    // Unsupported legacy filters render the same all-products list. Keep them
-    // crawlable, but do not offer these duplicate query URLs for indexing.
+    // Preserve the intentional exclusion of legacy query-filter URLs.
     ...((searchParams.category !== undefined || searchParams.concern !== undefined)
       ? { robots: { index: false, follow: true } } : {}),
     alternates: regionalAlternates({
@@ -58,7 +57,7 @@ export default async function StorePage(props: Params) {
     const destination = storeCategoryRedirect(params.countryCode, searchParams, await listIndexableCategories())
     if (destination) redirect(destination)
   }
-  const listing = await getCatalogPage(params.countryCode, page, sortBy)
+  const listing = await getStoreCatalogPage(params.countryCode, page, sortBy, searchParams.category, searchParams.concern)
 
   return (
     <StoreTemplate
@@ -66,6 +65,7 @@ export default async function StorePage(props: Params) {
       page={page}
       countryCode={params.countryCode}
       listing={listing}
+      label={"label" in listing ? listing.label : undefined}
     />
   )
 }

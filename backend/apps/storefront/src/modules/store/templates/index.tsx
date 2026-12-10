@@ -15,11 +15,13 @@ const StoreTemplate = async ({
   page,
   countryCode,
   listing,
+  label = "All products",
 }: {
   sortBy?: SortOptions
   page?: string
   countryCode: string
   listing?: CatalogPage
+  label?: string
 }) => {
   const categories = await listIndexableCategories()
   const pageNumber = page ? parseInt(page) : 1
@@ -33,7 +35,7 @@ const StoreTemplate = async ({
       <RefinementList sortBy={sort} />
       <div className="w-full">
         <div className="mb-8 text-2xl-semi">
-          <h1 data-testid="store-page-title">All products</h1>
+          <h1 data-testid="store-page-title">{label}</h1>
         </div>
         <nav aria-label="Shop by category" className="mb-8">
           <h2 className="mb-3 text-lg">Shop by category</h2>
@@ -48,12 +50,16 @@ const StoreTemplate = async ({
           </ul>
         </nav>
         <Suspense fallback={<SkeletonProductGrid />}>
-          <PaginatedProducts
-            sortBy={sort}
-            page={pageNumber}
-            countryCode={countryCode}
-            listing={listing}
-          />
+          {listing?.count === 0 && label !== "All products" ? (
+            <p role="status">No products match this selection.</p>
+          ) : (
+            <PaginatedProducts
+              sortBy={sort}
+              page={pageNumber}
+              countryCode={countryCode}
+              listing={listing}
+            />
+          )}
         </Suspense>
       </div>
     </div>

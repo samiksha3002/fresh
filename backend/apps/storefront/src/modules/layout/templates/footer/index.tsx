@@ -168,6 +168,11 @@ export default async function Footer({ countryCode }: { countryCode: string }) {
                 </LocalizedClientLink>
               </li>
               <li>
+                <LocalizedClientLink href="/store?category=sunscreens" className={footerLinkClass}>
+                  Sunscreens
+                </LocalizedClientLink>
+              </li>
+              <li>
                 <LocalizedClientLink
                   href="/store?concern=aging"
                   className={footerLinkClass}
