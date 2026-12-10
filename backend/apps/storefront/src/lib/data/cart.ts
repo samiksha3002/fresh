@@ -16,6 +16,7 @@
   } from "./cookies"
 
   import { getRegion } from "./regions"
+  import { synchronizeCartRegion } from "./cart-region"
   import { getLocale } from "@lib/data/locale-actions"
 
   /**
@@ -337,15 +338,8 @@
    * ADD TO CART
    * ============================================================
    *
-   * PERFORMANCE OPTIMIZED
-   *
-   * Main improvements:
-   *
-   * - Reuses existing cart.
-   * - Does not retrieve full cart before adding.
-   * - Only checks id + region_id.
-   * - Does NOT invalidate fulfillment cache.
-   * - Adds detailed timing logs.
+   * Reuses the existing cart and verifies its region before adding an item.
+   * Product availability is checked when a region change is needed.
    */
  export async function addToCart({
   variantId,
@@ -376,16 +370,18 @@
     console.log("Quantity:", quantity)
 
     // --------------------------------------------------------
-    // Step 1: Get cart ID directly
-    //
-    // IMPORTANT:
-    // Existing customers should NOT make another GET /cart
-    // request before adding the item.
+    // Step 1: Reuse the cart, synchronizing it with the product URL's country.
     // --------------------------------------------------------
 
     const cartIdStart = Date.now()
 
     let cartId = await getCartId()
+
+    if (cartId) {
+      const result = await synchronizeCartRegion(countryCode)
+      if (result.status !== "ready") throw new Error(result.message)
+      cartId = result.cartId
+    }
 
     console.log(
       `[CART] getCartId: ${Date.now() - cartIdStart}ms`
@@ -1012,9 +1008,6 @@
     countryCode: string,
     currentPath: string
   ) {
-    const cartId =
-      await getCartId()
-
     const region =
       await getRegion(
         countryCode
@@ -1026,23 +1019,8 @@
       )
     }
 
-    /**
-     * Update cart region if cart exists.
-     */
-    if (cartId) {
-      await updateCart({
-        region_id: region.id,
-      })
-
-      const cartCacheTag =
-        await getCacheTag(
-          "carts"
-        )
-
-      revalidateTag(
-        cartCacheTag
-      )
-    }
+    // The destination's cart guard synchronizes the region before displaying
+    // prices. Direct URLs and country selectors use the same availability check.
 
     /**
      * Revalidate region cache.
