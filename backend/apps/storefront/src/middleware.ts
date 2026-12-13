@@ -42,7 +42,7 @@ function missing() {
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl
   if (
-    pathname === "/robots.txt" || pathname === "/sitemap.xml" ||
+    pathname === "/indexnow-key.txt" || pathname === "/robots.txt" || pathname === "/sitemap.xml" ||
     /\.(png|svg|jpg|jpeg|gif|webp|ico|avif|woff2?|ttf|css|js|map)$/i.test(pathname) ||
     pathname.startsWith("/api") || pathname.startsWith("/_next")
   ) return NextResponse.next()

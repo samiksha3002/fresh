@@ -1,22 +1,31 @@
+import { EcommerceData, trackEcommerce } from "@lib/util/ecommerce"
 import { deleteLineItem } from "@lib/data/cart"
 import { Spinner, Trash } from "@medusajs/icons"
 import { clx } from "@medusajs/ui"
-import { useState } from "react"
+import { useRef, useState } from "react"
 
 const DeleteButton = ({
   id,
   children,
   className,
+  analyticsData,
 }: {
+  analyticsData?: EcommerceData | null
   id: string
   children?: React.ReactNode
   className?: string
 }) => {
+  const busy = useRef(false)
   const [isDeleting, setIsDeleting] = useState(false)
 
   const handleDelete = async (id: string) => {
+    if (busy.current) return
+    busy.current = true
     setIsDeleting(true)
-    await deleteLineItem(id).catch((err) => {
+    await deleteLineItem(id).then(() => {
+      if (analyticsData) trackEcommerce("remove_from_cart", analyticsData)
+    }).catch((err) => {
+      busy.current = false
       setIsDeleting(false)
     })
   }

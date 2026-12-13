@@ -1,3 +1,5 @@
+import ProductCardEvents from "@modules/common/components/product-card-events"
+import { productViewData } from "@lib/util/ecommerce"
 
 import { Text } from "@medusajs/ui"
 import { HttpTypes } from "@medusajs/types"
@@ -31,6 +33,7 @@ export default async function ProductPreview({
       href={`/products/${product.handle}`}
       className="group block h-full"
     >
+      <ProductCardEvents data={productViewData(product)} />
       <article
         data-testid="product-wrapper"
         className="flex h-full flex-col overflow-hidden rounded-sm border border-[#e9e3dc] bg-white transition-all duration-300 hover:border-[#c9b49d] hover:shadow-[0_8px_30px_rgba(64,45,28,0.07)]"

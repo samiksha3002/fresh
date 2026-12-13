@@ -1,6 +1,7 @@
 "use client"
 
 import { Radio, RadioGroup } from "@headlessui/react"
+import { cartEcommerceData, trackCheckoutStep } from "@lib/util/ecommerce"
 import { setShippingMethod } from "@lib/data/cart"
 import { retrieveCustomer } from "@lib/data/customer"
 import { calculatePriceForShippingOption } from "@lib/data/fulfillment"
@@ -223,6 +224,10 @@ const Shipping: React.FC<ShippingProps> = ({
       cartId: cart.id,
       shippingMethodId: id,
     })
+      .then(() => {
+        const data = cartEcommerceData(cart)
+        trackCheckoutStep("add_shipping_info", cart.id, id, data && { ...data, shipping_tier: variant })
+      })
       .catch((err) => {
         setShippingMethodId(currentId)
         setError(err.message)

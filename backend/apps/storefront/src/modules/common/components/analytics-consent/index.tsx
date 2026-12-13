@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { usePathname } from "next/navigation"
-import { setEcommerceConsent } from "@lib/util/ecommerce"
+import { setEcommerceConsent, setEcommercePage } from "@lib/util/ecommerce"
 import {
   analyticsPath,
   AnalyticsConsent,
@@ -31,6 +31,7 @@ export default function AnalyticsConsentBanner() {
   const [open, setOpen] = useState(false)
   const [storageFailed, setStorageFailed] = useState(false)
   const lastPath = useRef<string | null>(null)
+  useEffect(() => { setEcommercePage(pathname) }, [pathname])
   const preferencesButton = useRef<HTMLButtonElement>(null)
   const acceptButton = useRef<HTMLButtonElement>(null)
 

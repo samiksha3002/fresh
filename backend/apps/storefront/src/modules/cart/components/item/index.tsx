@@ -1,6 +1,7 @@
 "use client"
 
 import { Table, Text, clx } from "@medusajs/ui"
+import { cartEcommerceData, lineEcommerceData, trackEcommerce } from "@lib/util/ecommerce"
 import { updateLineItem } from "@lib/data/cart"
 import { HttpTypes } from "@medusajs/types"
 import CartItemSelect from "@modules/cart/components/cart-item-select"
@@ -32,6 +33,11 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
       lineId: item.id,
       quantity,
     })
+      .then((cart) => {
+        const delta = quantity - item.quantity
+        if (delta > 0 && cart) trackEcommerce("add_to_cart", cartEcommerceData(cart, item.variant_id || undefined, delta))
+        if (delta < 0) trackEcommerce("remove_from_cart", lineEcommerceData(currencyCode, item, -delta))
+      })
       .catch((err) => {
         setError(err.message)
       })
@@ -75,7 +81,7 @@ const Item = ({ item, type = "full", currencyCode }: ItemProps) => {
       {type === "full" && (
         <Table.Cell>
           <div className="flex gap-2 items-center w-28">
-            <DeleteButton id={item.id} data-testid="product-delete-button" />
+            <DeleteButton analyticsData={lineEcommerceData(currencyCode, item)} id={item.id} data-testid="product-delete-button" />
             <CartItemSelect
               value={item.quantity}
               onChange={(value) => changeQuantity(parseInt(value.target.value))}

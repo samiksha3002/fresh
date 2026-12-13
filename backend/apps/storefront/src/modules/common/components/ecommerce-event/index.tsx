@@ -4,8 +4,7 @@ import { useEffect, useRef } from "react"
 import {
   ANALYTICS_READY,
   EcommerceData,
-  EcommerceName,
-  trackEcommerce,
+  trackPageEcommerce,
   trackPurchase,
 } from "@lib/util/ecommerce"
 
@@ -14,7 +13,7 @@ export default function EcommerceEvent({
   data,
   dedupeKey,
 }: {
-  name: Exclude<EcommerceName, "add_to_cart">
+  name: "view_item" | "view_cart" | "begin_checkout" | "purchase"
   data: EcommerceData | null
   dedupeKey: string
 }) {
@@ -27,7 +26,7 @@ export default function EcommerceEvent({
         void trackPurchase(data).then((success) => {
           if (success) sent.current.add(key)
         })
-      } else if (trackEcommerce(name, data)) {
+      } else if (trackPageEcommerce(name, data, dedupeKey)) {
         sent.current.add(key)
       }
     }

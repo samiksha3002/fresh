@@ -1,5 +1,6 @@
 "use client"
 
+import { cartEcommerceData, trackCheckoutStep } from "@lib/util/ecommerce"
 import { RadioGroup } from "@headlessui/react"
 import { isStripeLike, paymentInfoMap } from "@lib/constants"
 import { initiatePaymentSession } from "@lib/data/cart"
@@ -86,6 +87,8 @@ const Payment = ({
       }
 
       if (!shouldInputCard) {
+        const data = cartEcommerceData(cart)
+        trackCheckoutStep("add_payment_info", cart.id, selectedPaymentMethod, data && { ...data, payment_type: isStripeLike(selectedPaymentMethod) ? "card" : "other" })
         return router.push(
           pathname + "?" + createQueryString("step", "review"),
           {

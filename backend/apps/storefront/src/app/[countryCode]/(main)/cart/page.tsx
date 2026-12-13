@@ -1,3 +1,5 @@
+import EcommerceEvent from "@modules/common/components/ecommerce-event"
+import { cartEcommerceData } from "@lib/util/ecommerce"
 import { retrieveCart } from "@lib/data/cart"
 import { retrieveCustomer } from "@lib/data/customer"
 import CartTemplate from "@modules/cart/templates"
@@ -17,5 +19,5 @@ export default async function Cart() {
 
   const customer = await retrieveCustomer()
 
-  return <CartTemplate cart={cart} customer={customer} />
+  return <>{cart && <EcommerceEvent name="view_cart" data={cartEcommerceData(cart)} dedupeKey={cart.id} />}<CartTemplate cart={cart} customer={customer} /></>
 }

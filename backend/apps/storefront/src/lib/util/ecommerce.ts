@@ -3,6 +3,12 @@ import { analyticsPath, MEASUREMENT_ID, readConsent } from "./analytics"
 
 export const ANALYTICS_READY = "fresh:analytics-ready"
 export type EcommerceName =
+  | "view_item_list"
+  | "select_item"
+  | "view_cart"
+  | "remove_from_cart"
+  | "add_shipping_info"
+  | "add_payment_info"
   | "view_item"
   | "add_to_cart"
   | "begin_checkout"
@@ -12,10 +18,13 @@ export type EcommerceData = {
   value: number
   items: {
     item_id: string
+    item_name?: string
     item_variant?: string
     price: number
     quantity: number
   }[]
+  shipping_tier?: "shipping" | "pickup"
+  payment_type?: "card" | "other"
   transaction_id?: string
   tax?: number
   shipping?: number
@@ -23,6 +32,7 @@ export type EcommerceData = {
 
 type Line = {
   product_id?: string | null
+  product_title?: string | null
   variant_id?: string | null
   quantity: number
   total?: number
@@ -42,6 +52,8 @@ const amount = (value: unknown): value is number =>
   typeof value === "number" && Number.isFinite(value) && value >= 0
 const currency = (value: string) =>
   /^[a-z]{3}$/i.test(value) ? value.toUpperCase() : null
+const itemName = (value: unknown) => typeof value === "string"
+  ? value.replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, 100) || undefined : undefined
 const round = (value: number) => Math.round(value * 1e6) / 1e6
 
 function lineItem(
@@ -59,6 +71,7 @@ function lineItem(
     return null
   return {
     item_id: line.product_id,
+    ...(itemName(line.product_title) ? { item_name: itemName(line.product_title) } : {}),
     ...(validId(line.variant_id, "variant")
       ? { item_variant: line.variant_id }
       : {}),
@@ -118,6 +131,7 @@ export function productViewData(
     items: [
       {
         item_id: product.id,
+        ...(itemName(product.title) ? { item_name: itemName(product.title) } : {}),
         item_variant: variant.id,
         price: price.calculated_amount,
         quantity: 1,
@@ -195,6 +209,7 @@ function safeData(
     return null
   const items = data.items.map((item) => ({
     item_id: item.item_id,
+    ...(itemName(item.item_name) ? { item_name: itemName(item.item_name) } : {}),
     price: item.price,
     quantity: item.quantity,
     ...(validId(item.item_variant, "variant")
@@ -213,6 +228,8 @@ function safeData(
     currency: code,
     value,
     items,
+    ...(name === "add_shipping_info" && ["shipping", "pickup"].includes(data.shipping_tier || "") ? { shipping_tier: data.shipping_tier } : {}),
+    ...(name === "add_payment_info" && ["card", "other"].includes(data.payment_type || "") ? { payment_type: data.payment_type } : {}),
     ...(name === "purchase"
       ? {
           transaction_id: data.transaction_id,
@@ -300,4 +317,38 @@ export async function trackPurchase(
   } catch {
     return false
   }
+}
+
+// Snapshot of catalog fields only; never use a customer-entered line title.
+export function lineEcommerceData(code: string, line: Line, quantity = line.quantity) {
+  if (!Number.isSafeInteger(quantity) || quantity <= 0 || quantity > line.quantity) return null
+  return basketData(code, [line], quantity)
+}
+
+// Successful checkout submissions only, with no historical replay after consent.
+const checkoutEvents = new Set<string>()
+export function trackCheckoutStep(name: "add_shipping_info" | "add_payment_info", cartId: string, choice: string, data: EcommerceData | null) {
+  if (!data) return false
+  const key = JSON.stringify([name, cartId, choice, data])
+  if (checkoutEvents.has(key)) return false
+  if (!trackEcommerce(name, data)) return false
+  checkoutEvents.add(key)
+  if (checkoutEvents.size > 200) checkoutEvents.delete(checkoutEvents.values().next().value!)
+  return true
+}
+
+// Survive component remounts and variant query updates within one page visit.
+let ecommercePage: string | undefined
+const pageEvents = new Set<string>()
+export function setEcommercePage(pathname: string) {
+  if (ecommercePage === pathname) return
+  ecommercePage = pathname
+  pageEvents.clear()
+}
+export function trackPageEcommerce(name: "view_item" | "view_item_list" | "view_cart" | "begin_checkout", data: EcommerceData | null, dedupeKey: string) {
+  setEcommercePage(window.location.pathname)
+  const key = `${name}:${dedupeKey}`
+  if (pageEvents.has(key) || !trackEcommerce(name, data)) return false
+  pageEvents.add(key)
+  return true
 }

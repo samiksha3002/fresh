@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Visible list impression with item_name",
+    "List impression deduplication on readiness retries",
+    "One select_item and one view_item on navigation",
+    "Catalog item names and sanitized location",
+    "Withdrawal disables events across navigation",
+    "Google collection hosts blocked throughout"
+  ],
+  "eventNamesBeforeWithdrawal": [
+    "page_view",
+    "view_item_list",
+    "select_item",
+    "page_view",
+    "view_item"
+  ]
+}

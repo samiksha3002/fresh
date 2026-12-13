@@ -505,7 +505,7 @@
       ...(await getAuthHeaders()),
     }
 
-    await sdk.store.cart
+    return await sdk.store.cart
       .updateLineItem(
         cartId,
         lineId,
@@ -515,7 +515,7 @@
         {},
         headers
       )
-      .then(async () => {
+      .then(async (response) => {
         const cartCacheTag =
           await getCacheTag("carts")
 
@@ -527,6 +527,7 @@
         revalidateTag(
           fulfillmentCacheTag
         )
+        return response?.cart
       })
       .catch(medusaError)
   }

@@ -9,6 +9,7 @@ import {
 import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
 import { Button } from "@medusajs/ui"
+import { lineEcommerceData } from "@lib/util/ecommerce"
 import DeleteButton from "@modules/common/components/delete-button"
 import LineItemOptions from "@modules/common/components/line-item-options"
 import LineItemPrice from "@modules/common/components/line-item-price"
@@ -163,7 +164,7 @@ const CartDropdown = ({
                               </div>
                             </div>
                           </div>
-                          <DeleteButton
+                          <DeleteButton analyticsData={lineEcommerceData(cartState.currency_code, item)}
                             id={item.id}
                             className="mt-1"
                             data-testid="cart-item-remove-button"
