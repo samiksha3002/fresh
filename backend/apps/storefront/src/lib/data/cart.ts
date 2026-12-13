@@ -429,7 +429,8 @@
         variant_id: variantId,
         quantity,
       },
-      {},
+      // Analytics uses verified, tax-exclusive line totals from the backend.
+      { fields: "+items.total,+items.tax_total" },
       headers
     )
 
@@ -512,7 +513,7 @@
         {
           quantity,
         },
-        {},
+        { fields: "+items.total,+items.tax_total" },
         headers
       )
       .then(async (response) => {
