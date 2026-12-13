@@ -2,7 +2,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import Image from "next/image"
+import ResponsiveHeroImage from "./responsive-image"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 type HeroSlide = {
@@ -135,11 +135,10 @@ const Hero = () => {
           >
             {/* AFTER IMAGE */}
             <div className="absolute inset-0 bg-[var(--kt-sand,#f2ece5)]">
-              <Image
+              <ResponsiveHeroImage
                 src={activeSlide.after}
                 alt={`Skin after ${activeSlide.duration} of Kovea Touch`}
-                fill
-                priority
+                priority={currentSlide === 0}
                 sizes="(min-width: 1024px) 54vw, 100vw"
                 onError={hideBroken}
                 className="object-cover object-center"
@@ -153,11 +152,10 @@ const Hero = () => {
                 clipPath: `polygon(0 0, ${topX}% 0, ${bottomX}% 100%, 0 100%)`,
               }}
             >
-              <Image
+              <ResponsiveHeroImage
                 src={activeSlide.before}
                 alt={`Skin before Kovea Touch, ${activeSlide.concern}`}
-                fill
-                priority
+                priority={currentSlide === 0}
                 sizes="(min-width: 1024px) 54vw, 100vw"
                 onError={hideBroken}
                 className="object-cover object-center"

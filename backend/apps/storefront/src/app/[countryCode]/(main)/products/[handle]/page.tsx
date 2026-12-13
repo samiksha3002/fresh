@@ -1,3 +1,4 @@
+import { breadcrumbs } from "@lib/util/structured-data"
 import { regionalAlternates } from "@lib/util/regional-alternates"
 import { buildCanonicalUrl } from "@lib/util/canonical-url"
 import { productJsonLd, serializeProductJsonLd } from "@lib/util/product-jsonld"
@@ -186,6 +187,7 @@ export default async function ProductPage(
   return (
     <>
     {structuredData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeProductJsonLd(structuredData) }} />}
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeProductJsonLd(breadcrumbs(params.countryCode, [{ name: "Store", segments: ["store"] }, { name: pricedProduct.title, segments: ["products", params.handle] }])) }} />
     <ProductTemplate
       product={pricedProduct}
       region={region}

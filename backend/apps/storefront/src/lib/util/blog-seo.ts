@@ -1,8 +1,9 @@
+import { organization, articleAuthor } from "./structured-data"
 import { regionalAlternates } from "./regional-alternates"
 import type { Metadata } from "next"
 import type { BlogPost } from "./blog"
 import { safeBlogImage } from "./blog"
-import { buildCanonicalUrl, CANONICAL_ORIGIN } from "./canonical-url"
+import { buildCanonicalUrl } from "./canonical-url"
 
 export function blogArticleMetadata(post: BlogPost, countryCode: string, countries: string[] = []): Metadata {
   const url = buildCanonicalUrl({ countryCode, segments: ["blog", post.slug] })
@@ -28,8 +29,8 @@ export function blogPosting(post: BlogPost, countryCode: string) {
     headline: post.title, description: post.meta_description || post.excerpt || undefined,
     url, mainEntityOfPage: { "@type": "WebPage", "@id": url },
     datePublished: post.published_at, dateModified: post.updated_at,
-    author: { "@type": "Person", name: post.author },
-    publisher: { "@type": "Organization", name: "Kovea Touch", url: CANONICAL_ORIGIN },
+    author: articleAuthor(post.author),
+    publisher: organization,
     ...(image ? { image: [image] } : {}),
     articleSection: post.category || undefined, keywords: post.tags.join(", "), inLanguage: "en",
   }

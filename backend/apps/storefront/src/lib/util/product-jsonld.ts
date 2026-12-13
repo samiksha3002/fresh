@@ -33,12 +33,18 @@ export function productJsonLd(product: HttpTypes.StoreProduct, country: string, 
   // the shop name are not evidence of a product's manufacturer.
   const brand = product.metadata?.brand_verified === true && typeof product.metadata?.brand === "string"
     ? product.metadata.brand.trim() : undefined
+  const manufacturer = product.metadata?.manufacturer_verified === true && typeof product.metadata?.manufacturer === "string"
+    ? product.metadata.manufacturer.trim() : undefined
+  const mpn = product.metadata?.mpn_verified === true && typeof product.metadata?.mpn === "string"
+    ? product.metadata.mpn.trim() : undefined
   return {
     "@context": "https://schema.org", "@type": "Product", "@id": `${canonical}#product`,
     name: product.title, url: canonical,
     ...(images.length ? { image: images } : {}),
     ...(product.variants?.length === 1 && offers[0].sku ? { sku: offers[0].sku } : {}),
     ...(brand ? { brand: { "@type": "Brand", name: brand } } : {}),
+    ...(manufacturer ? { manufacturer: { "@type": "Organization", name: manufacturer } } : {}),
+    ...(mpn ? { mpn } : {}),
     offers,
   }
 }

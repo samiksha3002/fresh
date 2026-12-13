@@ -1,0 +1,17 @@
+{
+  "conditions": "Chrome headless, 390x844/DPR1, CPU4x,1.6Mbps down/750Kbps up,150ms latency,cold browser cache,30s observation,3 runs alternating order,identical loopback catalog; lab only, carousel unchanged",
+  "summary": [
+    {
+      "path": "/us",
+      "before": {
+        "medianLcpMs": 23712,
+        "medianImageBytes": 5401413
+      },
+      "after": {
+        "medianLcpMs": 1316,
+        "medianImageBytes": 2297109
+      },
+      "lcpImprovementPercent": 94.5
+    }
+  ]
+}

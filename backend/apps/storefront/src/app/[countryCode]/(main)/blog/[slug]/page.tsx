@@ -1,3 +1,4 @@
+import { breadcrumbs } from "@lib/util/structured-data"
 import { getRegionalCountries } from "@lib/data/regional-indexing"
 import type { Metadata } from "next"
 import Link from "next/link"
@@ -27,6 +28,7 @@ export default async function BlogArticlePage({ params }: Props) {
   const { html, productHandles } = renderBlogMarkdown(post.content, countryCode)
   return <article className="pb-16 sm:pb-24">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(blogPosting(post, countryCode)) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumbs(countryCode, [{ name: "The Kovea Edit", segments: ["blog"] }, { name: post.title, segments: ["blog", post.slug] }])) }} />
     <header className="content-container pt-9 sm:pt-12">
       <nav aria-label="Breadcrumb" className="text-xs text-[var(--kt-secondary)]"><Link href={`/${countryCode}/blog`} className="hover:text-[var(--kt-primary)]">The Kovea Edit</Link><span aria-hidden="true" className="mx-3">/</span><span>Story</span></nav>
       <div className="mx-auto max-w-4xl py-12 text-center sm:py-16">
