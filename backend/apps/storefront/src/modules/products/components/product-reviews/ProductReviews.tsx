@@ -33,6 +33,7 @@ const ProductReviews = ({
 
   const [reviews, setReviews] = useState<Testimonial[]>([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
 
   // Review form
   const [showForm, setShowForm] = useState(false)
@@ -53,15 +54,13 @@ const ProductReviews = ({
   const loadReviews = async () => {
     try {
       setLoading(true)
+      setLoadError(false)
 
       const response = await fetch(
-        `${MEDUSA_BACKEND_URL}/store/testimonials?product_id=${encodeURIComponent(
+        `/api/testimonials?product_id=${encodeURIComponent(
           productId
         )}`,
         {
-          headers: {
-            "x-publishable-api-key": PUBLISHABLE_KEY,
-          },
           cache: "no-store",
         }
       )
@@ -72,9 +71,11 @@ const ProductReviews = ({
 
       const data = await response.json()
 
-      setReviews(data.testimonials || [])
+      if (!Array.isArray(data.testimonials)) throw new Error("Invalid reviews response")
+      setReviews(data.testimonials)
     } catch (error) {
-      console.error("Failed to load product reviews:", error)
+      setReviews([])
+      setLoadError(true)
     } finally {
       setLoading(false)
     }
@@ -226,6 +227,11 @@ const ProductReviews = ({
 
   return (
     <section className="border-t border-zinc-100 mt-12 pt-10">
+      {loadError && (
+        <p role="status" className="mb-4 text-sm text-zinc-600">
+          Reviews could not be loaded. <button type="button" className="underline" onClick={loadReviews}>Try again</button>
+        </p>
+      )}
 
       {/* =====================================================
           HEADER
@@ -456,7 +462,7 @@ const ProductReviews = ({
           EMPTY STATE
       ====================================================== */}
 
-      {!loading && reviews.length === 0 && (
+      {!loading && !loadError && reviews.length === 0 && (
         <div className="mt-8 rounded-2xl bg-zinc-50 p-8 text-center">
 
           <div className="text-3xl text-zinc-300">

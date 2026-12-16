@@ -35,3 +35,10 @@ test("anonymous proxy hides network errors", async () => {
   assert.deepEqual(output.body, {error:"Failed to load testimonials"})
   assert.equal(output.options.status, 500)
 })
+
+test("product review reads forward only the encoded product filter", async () => {
+  let destination
+  const route = load(proxyPath, {URL, fetch:async url=>{destination=url;return {ok:true,json:async()=>({testimonials:[]})}}}, {"next/server":{NextResponse:{json:(body,options)=>({body,options})}}})
+  await route.GET({url:"https://store.invalid/api/testimonials?product_id=prod%26test&customer_email=private"})
+  assert.equal(destination,"https://backend.invalid/store/testimonials?product_id=prod%26test")
+})

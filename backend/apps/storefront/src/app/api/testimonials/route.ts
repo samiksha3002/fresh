@@ -7,7 +7,7 @@ const BACKEND_URL =
 const PUBLISHABLE_KEY =
   process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY
 
-export async function GET() {
+export async function GET(request?: Request) {
   try {
     if (!BACKEND_URL) {
       return NextResponse.json(
@@ -23,8 +23,10 @@ export async function GET() {
       )
     }
 
+    const productId = request ? new URL(request.url).searchParams.get("product_id") : null
+    const query = productId ? `?product_id=${encodeURIComponent(productId)}` : ""
     const response = await fetch(
-      `${BACKEND_URL}/store/testimonials`,
+      `${BACKEND_URL}/store/testimonials${query}`,
       {
         method: "GET",
         headers: {

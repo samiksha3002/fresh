@@ -6,7 +6,6 @@ import { retrieveCustomer } from "@lib/data/customer"
 import { getBaseURL } from "@lib/util/env"
 
 import CartMismatchBanner from "@modules/layout/components/cart-mismatch-banner"
-import WelcomePopup from "@modules/layout/components/welcome-popup"
 import Footer from "@modules/layout/templates/footer"
 import Nav from "@modules/layout/templates/nav"
 
@@ -26,9 +25,7 @@ export default async function PageLayout(props: {
   return (
     <>
       <Nav />
-
-      {/* Welcome offer popup */}
-      <WelcomePopup />
+      {/* Welcome offers require a verified promotion and a working signup flow. */}
 
       {customer && cart && (
         <CartMismatchBanner customer={customer} cart={cart} />

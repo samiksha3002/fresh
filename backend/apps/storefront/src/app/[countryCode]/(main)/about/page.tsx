@@ -45,7 +45,7 @@ export default function AboutPage() {
           <div className="grid items-end gap-12 lg:grid-cols-[1.25fr_0.75fr]">
             <div>
               <p className="mb-7 text-[10px] font-medium uppercase tracking-[0.28em] text-[#77736b]">
-                About Koviea Touch
+                About Kovea Touch
               </p>
 
              
@@ -55,7 +55,7 @@ export default function AboutPage() {
               <div className="mb-8 h-px w-16 bg-[#25231f]" />
 
               <p className="text-[15px] leading-7 text-[#5f5b54]">
-                At Koviea Touch, we believe that taking care of your skin
+                At Kovea Touch, we believe that taking care of your skin
                 shouldn&apos;t be limited by borders.
               </p>
 
@@ -110,7 +110,7 @@ export default function AboutPage() {
                 <p>
                   We understand that finding authentic products 
                   can sometimes feel complicated when you live thousands of
-                  miles away. Koviea Touch was created to make that experience
+                  miles away. Kovea Touch was created to make that experience
                   easier, more reliable, and more personal.
                 </p>
 
@@ -232,14 +232,14 @@ export default function AboutPage() {
 
               <div className="mt-9 space-y-6 text-[15px] leading-8 text-white/65">
                 <p>
-                  KKovea Touch has always had a deep connection with personal care,
+                  Kovea Touch has always had a deep connection with personal care,
                   beauty, wellness, and everyday rituals. We want to make
                   those familiar products easier to access, no matter where
                   life takes you.
                 </p>
 
                 <p>
-                  Koviea Touch connects you with  personal
+                  Kovea Touch connects you with  personal
                   care products while keeping the experience simple,
                   thoughtful, and dependable.
                 </p>
