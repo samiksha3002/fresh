@@ -207,7 +207,7 @@ export default function AnalyticsConsentBanner() {
           setOpen(true)
           requestAnimationFrame(() => acceptButton.current?.focus())
         }}
-        className="fixed bottom-[calc(0.75rem+var(--mobile-cart-height,0px))] lg:bottom-3 left-3 z-[110] min-h-11 rounded border border-[#2b2724]/30 bg-white px-3 py-2 text-xs text-[#2b2724] shadow focus-visible:outline focus-visible:outline-2"
+        className="relative lg:fixed lg:bottom-3 lg:left-3 z-[110] min-h-11 rounded border border-[#2b2724]/30 bg-white px-3 py-2 text-xs text-[#2b2724] shadow focus-visible:outline focus-visible:outline-2"
       >
         Cookie preferences
       </button>

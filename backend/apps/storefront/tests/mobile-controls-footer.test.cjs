@@ -61,12 +61,15 @@ test("floating controls track actual cart-bar height, resizing and transition un
   assert.equal(properties.has("--mobile-cart-height"), false)
   assert.equal(actions.props.ref(null), undefined)
 })
-test("all floating controls reserve mobile cart space and retain desktop offsets", () => {
+test("support controls use mobile document flow and retain desktop offsets", () => {
   for (const [component, desktop] of [["whatsapp-popup", "lg:bottom-6"], ["consultation-popup", "lg:bottom-[98px]"], ["analytics-consent", "lg:bottom-3"]]) {
     const source = fs.readFileSync(path.join(root, `modules/common/components/${component}/index.tsx`), "utf8")
-    assert.ok(source.includes("var(--mobile-cart-height,0px)"), component)
+    assert.ok(source.includes('className="relative lg:fixed'), component)
     assert.ok(source.includes(desktop), component)
   }
+  const layout = fs.readFileSync(path.join(root, "app/layout.tsx"), "utf8")
+  assert.ok(layout.includes('data-testid="storefront-support"'))
+  assert.ok(layout.includes("pb-[calc(1rem+var(--mobile-cart-height,0px))]"))
 })
 for (const [country, label] of [["us", "USD $"], ["gb", "GBP £"], ["au", "AUD A$"]]) {
   test(`${country}: layout passes route country to footer; badge is ${label}`, async () => {

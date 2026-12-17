@@ -27,10 +27,10 @@ export default function WhatsAppPopup() {
   }
 
   return (
-    <div className="fixed bottom-[calc(1.5rem+var(--mobile-cart-height,0px))] lg:bottom-6 right-6 z-[100]">
+    <div className="relative lg:fixed lg:bottom-6 lg:right-6 z-[100]">
       {/* WhatsApp Popup */}
       {showPopup && isOpen && (
-        <div className="absolute bottom-[72px] right-0 w-[300px] overflow-hidden rounded-2xl border border-[#2b2724]/10 bg-white shadow-[0_12px_40px_rgba(43,39,36,0.16)]">
+        <div className="fixed inset-x-4 bottom-[calc(1rem+var(--mobile-cart-height,0px))] lg:absolute lg:inset-x-auto lg:bottom-[72px] lg:right-0 lg:w-[300px] max-h-[70dvh] overflow-y-auto rounded-2xl border border-[#2b2724]/10 bg-white shadow-[0_12px_40px_rgba(43,39,36,0.16)]">
           {/* Header */}
           <div className="flex items-start justify-between border-b border-[#2b2724]/10 px-5 py-4">
             <div>

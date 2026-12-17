@@ -30,9 +30,11 @@ export default function RootLayout(props: { children: React.ReactNode }) {
           {props.children}
         </main>
 
-        <ConsultationPopup />
-        <WhatsAppPopup />
-        <AnalyticsConsentBanner />
+        <div data-testid="storefront-support" className="flex flex-wrap items-center justify-center gap-4 px-4 pt-4 pb-[calc(1rem+var(--mobile-cart-height,0px))] lg:block lg:p-0">
+          <ConsultationPopup />
+          <WhatsAppPopup />
+          <AnalyticsConsentBanner />
+        </div>
       </body>
     </html>
   )

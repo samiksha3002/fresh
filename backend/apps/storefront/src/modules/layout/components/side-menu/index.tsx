@@ -10,10 +10,12 @@ import CountrySelect from "../country-select"
 import LanguageSelect from "../language-select"
 import { HttpTypes } from "@medusajs/types"
 import { Locale } from "@lib/data/locales"
+import { skinConcernLinks } from "@lib/util/storefront-navigation"
 
 const SideMenuItems = {
   Home: "/",
   Store: "/store",
+  Search: "/search",
   Blog: "/blog",
   Account: "/account",
   Cart: "/cart",
@@ -69,28 +71,43 @@ const SideMenu = ({ regions, locales, currentLocale = null }: SideMenuProps) => 
                     data-testid="nav-menu-popup"
                     className="flex flex-col h-full bg-[rgba(3,7,18,0.5)] rounded-rounded justify-between p-6"
                   >
-                    <div className="flex justify-end" id="xmark">
-                      <button data-testid="close-menu-button" onClick={close}>
+                    <div className="flex justify-end shrink-0" id="xmark">
+                      <button aria-label="Close menu" data-testid="close-menu-button" onClick={close}>
                         <XMark />
                       </button>
                     </div>
-                    <ul className="flex flex-col gap-6 items-start justify-start">
-                      {Object.entries(SideMenuItems).map(([name, href]) => {
-                        return (
-                          <li key={name}>
-                            <LocalizedClientLink
-                              href={href}
-                              className="text-3xl leading-10 hover:text-ui-fg-disabled"
-                              onClick={close}
-                              data-testid={`${name.toLowerCase()}-link`}
-                            >
-                              {name}
-                            </LocalizedClientLink>
-                          </li>
-                        )
-                      })}
-                    </ul>
-                    <div className="flex flex-col gap-y-6">
+                    <div className="min-h-0 flex-1 overflow-y-auto py-4 my-2">
+                      <ul className="flex flex-col gap-6 items-start justify-start">
+                        {Object.entries(SideMenuItems).map(([name, href]) => {
+                          return (
+                            <li key={name}>
+                              <LocalizedClientLink
+                                href={href}
+                                className="text-3xl leading-10 hover:text-ui-fg-disabled"
+                                onClick={close}
+                                data-testid={`${name.toLowerCase()}-link`}
+                              >
+                                {name}
+                              </LocalizedClientLink>
+                            </li>
+                          )
+                        })}
+                      </ul>
+                      <details className="mt-6" data-testid="mobile-categories">
+                        <summary className="cursor-pointer text-xl py-2">Skin Concerns</summary>
+                        <ul className="flex flex-col gap-1 mt-2">
+                          {skinConcernLinks.map(([name, handle]) => (
+                            <li key={handle}>
+                              <LocalizedClientLink href={`/categories/${handle}`} onClick={close}
+                                className="block py-3 text-base hover:underline">{name}</LocalizedClientLink>
+                            </li>
+                          ))}
+                          <li><LocalizedClientLink href="/categories/hair-loss/care" onClick={close}
+                            className="block py-3 text-base hover:underline">Hair Care</LocalizedClientLink></li>
+                        </ul>
+                      </details>
+                    </div>
+                    <div className="flex flex-col gap-y-6 shrink-0">
                       {!!locales?.length && (
                         <div
                           className="flex justify-between"
@@ -129,7 +146,7 @@ const SideMenu = ({ regions, locales, currentLocale = null }: SideMenuProps) => 
                         />
                       </div>
                       <Text className="flex justify-between txt-compact-small">
-                        © {new Date().getFullYear()} Medusa Store. All rights
+                        © {new Date().getFullYear()} Kovea Touch. All rights
                         reserved.
                       </Text>
                     </div>

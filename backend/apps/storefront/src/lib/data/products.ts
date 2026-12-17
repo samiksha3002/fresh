@@ -62,7 +62,10 @@ export const listProducts = async ({
       region_id: region.id,
     },
     headers,
-    ...(queryParams?.handle
+    // Category eligibility is read fresh by regional-indexing. Serving an older
+    // product/count response here can show an empty published category or mix
+    // stale page one with current later pages after a catalog update.
+    ...(queryParams?.handle || queryParams?.category_id?.length || queryParams?.q
       ? { cache: "no-store" as const }
       : { next: { ...next, revalidate: 60 }, cache: "force-cache" as const }),
   })

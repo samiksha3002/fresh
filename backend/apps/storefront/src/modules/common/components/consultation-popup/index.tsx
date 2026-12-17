@@ -37,13 +37,13 @@ export default function ConsultationPopup() {
   if (!showButton) return null
 
   return (
-    <div className="fixed bottom-[calc(92px+var(--mobile-cart-height,0px))] right-5 z-[99] sm:bottom-[calc(98px+var(--mobile-cart-height,0px))] lg:bottom-[98px] sm:right-6">
+    <div className="relative lg:fixed lg:bottom-[98px] lg:right-6 z-[99]">
       {/* ====================================================== */}
       {/* CONSULTATION POPUP */}
       {/* ====================================================== */}
 
       {isOpen && (
-        <div className="absolute bottom-[70px] right-0 w-[310px] overflow-hidden rounded-[20px] border border-[#2b2724]/10 bg-white shadow-[0_16px_50px_rgba(43,39,36,0.18)]">
+        <div className="fixed inset-x-4 bottom-[calc(1rem+var(--mobile-cart-height,0px))] lg:absolute lg:inset-x-auto lg:bottom-[70px] lg:right-0 lg:w-[310px] max-h-[70dvh] overflow-y-auto rounded-[20px] border border-[#2b2724]/10 bg-white shadow-[0_16px_50px_rgba(43,39,36,0.18)]">
           {/* Header */}
           <div className="flex items-start justify-between border-b border-[#2b2724]/10 px-5 py-4">
             <div>
