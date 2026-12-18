@@ -1,5 +1,6 @@
 import { breadcrumbs } from "@lib/util/structured-data"
 import { regionalAlternates } from "@lib/util/regional-alternates"
+import { getProductSeo } from "@lib/util/product-seo"
 import { buildCanonicalUrl } from "@lib/util/canonical-url"
 import { productJsonLd, serializeProductJsonLd } from "@lib/util/product-jsonld"
 import { getProductCountries } from "@lib/data/regional-indexing"
@@ -134,13 +135,14 @@ export async function generateMetadata(
     equivalentProductVariants: true,
   }, countries)
   const canonical = alternates.canonical
+  const seo = getProductSeo(handle, params.countryCode, product.title)
   return {
-    title: `${product.title} | Kovea Touch`,
-    description: `${product.title}`,
+    title: seo.title,
+    description: seo.description,
     alternates,
     openGraph: {
-      title: `${product.title} | Kovea Touch`,
-      description: `${product.title}`,
+      title: seo.title,
+      description: seo.description,
       url: canonical,
       images: product.thumbnail ? [product.thumbnail] : [],
     },
