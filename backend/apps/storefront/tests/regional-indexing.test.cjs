@@ -83,7 +83,16 @@ function catalog(options = {}) {
 test("sitemap excludes unsupported regions, drafts, private categories and invalid routes; every alternate is reciprocal", async () => {
   const f = catalog(), rows = await f.load("app/sitemap.ts").default()
   const byUrl = new Map(rows.map(row => [row.url, row]))
-  assert.equal(rows.length, 17)
+  assert.equal(rows.length, 38)
+  for (const country of ["us", "gb", "au"]) {
+    for (const route of ["about", "contact", "faq", "privacy-policy", "refund-policy", "shipping-policy", "terms-of-service"]) {
+      assert.ok(byUrl.has(`https://www.koveatouch.com/${country}/${route}`), `Missing public information page: ${country}/${route}`)
+    }
+    for (const route of ["cart", "checkout", "account", "track-order", "dermatologist-consultation"]) {
+      assert.ok(!byUrl.has(`https://www.koveatouch.com/${country}/${route}`), `Unexpected private/unverified route: ${country}/${route}`)
+    }
+  }
+  assert.equal(byUrl.size, rows.length, "Sitemap entries must remain unique")
   for (const row of rows) {
     assert.match(row.url, /^https:\/\/www\.koveatouch\.com\/(us|gb|au)(?:\/|$)/)
     assert.ok(!/draft|hidden|internal|bad|\/in\//.test(row.url))

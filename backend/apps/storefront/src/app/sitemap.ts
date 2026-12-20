@@ -20,6 +20,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   add([], countries)
   add(["store"], countries)
   add(["blog"], countries)
+  // These existing public pages already declare regional canonicals and are
+  // linked from the storefront, but were missing from sitemap discovery.
+  // Keep transactional, account and unverified consultation routes excluded.
+  for (const route of [
+    "about", "contact", "faq", "privacy-policy", "refund-policy",
+    "shipping-policy", "terms-of-service",
+  ]) add([route], countries)
   for (const post of posts) add(["blog", post.slug], countries, post.updated_at)
   for (const category of categories) add(["categories", ...category.handle.split("/")], countries)
   const products = new Map<string, string[]>()
