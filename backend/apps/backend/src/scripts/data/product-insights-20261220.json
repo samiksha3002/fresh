@@ -1,0 +1,2702 @@
+[
+  {
+    "product_id": "prod_01M5S7VN7JE4AZ3ZPW85SQFP9D",
+    "content": "Catalog product name: Ezanic Azelaic Acid.",
+    "source_field": "title",
+    "source_text": "Ezanic Azelaic Acid",
+    "id": "pins_20261220_0001",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VP571FNMZ5Z1H82KGCF1",
+    "content": "Catalog product name: Adapalene Gel 0.1%.",
+    "source_field": "title",
+    "source_text": "Adapalene Gel 0.1%",
+    "id": "pins_20261220_0002",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VPZB992PARF9552K1KT2",
+    "content": "Catalog product name: Kisocare – Azelaic Acid Cream 20%.",
+    "source_field": "title",
+    "source_text": "Kisocare – Azelaic Acid Cream 20%",
+    "id": "pins_20261220_0003",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VQMG2B2QAP28MF2H82M1",
+    "content": "Catalog product name: Cos De BAHA Azelaic Acid 15% Serum.",
+    "source_field": "title",
+    "source_text": "Cos De BAHA Azelaic Acid 15% Serum",
+    "id": "pins_20261220_0004",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VR8V89FT6J9KVNXEPKSN",
+    "content": "Catalog product name: Cos De BAHA Azelaic Acid 20% Serum.",
+    "source_field": "title",
+    "source_text": "Cos De BAHA Azelaic Acid 20% Serum",
+    "id": "pins_20261220_0005",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VS47HX6RH01JS50Y4Q24",
+    "content": "Catalog product name: John Jeff - 20% Azelaic Acid Acne Treatment Gel.",
+    "source_field": "title",
+    "source_text": "John Jeff - 20% Azelaic Acid Acne Treatment Gel",
+    "id": "pins_20261220_0006",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VSS3FW573C2H0BHPDH28",
+    "content": "Catalog product name: Benzoyl Peroxide Acne Treatment – BENZAC AC 5% Gel.",
+    "source_field": "title",
+    "source_text": "Benzoyl Peroxide Acne Treatment – BENZAC AC 5% Gel",
+    "id": "pins_20261220_0007",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VTEAM0VN875AJYXCJ29N",
+    "content": "Catalog product name: Salicylic Acid Cleanser - Cosrx.",
+    "source_field": "title",
+    "source_text": "Salicylic Acid Cleanser - Cosrx",
+    "id": "pins_20261220_0008",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VV4MZXVFDKSF3V2ZWBZA",
+    "content": "Catalog product name: LION Pair Acne Cream.",
+    "source_field": "title",
+    "source_text": "LION Pair Acne Cream",
+    "id": "pins_20261220_0009",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VVV56T2C3WZJV8RNE5MZ",
+    "content": "Catalog product name: Salicylic Acid 1% by Zitcare S.",
+    "source_field": "title",
+    "source_text": "Salicylic Acid 1% by Zitcare S",
+    "id": "pins_20261220_0010",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VX3XQ5YGDSH1Y6XJEZFD",
+    "content": "Catalog product name: Cos De Baha Salicylic Acid Serum 2%.",
+    "source_field": "title",
+    "source_text": "Cos De Baha Salicylic Acid Serum 2%",
+    "id": "pins_20261220_0011",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VXTNV9GYRQ029J7WFX67",
+    "content": "Catalog product name: SkinCeuticals BLEMISH + AGE DEFENSE 1 fl oz.",
+    "source_field": "title",
+    "source_text": "SkinCeuticals BLEMISH + AGE DEFENSE 1 fl oz",
+    "id": "pins_20261220_0012",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VYEEK8E1TB317TJRNBZ1",
+    "content": "Catalog product name: Minimalist Salicylic Acid Face Wash and Body Wash Combo.",
+    "source_field": "title",
+    "source_text": "Minimalist Salicylic Acid Face Wash and Body Wash Combo",
+    "id": "pins_20261220_0013",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VZ4XYWW8G388ETQBD5M7",
+    "content": "Catalog product name: Benzac AC Wash (Galderma).",
+    "source_field": "title",
+    "source_text": "Benzac AC Wash (Galderma)",
+    "id": "pins_20261220_0014",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VZYWMM2S06M4T9TRG845",
+    "content": "Catalog product name: Skinaa Azelaic Acid Serum For Dark Spots And Skin Texture.",
+    "source_field": "title",
+    "source_text": "Skinaa Azelaic Acid Serum For Dark Spots And Skin Texture",
+    "id": "pins_20261220_0015",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W0QSGHGQ3WV000792RQJ",
+    "content": "Catalog product name: Differin Acne Retinoid Face and Body Treatment Gel Adapalene 0.1% 45g - Imperfect Box.",
+    "source_field": "title",
+    "source_text": "Differin Acne Retinoid Face and Body Treatment Gel Adapalene 0.1% 45g - Imperfect Box",
+    "id": "pins_20261220_0016",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W1BX5XBBR7X0PMGP19WM",
+    "content": "Catalog product name: The Ordinary Salicylic Acid 2% Anhydrous Pore Clearing Serum: Exfoliate, Reduce Acne & Blemishes for Clear, Smooth Skin.",
+    "source_field": "title",
+    "source_text": "The Ordinary Salicylic Acid 2% Anhydrous Pore Clearing Serum: Exfoliate, Reduce Acne & Blemishes for Clear, Smooth Skin",
+    "id": "pins_20261220_0017",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W1ZPWR87R5AZAENPSQC5",
+    "content": "Catalog product name: Minimalist 2% Salicylic Acid Face Wash.",
+    "source_field": "title",
+    "source_text": "Minimalist 2% Salicylic Acid Face Wash",
+    "id": "pins_20261220_0018",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W2MPE8CXA09V6Q2VQ04F",
+    "content": "Catalog product name: La Roche Posay Effaclar Gel Facial Cleansing Gel for Acne-Prone Skin, 400ml - Gentle, Dermatologically Tested, Sensitive Skin Friendly.",
+    "source_field": "title",
+    "source_text": "La Roche Posay Effaclar Gel Facial Cleansing Gel for Acne-Prone Skin, 400ml - Gentle, Dermatologically Tested, Sensitive Skin Friendly",
+    "id": "pins_20261220_0019",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W38TY87NYPAW5J3C0KFY",
+    "content": "Catalog product name: Medicube Zero Pore Pad Mild.",
+    "source_field": "title",
+    "source_text": "Medicube Zero Pore Pad Mild",
+    "id": "pins_20261220_0020",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W3YMS982PEBC7FNMJYGX",
+    "content": "Catalog product name: La Roche Posay Effaclar K (+) Sebum Control Face Moisturizer for Oily Skin - Non-Comedogenic & Hypoallergenic.",
+    "source_field": "title",
+    "source_text": "La Roche Posay Effaclar K (+) Sebum Control Face Moisturizer for Oily Skin - Non-Comedogenic & Hypoallergenic",
+    "id": "pins_20261220_0021",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W4N9F3AY1VBDYYAZDWVN",
+    "content": "Catalog product name: The Ordinary Salicylic Acid 0.5% Body Serum - Acne Treatment, Exfoliating, Vegan & Cruelty-Free.",
+    "source_field": "title",
+    "source_text": "The Ordinary Salicylic Acid 0.5% Body Serum - Acne Treatment, Exfoliating, Vegan & Cruelty-Free",
+    "id": "pins_20261220_0022",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W5BKDA6W2BFH8HZDV9GV",
+    "content": "Catalog product name: Medicube Zero Pore One Day Cream.",
+    "source_field": "title",
+    "source_text": "Medicube Zero Pore One Day Cream",
+    "id": "pins_20261220_0023",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W616DPJ7K18JNA2V92RA",
+    "content": "Catalog product name: Cosrx Original Clear Pad.",
+    "source_field": "title",
+    "source_text": "Cosrx Original Clear Pad",
+    "id": "pins_20261220_0024",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W6N2ZHDJ0E5T904PSADK",
+    "content": "Catalog product name: CeraVe Cleanser, Acne Control️.",
+    "source_field": "title",
+    "source_text": "CeraVe Cleanser, Acne Control️",
+    "id": "pins_20261220_0025",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W7B4WQYZSD0BMZMBKAJH",
+    "content": "Catalog product name: CeraVe SA Cleanser, Renewing.",
+    "source_field": "title",
+    "source_text": "CeraVe SA Cleanser, Renewing",
+    "id": "pins_20261220_0026",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W7YQ3HJBTQNYAVYNBCW3",
+    "content": "Catalog product name: CeraVe Acne Foaming Wash Cream, 5 oz.",
+    "source_field": "title",
+    "source_text": "CeraVe Acne Foaming Wash Cream, 5 oz",
+    "id": "pins_20261220_0027",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W8M76CR45P4MWFY1Y08N",
+    "content": "Catalog product name: PanOxyl 10% Benzoyl Peroxide Acne Foaming Wash, Maximum Strength.",
+    "source_field": "title",
+    "source_text": "PanOxyl 10% Benzoyl Peroxide Acne Foaming Wash, Maximum Strength",
+    "id": "pins_20261220_0028",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W9B38H2QEP9KE97BR4NX",
+    "content": "Catalog product name: Differin Daily Deep Cleanser Benzoyl Peroxide 5% A....",
+    "source_field": "title",
+    "source_text": "Differin Daily Deep Cleanser Benzoyl Peroxide 5% A...",
+    "id": "pins_20261220_0029",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WA1904MK2V4G2PNE26YD",
+    "content": "Catalog product name: Differin Acne Treatment Gel, 30 Day Supply, Retino....",
+    "source_field": "title",
+    "source_text": "Differin Acne Treatment Gel, 30 Day Supply, Retino...",
+    "id": "pins_20261220_0030",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WAQRP6Q6B533RYK9D4XA",
+    "content": "Catalog product name: Neutrogena Acne Body Clear Body Wash, 2% Salicylic....",
+    "source_field": "title",
+    "source_text": "Neutrogena Acne Body Clear Body Wash, 2% Salicylic...",
+    "id": "pins_20261220_0031",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WBEY12C477J6RGPZ7Z9Y",
+    "content": "Catalog product name: PanOxyl® Acne Creamy Wash, 6 oz. 30316022706.",
+    "source_field": "title",
+    "source_text": "PanOxyl® Acne Creamy Wash, 6 oz. 30316022706",
+    "id": "pins_20261220_0032",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WC4H8FP943XNNB2W8QNN",
+    "content": "Catalog product name: PanOxyl 4% Benzoyl Peroxide Acne Creamy Wash, Gentle, pH Balanced.",
+    "source_field": "title",
+    "source_text": "PanOxyl 4% Benzoyl Peroxide Acne Creamy Wash, Gentle, pH Balanced",
+    "id": "pins_20261220_0033",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WCV117PGGREPSSV6C5Q5",
+    "content": "Catalog product name: CeraVe SA Cream For Rough And Bumpy Skin, Moisturizer - 12oz.",
+    "source_field": "title",
+    "source_text": "CeraVe SA Cream For Rough And Bumpy Skin, Moisturizer - 12oz",
+    "id": "pins_20261220_0034",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WDHA6G4JMWVVPEKX44W4",
+    "content": "Catalog product name: La Roche-Posay Effaclar Adapalene Gel 0.1% Retinoid Cream for Acne, 45g.",
+    "source_field": "title",
+    "source_text": "La Roche-Posay Effaclar Adapalene Gel 0.1% Retinoid Cream for Acne, 45g",
+    "id": "pins_20261220_0035",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WE7Y5J3SBXPFKFGK1WQY",
+    "content": "Catalog product name: Medicube Zero Pore Pad 2.0.",
+    "source_field": "title",
+    "source_text": "Medicube Zero Pore Pad 2.0",
+    "id": "pins_20261220_0036",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WEY5KJZRKV2RRC1XT4VP",
+    "content": "Catalog product name: Cosrx AHA/BHA Clarifying Treatment Toner.",
+    "source_field": "title",
+    "source_text": "Cosrx AHA/BHA Clarifying Treatment Toner",
+    "id": "pins_20261220_0037",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WFMKTYF5YPG119JYEECJ",
+    "content": "Catalog product name: Sebamed Clear Face Care Gel.",
+    "source_field": "title",
+    "source_text": "Sebamed Clear Face Care Gel",
+    "id": "pins_20261220_0038",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WGB040RK4EH6ZD8ZXYY1",
+    "content": "Catalog product name: BeBodywise Hydrocolloid Acne Pimple Patch.",
+    "source_field": "title",
+    "source_text": "BeBodywise Hydrocolloid Acne Pimple Patch",
+    "id": "pins_20261220_0039",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WH01JQV160C9DGE5JYBA",
+    "content": "Catalog product name: BeBodywise 2% Salicylic Acid Face Wash for Acne-Prone Skin.",
+    "source_field": "title",
+    "source_text": "BeBodywise 2% Salicylic Acid Face Wash for Acne-Prone Skin",
+    "id": "pins_20261220_0040",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WHT1SB83CA8S4DF6SVZR",
+    "content": "Catalog product name: BeBodywise Acne Spot Correction Gel.",
+    "source_field": "title",
+    "source_text": "BeBodywise Acne Spot Correction Gel",
+    "id": "pins_20261220_0041",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WJH615EDAF4GYZJ8DVRB",
+    "content": "Catalog product name: Minimalist Salicylic Acid 2%.",
+    "source_field": "title",
+    "source_text": "Minimalist Salicylic Acid 2%",
+    "id": "pins_20261220_0042",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WK4V88QXVR27ZPCXC42M",
+    "content": "Catalog product name: BeBodywise 1% Salicylic Acid Body Wash.",
+    "source_field": "title",
+    "source_text": "BeBodywise 1% Salicylic Acid Body Wash",
+    "id": "pins_20261220_0043",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WKTHWK76FSQ4TCHNFD12",
+    "content": "Catalog product name: Cos De BAHA Salicylic Acid 2% Liquid.",
+    "source_field": "title",
+    "source_text": "Cos De BAHA Salicylic Acid 2% Liquid",
+    "id": "pins_20261220_0044",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WMF52Z7J1FMH6R0YX9D7",
+    "content": "Catalog product name: Sebogel – Acne Treatment Gel.",
+    "source_field": "title",
+    "source_text": "Sebogel – Acne Treatment Gel",
+    "id": "pins_20261220_0045",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA1VY9S1Z06K5A5E0K53C",
+    "content": "Catalog product name: Glycolic Acid Cream 12%.",
+    "source_field": "title",
+    "source_text": "Glycolic Acid Cream 12%",
+    "id": "pins_20261220_0046",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA2J97CMCBD5MS75TD6YX",
+    "content": "Catalog product name: Glycolic Acid 12% by KLM – Exfoliating Treatment for Smooth, Radiant Skin.",
+    "source_field": "title",
+    "source_text": "Glycolic Acid 12% by KLM – Exfoliating Treatment for Smooth, Radiant Skin",
+    "id": "pins_20261220_0047",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA35SJM34VJT7W3ENCAMM",
+    "content": "Catalog product name: Glycolic Acid Cream 6% - Exfoliation & Pigmentation.",
+    "source_field": "title",
+    "source_text": "Glycolic Acid Cream 6% - Exfoliation & Pigmentation",
+    "id": "pins_20261220_0048",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA3RSG85VSN2QYXVQ06CE",
+    "content": "Catalog product name: SOME BY MI - Retinol Intense Advanced Triple Action Eye Cream.",
+    "source_field": "title",
+    "source_text": "SOME BY MI - Retinol Intense Advanced Triple Action Eye Cream",
+    "id": "pins_20261220_0049",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA4GM09AKM6934VVSCZ8B",
+    "content": "Catalog product name: SOME BY MI - Retinol Intense Reactivating Serum.",
+    "source_field": "title",
+    "source_text": "SOME BY MI - Retinol Intense Reactivating Serum",
+    "id": "pins_20261220_0050",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA53VA7ATH1KY5RD6EGYC",
+    "content": "Catalog product name: Glycolic Acid Lotion 6% - Glybest 6.",
+    "source_field": "title",
+    "source_text": "Glycolic Acid Lotion 6% - Glybest 6",
+    "id": "pins_20261220_0051",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA5RCTRCH7ZYAMTHC6XE2",
+    "content": "Catalog product name: Minimalist 8% Glycolic Acid Toner For Glowing Skin.",
+    "source_field": "title",
+    "source_text": "Minimalist 8% Glycolic Acid Toner For Glowing Skin",
+    "id": "pins_20261220_0052",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA6DNRXMP00V1ATWBAPQT",
+    "content": "Catalog product name: Cos De BAHA - Glycolic Acid 10% AHA Serum.",
+    "source_field": "title",
+    "source_text": "Cos De BAHA - Glycolic Acid 10% AHA Serum",
+    "id": "pins_20261220_0053",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA714FSM4ACDJJ2J379XR",
+    "content": "Catalog product name: Vaseline Healthy Bright Complete 10 Anti Ageing Body Lotion, 10 in 1 Body Lotion With Vitamin B3, AHA, Pro-Retinol.",
+    "source_field": "title",
+    "source_text": "Vaseline Healthy Bright Complete 10 Anti Ageing Body Lotion, 10 in 1 Body Lotion With Vitamin B3, AHA, Pro-Retinol",
+    "id": "pins_20261220_0054",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA7KF1CNCQGVKHMX9ZB14",
+    "content": "Catalog product name: Minimalist Retinoid 2% Cream (Emulsion).",
+    "source_field": "title",
+    "source_text": "Minimalist Retinoid 2% Cream (Emulsion)",
+    "id": "pins_20261220_0055",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA87ZEHPFQPFTQ4G4Z7MH",
+    "content": "Catalog product name: Nivea Q10 Firming Body Lotion with Vitamin C - Anti-aging Moisturizer for Dry Skin.",
+    "source_field": "title",
+    "source_text": "Nivea Q10 Firming Body Lotion with Vitamin C - Anti-aging Moisturizer for Dry Skin",
+    "id": "pins_20261220_0056",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA8VB45BAVSGGQF2RP5XX",
+    "content": "Catalog product name: The Ordinary Multi-Antioxidant Radiance Serum:.",
+    "source_field": "title",
+    "source_text": "The Ordinary Multi-Antioxidant Radiance Serum:",
+    "id": "pins_20261220_0057",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA9EQ6GDGQAFQFXXWDYSK",
+    "content": "Catalog product name: Roc Derm Correxion Firming Rl 1oz.",
+    "source_field": "title",
+    "source_text": "Roc Derm Correxion Firming Rl 1oz",
+    "id": "pins_20261220_0058",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAA2RRKE31JXS0E6JXXXC",
+    "content": "Catalog product name: Naturium Vitamin C Super Serum Plus 1 fl oz - Missing Box.",
+    "source_field": "title",
+    "source_text": "Naturium Vitamin C Super Serum Plus 1 fl oz - Missing Box",
+    "id": "pins_20261220_0059",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAAP421M4ERANWHT15WPD",
+    "content": "Catalog product name: Wishcare Collagen Retinol Body Lotion.",
+    "source_field": "title",
+    "source_text": "Wishcare Collagen Retinol Body Lotion",
+    "id": "pins_20261220_0060",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXABBCQVQY5MGTPR1ADPFS",
+    "content": "Catalog product name: Dr. Sheth's Gulab & Glycolic Acid Face Serum with 5% Niacinamide, Skin Texture & Uneven Skin, For Normal to Oily Skin.",
+    "source_field": "title",
+    "source_text": "Dr. Sheth's Gulab & Glycolic Acid Face Serum with 5% Niacinamide, Skin Texture & Uneven Skin, For Normal to Oily Skin",
+    "id": "pins_20261220_0061",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAC1VMG14YD7T2XTRFNKF",
+    "content": "Catalog product name: Benton Bakuchiol Serum.",
+    "source_field": "title",
+    "source_text": "Benton Bakuchiol Serum",
+    "id": "pins_20261220_0062",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXACP4J6HF3003ZK9TJ7GF",
+    "content": "Catalog product name: CeraVe Skin Renewing Retinol Face Cream Serum 1 Oz.",
+    "source_field": "title",
+    "source_text": "CeraVe Skin Renewing Retinol Face Cream Serum 1 Oz",
+    "id": "pins_20261220_0063",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXADB6BMXP6C4JWD3S0KR3",
+    "content": "Catalog product name: CeraVe Resurfacing Retinol Serum 1 Oz.",
+    "source_field": "title",
+    "source_text": "CeraVe Resurfacing Retinol Serum 1 Oz",
+    "id": "pins_20261220_0064",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXADZ3S73NJQKGQNF64CD4",
+    "content": "Catalog product name: Centellian24+ Madeca Cream Time Reverse.",
+    "source_field": "title",
+    "source_text": "Centellian24+ Madeca Cream Time Reverse",
+    "id": "pins_20261220_0065",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAEKB2RJPGGCRFAVJRYRX",
+    "content": "Catalog product name: Cosrx The 6 Peptide Skin Booster.",
+    "source_field": "title",
+    "source_text": "Cosrx The 6 Peptide Skin Booster",
+    "id": "pins_20261220_0066",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAF76WXYEXNR84HQR0YSX",
+    "content": "Catalog product name: Goodal Green Tangerine Vitamin C Dark Spot Serum.",
+    "source_field": "title",
+    "source_text": "Goodal Green Tangerine Vitamin C Dark Spot Serum",
+    "id": "pins_20261220_0067",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAFVG1DNH9W11VNJ71HMQ",
+    "content": "Catalog product name: SKIN1004 Madagascar Centella Retinol 0.2 Boosting Shot Ampoule.",
+    "source_field": "title",
+    "source_text": "SKIN1004 Madagascar Centella Retinol 0.2 Boosting Shot Ampoule",
+    "id": "pins_20261220_0068",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAGFT18XY3MBAPG0WSSNJ",
+    "content": "Catalog product name: Dr. Althea Gentle Vitamin C Serum.",
+    "source_field": "title",
+    "source_text": "Dr. Althea Gentle Vitamin C Serum",
+    "id": "pins_20261220_0069",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAH3KW2DVPT42MK2XJPHM",
+    "content": "Catalog product name: Medicube PDRN Pink Collagen Capsule Cream.",
+    "source_field": "title",
+    "source_text": "Medicube PDRN Pink Collagen Capsule Cream",
+    "id": "pins_20261220_0070",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAHQVFF64HFXT7YB6CFNC",
+    "content": "Catalog product name: Celimax Retinol Shot Tightening Booster.",
+    "source_field": "title",
+    "source_text": "Celimax Retinol Shot Tightening Booster",
+    "id": "pins_20261220_0071",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAJC0FNTJSA2SRQKXVXA8",
+    "content": "Catalog product name: Minimalist 16% Vitamin C Face Serum (Advanced).",
+    "source_field": "title",
+    "source_text": "Minimalist 16% Vitamin C Face Serum (Advanced)",
+    "id": "pins_20261220_0072",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAJZPNT8TZGM0NB7JT3Z8",
+    "content": "Catalog product name: Minimalist 10% Vitamin C Face Serum For Glowing Skin.",
+    "source_field": "title",
+    "source_text": "Minimalist 10% Vitamin C Face Serum For Glowing Skin",
+    "id": "pins_20261220_0073",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAKJDKZXRH6NPZ86S63A7",
+    "content": "Catalog product name: L'Oreal Paris Glycolic Acid Glowing And Protecting CSMS (Cleanser, Serum, Moisturizer, Sunscreen) Regime Kit.",
+    "source_field": "title",
+    "source_text": "L'Oreal Paris Glycolic Acid Glowing And Protecting CSMS (Cleanser, Serum, Moisturizer, Sunscreen) Regime Kit",
+    "id": "pins_20261220_0074",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAM56HJ3FFQM19EY29FT3",
+    "content": "Catalog product name: The Derma Co 15% AHA+1% BHA Beginner Peeling Face Solution.",
+    "source_field": "title",
+    "source_text": "The Derma Co 15% AHA+1% BHA Beginner Peeling Face Solution",
+    "id": "pins_20261220_0075",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAMRQBP08F4VZ7MGXNJ4W",
+    "content": "Catalog product name: The Derma Co 10% Vitamin C Face Serum For Skin Radiance.",
+    "source_field": "title",
+    "source_text": "The Derma Co 10% Vitamin C Face Serum For Skin Radiance",
+    "id": "pins_20261220_0076",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXANC1YZQZE3GD84QW1CSA",
+    "content": "Catalog product name: Neutrogena Hyaluronic Acid Gel + Retinol Face Moisturizer Anti-Ageing Combo For Wrinkle-Free Skin.",
+    "source_field": "title",
+    "source_text": "Neutrogena Hyaluronic Acid Gel + Retinol Face Moisturizer Anti-Ageing Combo For Wrinkle-Free Skin",
+    "id": "pins_20261220_0077",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAP0BE0GPW2NQG6TZ4S0X",
+    "content": "Catalog product name: Minimalist Retinol 0.6% Face Serum.",
+    "source_field": "title",
+    "source_text": "Minimalist Retinol 0.6% Face Serum",
+    "id": "pins_20261220_0078",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAPKXCPYP93XW462XMF0H",
+    "content": "Catalog product name: The Derma Co 0.3% Retinol Serum for Spotless Skin.",
+    "source_field": "title",
+    "source_text": "The Derma Co 0.3% Retinol Serum for Spotless Skin",
+    "id": "pins_20261220_0079",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAQ7B5K5XK7HY1FB93PT3",
+    "content": "Catalog product name: Retinol 0.3% by Minimalist.",
+    "source_field": "title",
+    "source_text": "Retinol 0.3% by Minimalist",
+    "id": "pins_20261220_0080",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NNYYGPFBSX7EVK725WWZ25",
+    "content": "Catalog product name: SOME BY MI Cica Peptide Anti Hair Loss Derma Scalp Shampoo 285ml.",
+    "source_field": "title",
+    "source_text": "SOME BY MI Cica Peptide Anti Hair Loss Derma Scalp Shampoo 285ml",
+    "id": "pins_20261220_0081",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPB7C7A6EKQ9W6KCX90YH7",
+    "content": "Catalog product name: Mamaearth Rosemary Hair Growth Scalp Serum with 95% Pure Rosemary Oil.",
+    "source_field": "title",
+    "source_text": "Mamaearth Rosemary Hair Growth Scalp Serum with 95% Pure Rosemary Oil",
+    "id": "pins_20261220_0082",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPB818G568T7YMAC71CG9C",
+    "content": "Catalog product name: WishCare Hair Growth Serum - Your New Haircare Routine!.",
+    "source_field": "title",
+    "source_text": "WishCare Hair Growth Serum - Your New Haircare Routine!",
+    "id": "pins_20261220_0083",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPB9DN792RKWJ997MSY61H",
+    "content": "Catalog product name: BeBodywise 1% Ketoconazole Dandruff Shampoo For Smooth & Frizz Free Hair.",
+    "source_field": "title",
+    "source_text": "BeBodywise 1% Ketoconazole Dandruff Shampoo For Smooth & Frizz Free Hair",
+    "id": "pins_20261220_0084",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBA4JEYG8V33QXWZYWXRV",
+    "content": "Catalog product name: Sebamed Anti Dandruff Shampoo.",
+    "source_field": "title",
+    "source_text": "Sebamed Anti Dandruff Shampoo",
+    "id": "pins_20261220_0085",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBAVB4KS25GQTNFB786KW",
+    "content": "Catalog product name: Torque's Ketomac Dandruff Treatment Shampoo.",
+    "source_field": "title",
+    "source_text": "Torque's Ketomac Dandruff Treatment Shampoo",
+    "id": "pins_20261220_0086",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBBHXVW49W6QQ51ZZG3BX",
+    "content": "Catalog product name: Cipla 8X Shampoo with pH Balanced.",
+    "source_field": "title",
+    "source_text": "Cipla 8X Shampoo with pH Balanced",
+    "id": "pins_20261220_0087",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBC8E206S7VB9QSAXWJ81",
+    "content": "Catalog product name: Nizoral Shampoo, Anti-Dandruff, Ketoconazole 1%.",
+    "source_field": "title",
+    "source_text": "Nizoral Shampoo, Anti-Dandruff, Ketoconazole 1%",
+    "id": "pins_20261220_0088",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBD27FA784DY061F3XAXZ",
+    "content": "Catalog product name: Wish Care Aha Bha Anti-Dandruff Shampoo.",
+    "source_field": "title",
+    "source_text": "Wish Care Aha Bha Anti-Dandruff Shampoo",
+    "id": "pins_20261220_0089",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBDR4K4GNQBDW3MXEQP95",
+    "content": "Catalog product name: BeBodywise Advanced Hair Growth Serum.",
+    "source_field": "title",
+    "source_text": "BeBodywise Advanced Hair Growth Serum",
+    "id": "pins_20261220_0090",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBEEYAH7D489YE9H9D799",
+    "content": "Catalog product name: Selsun Blue Moisturizing Maximum Strength Antidandruff Shampoo.",
+    "source_field": "title",
+    "source_text": "Selsun Blue Moisturizing Maximum Strength Antidandruff Shampoo",
+    "id": "pins_20261220_0091",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBF4KEP1M33YTAA6CNF8D",
+    "content": "Catalog product name: Selsun Blue Antidandruff Shampoo, Maximum Strength, Medicated.",
+    "source_field": "title",
+    "source_text": "Selsun Blue Antidandruff Shampoo, Maximum Strength, Medicated",
+    "id": "pins_20261220_0092",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBFSX9CX9ETTHJRTX0TTW",
+    "content": "Catalog product name: Minimalist Hair Growth Actives 18% Hair Serum.",
+    "source_field": "title",
+    "source_text": "Minimalist Hair Growth Actives 18% Hair Serum",
+    "id": "pins_20261220_0093",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBGR59E2Y3ERBEWM7NCS0",
+    "content": "Catalog product name: BeBodywise Hair Health Gummies.",
+    "source_field": "title",
+    "source_text": "BeBodywise Hair Health Gummies",
+    "id": "pins_20261220_0094",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBJ7TP446Z4JMNS10Q5C5",
+    "content": "Catalog product name: Minoxytop Solution 10%.",
+    "source_field": "title",
+    "source_text": "Minoxytop Solution 10%",
+    "id": "pins_20261220_0095",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBJYBWFCZ581X9HK3BAB8",
+    "content": "Catalog product name: Mintop 2% Solution.",
+    "source_field": "title",
+    "source_text": "Mintop 2% Solution",
+    "id": "pins_20261220_0096",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBKKJ7XHQ8JK8G71SN4GS",
+    "content": "Catalog product name: Minoxytop F 5 % Solution.",
+    "source_field": "title",
+    "source_text": "Minoxytop F 5 % Solution",
+    "id": "pins_20261220_0097",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBMB96CEKS3JGKPQGEQPQ",
+    "content": "Catalog product name: WishCare Multi-Peptide Anti Hairfall Shampoo.",
+    "source_field": "title",
+    "source_text": "WishCare Multi-Peptide Anti Hairfall Shampoo",
+    "id": "pins_20261220_0098",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBN1JQ4XZBF9Q44831N7B",
+    "content": "Catalog product name: The Derma Co Peptide-Stem Cell Hair Fall Control Shampoo.",
+    "source_field": "title",
+    "source_text": "The Derma Co Peptide-Stem Cell Hair Fall Control Shampoo",
+    "id": "pins_20261220_0099",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBNQRFAGFY03GZC5276EX",
+    "content": "Catalog product name: Sebamed Anti-Hairloss Shampoo.",
+    "source_field": "title",
+    "source_text": "Sebamed Anti-Hairloss Shampoo",
+    "id": "pins_20261220_0100",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBPEAJDD8AS6803GRMV4R",
+    "content": "Catalog product name: ThriveCo Hair Growth Serum 2.0.",
+    "source_field": "title",
+    "source_text": "ThriveCo Hair Growth Serum 2.0",
+    "id": "pins_20261220_0101",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBQ4RVNKKQ3DPYRR348ZN",
+    "content": "Catalog product name: Bontress Pro + Scalp Serum.",
+    "source_field": "title",
+    "source_text": "Bontress Pro + Scalp Serum",
+    "id": "pins_20261220_0102",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBQV6D48VN4KQ2VGRTF57",
+    "content": "Catalog product name: The Ordinary Multi-Peptide Serum for Hair Density.",
+    "source_field": "title",
+    "source_text": "The Ordinary Multi-Peptide Serum for Hair Density",
+    "id": "pins_20261220_0103",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBREAA5BKRZNXFXVKXNBE",
+    "content": "Catalog product name: DUTAMAX LOTION 0.025% (DUTASTERIDE LOTION), 60ml.",
+    "source_field": "title",
+    "source_text": "DUTAMAX LOTION 0.025% (DUTASTERIDE LOTION), 60ml",
+    "id": "pins_20261220_0104",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBS3JZ1X0EG3RPX0MGDSQ",
+    "content": "Catalog product name: Noskurf Anti-Dandruff Lotion.",
+    "source_field": "title",
+    "source_text": "Noskurf Anti-Dandruff Lotion",
+    "id": "pins_20261220_0105",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBSTXZ33Q5T6QD29W3YTB",
+    "content": "Catalog product name: WishCare Hair Growth Serum Concentrate.",
+    "source_field": "title",
+    "source_text": "WishCare Hair Growth Serum Concentrate",
+    "id": "pins_20261220_0106",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBTHK13JQM1AQ2VZ7RWZX",
+    "content": "Catalog product name: Triclenz Hair Cleanse.",
+    "source_field": "title",
+    "source_text": "Triclenz Hair Cleanse",
+    "id": "pins_20261220_0107",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBV74N3TV8R3GS5R3HFJE",
+    "content": "Catalog product name: Ketocip 2% Shampoo.",
+    "source_field": "title",
+    "source_text": "Ketocip 2% Shampoo",
+    "id": "pins_20261220_0108",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBVXTCTYAFBR1P8WFNJQC",
+    "content": "Catalog product name: Curlzmoist Hair Moisturizer.",
+    "source_field": "title",
+    "source_text": "Curlzmoist Hair Moisturizer",
+    "id": "pins_20261220_0109",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBWN2HC6GT9R3QRQN39Y8",
+    "content": "Catalog product name: Folirich Hair Growth Serum.",
+    "source_field": "title",
+    "source_text": "Folirich Hair Growth Serum",
+    "id": "pins_20261220_0110",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBXHA85FZRN7V68XHCDNX",
+    "content": "Catalog product name: Trichospire Deep Conditioning Hair Mask.",
+    "source_field": "title",
+    "source_text": "Trichospire Deep Conditioning Hair Mask",
+    "id": "pins_20261220_0111",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBY4VAJRMJZHYJKHK7VVP",
+    "content": "Catalog product name: Perlice Permethrin Cream.",
+    "source_field": "title",
+    "source_text": "Perlice Permethrin Cream",
+    "id": "pins_20261220_0112",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBZM9B5B6Z644SMZ30GRC",
+    "content": "Catalog product name: Pilgrim Korean Rice Water & Collagen Advanced Damaged Repair Hair Mask.",
+    "source_field": "title",
+    "source_text": "Pilgrim Korean Rice Water & Collagen Advanced Damaged Repair Hair Mask",
+    "id": "pins_20261220_0113",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPC0AVM3N56ETQVVBBPD3Q",
+    "content": "Catalog product name: Regaine 5% Solution.",
+    "source_field": "title",
+    "source_text": "Regaine 5% Solution",
+    "id": "pins_20261220_0114",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPC0XK3T54PR002K0R7FFZ",
+    "content": "Catalog product name: Tugain Pre-Shampoo Scalp Scrub.",
+    "source_field": "title",
+    "source_text": "Tugain Pre-Shampoo Scalp Scrub",
+    "id": "pins_20261220_0115",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPC1MPGRH6HHD6GB0SNX36",
+    "content": "Catalog product name: IPCA Kerablak Serum.",
+    "source_field": "title",
+    "source_text": "IPCA Kerablak Serum",
+    "id": "pins_20261220_0116",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPC2AX3EZRTHBJC1ZN3VSD",
+    "content": "Catalog product name: Treatroot-Max 5% Topical Solution.",
+    "source_field": "title",
+    "source_text": "Treatroot-Max 5% Topical Solution",
+    "id": "pins_20261220_0117",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPC34YM5A7A4CKKND594RZ",
+    "content": "Catalog product name: Follihair RCP Hair Growth Serum.",
+    "source_field": "title",
+    "source_text": "Follihair RCP Hair Growth Serum",
+    "id": "pins_20261220_0118",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPC3TH3610WS7T0RJSQR33",
+    "content": "Catalog product name: Anable Hair Serum.",
+    "source_field": "title",
+    "source_text": "Anable Hair Serum",
+    "id": "pins_20261220_0119",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPC4FP2T6DEX85NRNDJEQS",
+    "content": "Catalog product name: Chekfall-F 10% Topical Solution.",
+    "source_field": "title",
+    "source_text": "Chekfall-F 10% Topical Solution",
+    "id": "pins_20261220_0120",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPC56K0RJT63A6KAZBT6V3",
+    "content": "Catalog product name: Diara Ronagen+ Advanced Penta-Peptide Hair Serum.",
+    "source_field": "title",
+    "source_text": "Diara Ronagen+ Advanced Penta-Peptide Hair Serum",
+    "id": "pins_20261220_0121",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPC60S0KF61J9SVRKV4HAK",
+    "content": "Catalog product name: Sebamed Anti-Dry Revitalizing Shampoo.",
+    "source_field": "title",
+    "source_text": "Sebamed Anti-Dry Revitalizing Shampoo",
+    "id": "pins_20261220_0122",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPC6MBQ6JVS8TEFSGZZF7C",
+    "content": "Catalog product name: Anaboom AD Anti-Dandruff Shampoo.",
+    "source_field": "title",
+    "source_text": "Anaboom AD Anti-Dandruff Shampoo",
+    "id": "pins_20261220_0123",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPC7Q38GJAXWFHA54E7XA7",
+    "content": "Catalog product name: Imxia AT 5% Topical Solution.",
+    "source_field": "title",
+    "source_text": "Imxia AT 5% Topical Solution",
+    "id": "pins_20261220_0124",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPC8ZQ4MRQXKAX5A5ZPDPN",
+    "content": "Catalog product name: Cosmofix Silky AF Hair Serum.",
+    "source_field": "title",
+    "source_text": "Cosmofix Silky AF Hair Serum",
+    "id": "pins_20261220_0125",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPC9V3Y2EM1BGZYZZDGWZD",
+    "content": "Catalog product name: Minokem-N 5% Solution.",
+    "source_field": "title",
+    "source_text": "Minokem-N 5% Solution",
+    "id": "pins_20261220_0126",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPCAMP9K7QFD5A6MRKBQPW",
+    "content": "Catalog product name: Xtra Denser Hair Revitalizing Serum.",
+    "source_field": "title",
+    "source_text": "Xtra Denser Hair Revitalizing Serum",
+    "id": "pins_20261220_0127",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPCBM31J9RYBKRAR3GPK2D",
+    "content": "Catalog product name: Minscalp 2% Topical Gel.",
+    "source_field": "title",
+    "source_text": "Minscalp 2% Topical Gel",
+    "id": "pins_20261220_0128",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPCCBBAR3TY3WPGQ0ZR3CH",
+    "content": "Catalog product name: KERA BOND Professional Bond Repair Leave-In Hair Conditioner.",
+    "source_field": "title",
+    "source_text": "KERA BOND Professional Bond Repair Leave-In Hair Conditioner",
+    "id": "pins_20261220_0129",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPCD1F794ZVFX11Q10KZ9P",
+    "content": "Catalog product name: Cuticolor Hair Coloring Cream Black 2.0.",
+    "source_field": "title",
+    "source_text": "Cuticolor Hair Coloring Cream Black 2.0",
+    "id": "pins_20261220_0130",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPCDVNQ2KHSCFPDG6DSADR",
+    "content": "Catalog product name: Minimalist 3.5% Maleic Bond Repair Complex Hair Shampoo.",
+    "source_field": "title",
+    "source_text": "Minimalist 3.5% Maleic Bond Repair Complex Hair Shampoo",
+    "id": "pins_20261220_0131",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPCEMN4KDCEGK7FDXBGYA0",
+    "content": "Catalog product name: Minimalist 5% Maleic Bond Repair Complex Hair Mask.",
+    "source_field": "title",
+    "source_text": "Minimalist 5% Maleic Bond Repair Complex Hair Mask",
+    "id": "pins_20261220_0132",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPCFB307KSC0FXBP1HRCZ0",
+    "content": "Catalog product name: MPower 5% Topical Solution.",
+    "source_field": "title",
+    "source_text": "MPower 5% Topical Solution",
+    "id": "pins_20261220_0133",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPCFY4BGWF32G64Z3F51YY",
+    "content": "Catalog product name: Mintop Forte 2% Solution.",
+    "source_field": "title",
+    "source_text": "Mintop Forte 2% Solution",
+    "id": "pins_20261220_0134",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPCGRENQS5YZN7R1CACYGR",
+    "content": "Catalog product name: Inbilt-F Solution.",
+    "source_field": "title",
+    "source_text": "Inbilt-F Solution",
+    "id": "pins_20261220_0135",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPCHFACZM8P1ENTNHNYWC7",
+    "content": "Catalog product name: Redenser+ Hair Growth Serum.",
+    "source_field": "title",
+    "source_text": "Redenser+ Hair Growth Serum",
+    "id": "pins_20261220_0136",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPCJ4RGWV6GWHF7Q3PK74F",
+    "content": "Catalog product name: Minoxytop 5% Solution.",
+    "source_field": "title",
+    "source_text": "Minoxytop 5% Solution",
+    "id": "pins_20261220_0137",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQEN9VCH3QT7APPFT44ZHR",
+    "content": "Catalog product name: JUMISO Niacinamide 20 Serum (40ml).",
+    "source_field": "title",
+    "source_text": "JUMISO Niacinamide 20 Serum (40ml)",
+    "id": "pins_20261220_0138",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQEPETKX87SQSMZKPPBGTB",
+    "content": "Catalog product name: The Ordinary Mandelic Acid 10% + HA Serum.",
+    "source_field": "title",
+    "source_text": "The Ordinary Mandelic Acid 10% + HA Serum",
+    "id": "pins_20261220_0139",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQEQ8EJ0MMVXZEZW355H5G",
+    "content": "Catalog product name: Haruharu Wonder Black Rice Moisture Airyfit Daily Sunscreen SPF 50+ PA++++.",
+    "source_field": "title",
+    "source_text": "Haruharu Wonder Black Rice Moisture Airyfit Daily Sunscreen SPF 50+ PA++++",
+    "id": "pins_20261220_0140",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQER1VHXN6B98HSCKSZS1N",
+    "content": "Catalog product name: Minimalist 10% Niacinamide Face Serum.",
+    "source_field": "title",
+    "source_text": "Minimalist 10% Niacinamide Face Serum",
+    "id": "pins_20261220_0141",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQES2V8N7JSGQBZPR7XC5A",
+    "content": "Catalog product name: Minimalist Oily Skincare Kit for Women & Men.",
+    "source_field": "title",
+    "source_text": "Minimalist Oily Skincare Kit for Women & Men",
+    "id": "pins_20261220_0142",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQETV5V9GR0HMEYD908RBP",
+    "content": "Catalog product name: ANUA Peach 77 Niacin Essence Toner.",
+    "source_field": "title",
+    "source_text": "ANUA Peach 77 Niacin Essence Toner",
+    "id": "pins_20261220_0143",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQEWEKB8K19QSQQ3H7C8VC",
+    "content": "Catalog product name: Isntree Hyaluronic Acid Watery Sun Gel SPF 50+ PA++++.",
+    "source_field": "title",
+    "source_text": "Isntree Hyaluronic Acid Watery Sun Gel SPF 50+ PA++++",
+    "id": "pins_20261220_0144",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQEX8024Z8WJXMRQQSPZY3",
+    "content": "Catalog product name: Biore UV Aqua Rich Watery Essence SPF 50+ PA++++ (70ml).",
+    "source_field": "title",
+    "source_text": "Biore UV Aqua Rich Watery Essence SPF 50+ PA++++ (70ml)",
+    "id": "pins_20261220_0145",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQEXYEHXVJBZAGASPQZMED",
+    "content": "Catalog product name: TOCOBO Cica Calming Sun Serum SPF 50+ PA++++ (50ml).",
+    "source_field": "title",
+    "source_text": "TOCOBO Cica Calming Sun Serum SPF 50+ PA++++ (50ml)",
+    "id": "pins_20261220_0146",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQF084R25JAVDYKY77ZET1",
+    "content": "Catalog product name: Torriden DIVE-IN Watery Moisture Sun Cream SPF 50+ PA++++ (60ml).",
+    "source_field": "title",
+    "source_text": "Torriden DIVE-IN Watery Moisture Sun Cream SPF 50+ PA++++ (60ml)",
+    "id": "pins_20261220_0147",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQF0Y5SCQ1E3SVTJ3HTGB1",
+    "content": "Catalog product name: Image Skincare Clear Cell Clarifying Salicylic Gel Cleanser (177ml).",
+    "source_field": "title",
+    "source_text": "Image Skincare Clear Cell Clarifying Salicylic Gel Cleanser (177ml)",
+    "id": "pins_20261220_0148",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQF1N433PKX3ZK4QFHNKF4",
+    "content": "Catalog product name: Minimalist Niacinamide 5% + Hyaluronic Acid 1%.",
+    "source_field": "title",
+    "source_text": "Minimalist Niacinamide 5% + Hyaluronic Acid 1%",
+    "id": "pins_20261220_0149",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQF2EZB2QDYK9ZQQ2RE457",
+    "content": "Catalog product name: Supergoop! Unseen Sunscreen SPF 40 (1.7 oz).",
+    "source_field": "title",
+    "source_text": "Supergoop! Unseen Sunscreen SPF 40 (1.7 oz)",
+    "id": "pins_20261220_0150",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQF3V9WCG2CDPDFS7KE442",
+    "content": "Catalog product name: Kiehl's Ultra Facial Oil-Free Gel Moisturizer.",
+    "source_field": "title",
+    "source_text": "Kiehl's Ultra Facial Oil-Free Gel Moisturizer",
+    "id": "pins_20261220_0151",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQF4JGV8GVMA8D3746HRC8",
+    "content": "Catalog product name: La Roche-Posay Effaclar Purifying Foaming Gel Cleanser (200ml).",
+    "source_field": "title",
+    "source_text": "La Roche-Posay Effaclar Purifying Foaming Gel Cleanser (200ml)",
+    "id": "pins_20261220_0152",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQF6BJ85MF45NHCSZAQEYT",
+    "content": "Catalog product name: TOCOBO Bio Watery Sun Cream SPF 50+ PA++++ (50ml).",
+    "source_field": "title",
+    "source_text": "TOCOBO Bio Watery Sun Cream SPF 50+ PA++++ (50ml)",
+    "id": "pins_20261220_0153",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQF8EDW5ZECHD7A6YN3H80",
+    "content": "Catalog product name: CeraVe Hydrating Face Sunscreen Lotion SPF 30 (1.7 oz).",
+    "source_field": "title",
+    "source_text": "CeraVe Hydrating Face Sunscreen Lotion SPF 30 (1.7 oz)",
+    "id": "pins_20261220_0154",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQFA7SX59XQJVBJ1D8VX1N",
+    "content": "Catalog product name: CeraVe PM Oil-Free Ultra-Lightweight Facial Moisturizer.",
+    "source_field": "title",
+    "source_text": "CeraVe PM Oil-Free Ultra-Lightweight Facial Moisturizer",
+    "id": "pins_20261220_0155",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQFAYP6ZT0PX8B8DN637KE",
+    "content": "Catalog product name: Stridex Alcohol-Free Maximum Strength Acne Pads.",
+    "source_field": "title",
+    "source_text": "Stridex Alcohol-Free Maximum Strength Acne Pads",
+    "id": "pins_20261220_0156",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQFCE90MACYDXCDPNH7Y93",
+    "content": "Catalog product name: ANUA Heartleaf Quercetinol Pore Deep Cleansing Foam (150ml).",
+    "source_field": "title",
+    "source_text": "ANUA Heartleaf Quercetinol Pore Deep Cleansing Foam (150ml)",
+    "id": "pins_20261220_0157",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQFDE7QN816MJ7NRMCAQMP",
+    "content": "Catalog product name: ANUA Heartleaf Silky Moisture Sun Cream SPF 50+ PA++++ (50ml).",
+    "source_field": "title",
+    "source_text": "ANUA Heartleaf Silky Moisture Sun Cream SPF 50+ PA++++ (50ml)",
+    "id": "pins_20261220_0158",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1V96D2FN10N441P70PC9A4",
+    "content": "Catalog product name: Kojiglo Forte Cream (Pigmentation).",
+    "source_field": "title",
+    "source_text": "Kojiglo Forte Cream (Pigmentation)",
+    "id": "pins_20261220_0159",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1V97WDB34T8P3Y0DR9MJ54",
+    "content": "Catalog product name: The Ordinary Glycolic Acid 7% Exfoliating Toner.",
+    "source_field": "title",
+    "source_text": "The Ordinary Glycolic Acid 7% Exfoliating Toner",
+    "id": "pins_20261220_0160",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1V99HXNJHYKZ6NR2359KS7",
+    "content": "Catalog product name: Skarfix-TX Cream By Fixderma.",
+    "source_field": "title",
+    "source_text": "Skarfix-TX Cream By Fixderma",
+    "id": "pins_20261220_0161",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1V9AF52BC70DGJYC7CP1E3",
+    "content": "Catalog product name: COTARYL Cream (Urea & Lactic Acid).",
+    "source_field": "title",
+    "source_text": "COTARYL Cream (Urea & Lactic Acid)",
+    "id": "pins_20261220_0162",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1V9B5ECTFZQ4FMFDZJYDZ9",
+    "content": "Catalog product name: CutiYT G12 Lotion (Glycolic Acid).",
+    "source_field": "title",
+    "source_text": "CutiYT G12 Lotion (Glycolic Acid)",
+    "id": "pins_20261220_0163",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1V9C0HQPYZ3XN9DZR2QSA1",
+    "content": "Catalog product name: LacSoft Ammonium Lactate 12% (Lactic Acid).",
+    "source_field": "title",
+    "source_text": "LacSoft Ammonium Lactate 12% (Lactic Acid)",
+    "id": "pins_20261220_0164",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1V9DA8ZEZ0V33FEEBM0CQZ",
+    "content": "Catalog product name: The Derma Co 1% Kojic Acid Daily Brightening Body Wash.",
+    "source_field": "title",
+    "source_text": "The Derma Co 1% Kojic Acid Daily Brightening Body Wash",
+    "id": "pins_20261220_0165",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1V9DZ1QB3ZJ1KSWNMBFZYS",
+    "content": "Catalog product name: BeBodywise Pigmentation Repair Cream.",
+    "source_field": "title",
+    "source_text": "BeBodywise Pigmentation Repair Cream",
+    "id": "pins_20261220_0166",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1V9EPCT8BBJE57F9D8TYJT",
+    "content": "Catalog product name: Dr. Melaxin Peel Shot Exfoliating Kojic Acid Turmeric Spray.",
+    "source_field": "title",
+    "source_text": "Dr. Melaxin Peel Shot Exfoliating Kojic Acid Turmeric Spray",
+    "id": "pins_20261220_0167",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1V9FCD2J9DEQQ2CR4D57BW",
+    "content": "Catalog product name: Fixderma Nigrifix Cream.",
+    "source_field": "title",
+    "source_text": "Fixderma Nigrifix Cream",
+    "id": "pins_20261220_0168",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1V9G3X10F415NMW30TM71V",
+    "content": "Catalog product name: BeBodywise 2% AHA Body Wash.",
+    "source_field": "title",
+    "source_text": "BeBodywise 2% AHA Body Wash",
+    "id": "pins_20261220_0169",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1V9GSP6XFPC1C4BBK0TCEN",
+    "content": "Catalog product name: BeBodywise 5% Lactic Acid Body Lotion.",
+    "source_field": "title",
+    "source_text": "BeBodywise 5% Lactic Acid Body Lotion",
+    "id": "pins_20261220_0170",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1V9HKN0ZV95ECGX9K3F7Z5",
+    "content": "Catalog product name: WishCare 10% AHA + 1% BHA Body Lotion for Smooths Rough & Bumpy Skin.",
+    "source_field": "title",
+    "source_text": "WishCare 10% AHA + 1% BHA Body Lotion for Smooths Rough & Bumpy Skin",
+    "id": "pins_20261220_0171",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1V9JCM1M74ZWE2SSXNAG5N",
+    "content": "Catalog product name: Conscious Chemist Trubiom Pigmentation Corrector Cream.",
+    "source_field": "title",
+    "source_text": "Conscious Chemist Trubiom Pigmentation Corrector Cream",
+    "id": "pins_20261220_0172",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1WBDTWF651JKQQJC6EANGB",
+    "content": "Catalog product name: Cos De Baha Retinol Serum 2.5%.",
+    "source_field": "title",
+    "source_text": "Cos De Baha Retinol Serum 2.5%",
+    "id": "pins_20261220_0173",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1WBHBRXF3RENTFXX15S2EV",
+    "content": "Catalog product name: BeBodywise 10% Urea Body Lotion.",
+    "source_field": "title",
+    "source_text": "BeBodywise 10% Urea Body Lotion",
+    "id": "pins_20261220_0174",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5HQGMA61J8XAVVY9CX9E",
+    "content": "Catalog product name: Depiwhite Cream - Dark Spots & Discoloration.",
+    "source_field": "title",
+    "source_text": "Depiwhite Cream - Dark Spots & Discoloration",
+    "id": "pins_20261220_0175",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5JZ94D2P8A32FHXM9ECR",
+    "content": "Catalog product name: K SECRET SEOUL 1988 Eye Cream – Retinal Liposome 4% + Fermented Bean.",
+    "source_field": "title",
+    "source_text": "K SECRET SEOUL 1988 Eye Cream – Retinal Liposome 4% + Fermented Bean",
+    "id": "pins_20261220_0176",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5M5CTNZZRHNC95G55ET9",
+    "content": "Catalog product name: Mary & May – Tranexamic Acid + Glutathione Eye Cream Mini.",
+    "source_field": "title",
+    "source_text": "Mary & May – Tranexamic Acid + Glutathione Eye Cream Mini",
+    "id": "pins_20261220_0177",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5N573N07G9V441GSKYBC",
+    "content": "Catalog product name: Fixderma 4% Kojic Acid Brightening Lip Balm SPF 50+.",
+    "source_field": "title",
+    "source_text": "Fixderma 4% Kojic Acid Brightening Lip Balm SPF 50+",
+    "id": "pins_20261220_0178",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5P99BM6HBPPEQXGC9GEZ",
+    "content": "Catalog product name: Minimalist Vitamin K + Retinal 1% Eye Cream.",
+    "source_field": "title",
+    "source_text": "Minimalist Vitamin K + Retinal 1% Eye Cream",
+    "id": "pins_20261220_0179",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5Q8A3A8A9EVSN5KJCSKD",
+    "content": "Catalog product name: Beauty of Joseon Revive Eye Serum : Ginseng + Retinal.",
+    "source_field": "title",
+    "source_text": "Beauty of Joseon Revive Eye Serum : Ginseng + Retinal",
+    "id": "pins_20261220_0180",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5SER8016PCHJG74D1N7W",
+    "content": "Catalog product name: The Derma Co 1% Kojic Acid Lip Balm.",
+    "source_field": "title",
+    "source_text": "The Derma Co 1% Kojic Acid Lip Balm",
+    "id": "pins_20261220_0181",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5TENPMNQG2H485ZGFPZ7",
+    "content": "Catalog product name: Vaseline Lip Tins - Rosy Lips.",
+    "source_field": "title",
+    "source_text": "Vaseline Lip Tins - Rosy Lips",
+    "id": "pins_20261220_0182",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5VWNCW3WVNT7M7Z24J2E",
+    "content": "Catalog product name: The Derma Co 5% Caffeine Under Eye Serum for Dark Circles & Puffiness.",
+    "source_field": "title",
+    "source_text": "The Derma Co 5% Caffeine Under Eye Serum for Dark Circles & Puffiness",
+    "id": "pins_20261220_0183",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5WRDRH43DJ8FVYQBADXX",
+    "content": "Catalog product name: Cos De BAHA CN High Potency 10% Caffeine & 10% Niacinamide Serum 30ml.",
+    "source_field": "title",
+    "source_text": "Cos De BAHA CN High Potency 10% Caffeine & 10% Niacinamide Serum 30ml",
+    "id": "pins_20261220_0184",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5XPMHP5CY1JHK2KSHKRS",
+    "content": "Catalog product name: Dr. Melaxin TX Retinalsome Double Effect Eye Cream.",
+    "source_field": "title",
+    "source_text": "Dr. Melaxin TX Retinalsome Double Effect Eye Cream",
+    "id": "pins_20261220_0185",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5YN5MGD1SXFJNATY6C3Q",
+    "content": "Catalog product name: Minimalist 8% L-Ascorbic Acid Lip Treatment Balm.",
+    "source_field": "title",
+    "source_text": "Minimalist 8% L-Ascorbic Acid Lip Treatment Balm",
+    "id": "pins_20261220_0186",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5ZJ1Y5Z1AAXWPV02ND9J",
+    "content": "Catalog product name: Dr. Melaxin Eyephalt Retinol Eyebag Cream.",
+    "source_field": "title",
+    "source_text": "Dr. Melaxin Eyephalt Retinol Eyebag Cream",
+    "id": "pins_20261220_0187",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y60N37E6948QFPH237KG8",
+    "content": "Catalog product name: Abib Collagen Eye Patch.",
+    "source_field": "title",
+    "source_text": "Abib Collagen Eye Patch",
+    "id": "pins_20261220_0188",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y61N167Z6CWMB0AT0H8DB",
+    "content": "Catalog product name: Goodal Green Tangerine Vita-C Dark Circle Eye Cream.",
+    "source_field": "title",
+    "source_text": "Goodal Green Tangerine Vita-C Dark Circle Eye Cream",
+    "id": "pins_20261220_0189",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y62K9FVXBC2BBZQS13BFY",
+    "content": "Catalog product name: Beauty of Joseon Revive Under Eye Patch Ginseng + Retinal.",
+    "source_field": "title",
+    "source_text": "Beauty of Joseon Revive Under Eye Patch Ginseng + Retinal",
+    "id": "pins_20261220_0190",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WJH615EDAF4GYZJ8DVRB",
+    "content": "Our catalog lists Minimalist Salicylic Acid 2% in Oily Skin.",
+    "source_field": "categories.name",
+    "source_text": "Oily Skin",
+    "id": "pins_20261220_0191",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAM56HJ3FFQM19EY29FT3",
+    "content": "Our catalog lists The Derma Co 15% AHA+1% BHA Beginner Peeling Face Solution in Body Pigmentation.",
+    "source_field": "categories.name",
+    "source_text": "Body Pigmentation",
+    "id": "pins_20261220_0192",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPC6MBQ6JVS8TEFSGZZF7C",
+    "content": "Catalog reference for Anaboom AD Anti-Dandruff Shampoo: anaboom-ad-anti-dandruff-shampoo.",
+    "source_field": "handle",
+    "source_text": "anaboom-ad-anti-dandruff-shampoo",
+    "id": "pins_20261220_0193",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA87ZEHPFQPFTQ4G4Z7MH",
+    "content": "Catalog reference for Nivea Q10 Firming Body Lotion with Vitamin C - Anti-aging Moisturizer for Dry Skin: nivea-q10-firming-body-lotion-with-vitamin-c-anti-aging-moisturizer-for-dry-skin.",
+    "source_field": "handle",
+    "source_text": "nivea-q10-firming-body-lotion-with-vitamin-c-anti-aging-moisturizer-for-dry-skin",
+    "id": "pins_20261220_0194",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXADB6BMXP6C4JWD3S0KR3",
+    "content": "Catalog reference for CeraVe Resurfacing Retinol Serum 1 Oz: cerave-resurfacing-retinol-serum-1-oz.",
+    "source_field": "handle",
+    "source_text": "cerave-resurfacing-retinol-serum-1-oz",
+    "id": "pins_20261220_0195",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VQMG2B2QAP28MF2H82M1",
+    "content": "Catalog reference for Cos De BAHA Azelaic Acid 15% Serum: cos-de-baha-azelaic-acid-15-serum.",
+    "source_field": "handle",
+    "source_text": "cos-de-baha-azelaic-acid-15-serum",
+    "id": "pins_20261220_0196",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1V9DZ1QB3ZJ1KSWNMBFZYS",
+    "content": "Our catalog lists BeBodywise Pigmentation Repair Cream in Body Pigmentation.",
+    "source_field": "categories.name",
+    "source_text": "Body Pigmentation",
+    "id": "pins_20261220_0197",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VTEAM0VN875AJYXCJ29N",
+    "content": "Catalog reference for Salicylic Acid Cleanser - Cosrx: salicylic-acid-cleanser-cosrx.",
+    "source_field": "handle",
+    "source_text": "salicylic-acid-cleanser-cosrx",
+    "id": "pins_20261220_0198",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5P99BM6HBPPEQXGC9GEZ",
+    "content": "Catalog reference for Minimalist Vitamin K + Retinal 1% Eye Cream: minimalist-vitamin-k-retinal-1-eye-cream.",
+    "source_field": "handle",
+    "source_text": "minimalist-vitamin-k-retinal-1-eye-cream",
+    "id": "pins_20261220_0199",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQF4JGV8GVMA8D3746HRC8",
+    "content": "Our catalog lists La Roche-Posay Effaclar Purifying Foaming Gel Cleanser (200ml) in Oily Skin.",
+    "source_field": "categories.name",
+    "source_text": "Oily Skin",
+    "id": "pins_20261220_0200",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WBEY12C477J6RGPZ7Z9Y",
+    "content": "Our catalog lists PanOxyl® Acne Creamy Wash, 6 oz. 30316022706 in Acne.",
+    "source_field": "categories.name",
+    "source_text": "Acne",
+    "id": "pins_20261220_0201",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1V9DZ1QB3ZJ1KSWNMBFZYS",
+    "content": "Catalog reference for BeBodywise Pigmentation Repair Cream: bebodywise-pigmentation-repair-cream.",
+    "source_field": "handle",
+    "source_text": "bebodywise-pigmentation-repair-cream",
+    "id": "pins_20261220_0202",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPCFB307KSC0FXBP1HRCZ0",
+    "content": "Our catalog lists MPower 5% Topical Solution in Hair Care.",
+    "source_field": "categories.name",
+    "source_text": "Hair Care",
+    "id": "pins_20261220_0203",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VP571FNMZ5Z1H82KGCF1",
+    "content": "Our catalog lists Adapalene Gel 0.1% in Acne.",
+    "source_field": "categories.name",
+    "source_text": "Acne",
+    "id": "pins_20261220_0204",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5SER8016PCHJG74D1N7W",
+    "content": "Catalog reference for The Derma Co 1% Kojic Acid Lip Balm: the-derma-co-1-kojic-acid-lip-balm.",
+    "source_field": "handle",
+    "source_text": "the-derma-co-1-kojic-acid-lip-balm",
+    "id": "pins_20261220_0205",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPCJ4RGWV6GWHF7Q3PK74F",
+    "content": "Our catalog lists Minoxytop 5% Solution in Hair Care.",
+    "source_field": "categories.name",
+    "source_text": "Hair Care",
+    "id": "pins_20261220_0206",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W5BKDA6W2BFH8HZDV9GV",
+    "content": "Our catalog lists Medicube Zero Pore One Day Cream in Large Pores/Texture.",
+    "source_field": "categories.name",
+    "source_text": "Large Pores/Texture",
+    "id": "pins_20261220_0207",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPCFY4BGWF32G64Z3F51YY",
+    "content": "Catalog reference for Mintop Forte 2% Solution: mintop-forte-2-solution.",
+    "source_field": "handle",
+    "source_text": "mintop-forte-2-solution",
+    "id": "pins_20261220_0208",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQEN9VCH3QT7APPFT44ZHR",
+    "content": "Catalog reference for JUMISO Niacinamide 20 Serum (40ml): jumiso-niacinamide-20-serum-40ml.",
+    "source_field": "handle",
+    "source_text": "jumiso-niacinamide-20-serum-40ml",
+    "id": "pins_20261220_0209",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1V9G3X10F415NMW30TM71V",
+    "content": "Catalog reference for BeBodywise 2% AHA Body Wash: bebodywise-2-aha-body-wash.",
+    "source_field": "handle",
+    "source_text": "bebodywise-2-aha-body-wash",
+    "id": "pins_20261220_0210",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VPZB992PARF9552K1KT2",
+    "content": "Catalog reference for Kisocare – Azelaic Acid Cream 20%: kisocare-azelaic-acid-cream-20.",
+    "source_field": "handle",
+    "source_text": "kisocare-azelaic-acid-cream-20",
+    "id": "pins_20261220_0211",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQF3V9WCG2CDPDFS7KE442",
+    "content": "Catalog reference for Kiehl's Ultra Facial Oil-Free Gel Moisturizer: kiehl-s-ultra-facial-oil-free-gel-moisturizer.",
+    "source_field": "handle",
+    "source_text": "kiehl-s-ultra-facial-oil-free-gel-moisturizer",
+    "id": "pins_20261220_0212",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WMF52Z7J1FMH6R0YX9D7",
+    "content": "Catalog reference for Sebogel – Acne Treatment Gel: sebogel-acne-treatment-gel.",
+    "source_field": "handle",
+    "source_text": "sebogel-acne-treatment-gel",
+    "id": "pins_20261220_0213",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W3YMS982PEBC7FNMJYGX",
+    "content": "Catalog reference for La Roche Posay Effaclar K (+) Sebum Control Face Moisturizer for Oily Skin - Non-Comedogenic & Hypoallergenic: la-roche-posay-effaclar-k-sebum-control-face-moisturizer-for-oily-skin-non-comedogenic-hypoallergenic.",
+    "source_field": "handle",
+    "source_text": "la-roche-posay-effaclar-k-sebum-control-face-moisturizer-for-oily-skin-non-comedogenic-hypoallergenic",
+    "id": "pins_20261220_0214",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA35SJM34VJT7W3ENCAMM",
+    "content": "Our catalog lists Glycolic Acid Cream 6% - Exfoliation & Pigmentation in Aging.",
+    "source_field": "categories.name",
+    "source_text": "Aging",
+    "id": "pins_20261220_0215",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VZYWMM2S06M4T9TRG845",
+    "content": "Catalog reference for Skinaa Azelaic Acid Serum For Dark Spots And Skin Texture: skinaa-azelaic-acid-serum-for-dark-spots-and-skin-texture.",
+    "source_field": "handle",
+    "source_text": "skinaa-azelaic-acid-serum-for-dark-spots-and-skin-texture",
+    "id": "pins_20261220_0216",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPB818G568T7YMAC71CG9C",
+    "content": "Catalog reference for WishCare Hair Growth Serum - Your New Haircare Routine!: wishcare-hair-growth-serum-your-new-haircare-routine.",
+    "source_field": "handle",
+    "source_text": "wishcare-hair-growth-serum-your-new-haircare-routine",
+    "id": "pins_20261220_0217",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W7B4WQYZSD0BMZMBKAJH",
+    "content": "Our catalog lists CeraVe SA Cleanser, Renewing in Oily Skin.",
+    "source_field": "categories.name",
+    "source_text": "Oily Skin",
+    "id": "pins_20261220_0218",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQF0Y5SCQ1E3SVTJ3HTGB1",
+    "content": "Catalog reference for Image Skincare Clear Cell Clarifying Salicylic Gel Cleanser (177ml): image-skincare-clear-cell-clarifying-salicylic-gel-cleanser-177ml.",
+    "source_field": "handle",
+    "source_text": "image-skincare-clear-cell-clarifying-salicylic-gel-cleanser-177ml",
+    "id": "pins_20261220_0219",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W2MPE8CXA09V6Q2VQ04F",
+    "content": "Our catalog lists La Roche Posay Effaclar Gel Facial Cleansing Gel for Acne-Prone Skin, 400ml - Gentle, Dermatologically Tested, Sensitive Skin Friendly in Acne.",
+    "source_field": "categories.name",
+    "source_text": "Acne",
+    "id": "pins_20261220_0220",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5N573N07G9V441GSKYBC",
+    "content": "Our catalog lists Fixderma 4% Kojic Acid Brightening Lip Balm SPF 50+ in Lip & Eye Care.",
+    "source_field": "categories.name",
+    "source_text": "Lip & Eye Care",
+    "id": "pins_20261220_0221",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBN1JQ4XZBF9Q44831N7B",
+    "content": "Catalog reference for The Derma Co Peptide-Stem Cell Hair Fall Control Shampoo: the-derma-co-peptide-stem-cell-hair-fall-control-shampoo.",
+    "source_field": "handle",
+    "source_text": "the-derma-co-peptide-stem-cell-hair-fall-control-shampoo",
+    "id": "pins_20261220_0222",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQEQ8EJ0MMVXZEZW355H5G",
+    "content": "Our catalog lists Haruharu Wonder Black Rice Moisture Airyfit Daily Sunscreen SPF 50+ PA++++ in Oily Skin.",
+    "source_field": "categories.name",
+    "source_text": "Oily Skin",
+    "id": "pins_20261220_0223",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPC8ZQ4MRQXKAX5A5ZPDPN",
+    "content": "Our catalog lists Cosmofix Silky AF Hair Serum in Hair Care.",
+    "source_field": "categories.name",
+    "source_text": "Hair Care",
+    "id": "pins_20261220_0224",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPC9V3Y2EM1BGZYZZDGWZD",
+    "content": "Catalog reference for Minokem-N 5% Solution: minokem-n-5-solution.",
+    "source_field": "handle",
+    "source_text": "minokem-n-5-solution",
+    "id": "pins_20261220_0225",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VSS3FW573C2H0BHPDH28",
+    "content": "Our catalog lists Benzoyl Peroxide Acne Treatment – BENZAC AC 5% Gel in Acne.",
+    "source_field": "categories.name",
+    "source_text": "Acne",
+    "id": "pins_20261220_0226",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA87ZEHPFQPFTQ4G4Z7MH",
+    "content": "Our catalog lists Nivea Q10 Firming Body Lotion with Vitamin C - Anti-aging Moisturizer for Dry Skin in Aging.",
+    "source_field": "categories.name",
+    "source_text": "Aging",
+    "id": "pins_20261220_0227",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXACP4J6HF3003ZK9TJ7GF",
+    "content": "Our catalog lists CeraVe Skin Renewing Retinol Face Cream Serum 1 Oz in Aging.",
+    "source_field": "categories.name",
+    "source_text": "Aging",
+    "id": "pins_20261220_0228",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VP571FNMZ5Z1H82KGCF1",
+    "content": "Our catalog lists Adapalene Gel 0.1% in Dark Knees & Elbows.",
+    "source_field": "categories.name",
+    "source_text": "Dark Knees & Elbows",
+    "id": "pins_20261220_0229",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAEKB2RJPGGCRFAVJRYRX",
+    "content": "Our catalog lists Cosrx The 6 Peptide Skin Booster in Aging.",
+    "source_field": "categories.name",
+    "source_text": "Aging",
+    "id": "pins_20261220_0230",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VP571FNMZ5Z1H82KGCF1",
+    "content": "Our catalog lists Adapalene Gel 0.1% in Aging.",
+    "source_field": "categories.name",
+    "source_text": "Aging",
+    "id": "pins_20261220_0231",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQF1N433PKX3ZK4QFHNKF4",
+    "content": "Our catalog lists Minimalist Niacinamide 5% + Hyaluronic Acid 1% in Oily Skin.",
+    "source_field": "categories.name",
+    "source_text": "Oily Skin",
+    "id": "pins_20261220_0232",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W4N9F3AY1VBDYYAZDWVN",
+    "content": "Our catalog lists The Ordinary Salicylic Acid 0.5% Body Serum - Acne Treatment, Exfoliating, Vegan & Cruelty-Free in Acne.",
+    "source_field": "categories.name",
+    "source_text": "Acne",
+    "id": "pins_20261220_0233",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W3YMS982PEBC7FNMJYGX",
+    "content": "Our catalog lists La Roche Posay Effaclar K (+) Sebum Control Face Moisturizer for Oily Skin - Non-Comedogenic & Hypoallergenic in Acne.",
+    "source_field": "categories.name",
+    "source_text": "Acne",
+    "id": "pins_20261220_0234",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VXTNV9GYRQ029J7WFX67",
+    "content": "Catalog reference for SkinCeuticals BLEMISH + AGE DEFENSE 1 fl oz: skinceuticals-blemish-age-defense-1-fl-oz.",
+    "source_field": "handle",
+    "source_text": "skinceuticals-blemish-age-defense-1-fl-oz",
+    "id": "pins_20261220_0235",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5WRDRH43DJ8FVYQBADXX",
+    "content": "Catalog reference for Cos De BAHA CN High Potency 10% Caffeine & 10% Niacinamide Serum 30ml: cos-de-baha-cn-high-potency-10-caffeine-10-niacinamide-serum-30ml.",
+    "source_field": "handle",
+    "source_text": "cos-de-baha-cn-high-potency-10-caffeine-10-niacinamide-serum-30ml",
+    "id": "pins_20261220_0236",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5HQGMA61J8XAVVY9CX9E",
+    "content": "Our catalog lists Depiwhite Cream - Dark Spots & Discoloration in Lip & Eye Care.",
+    "source_field": "categories.name",
+    "source_text": "Lip & Eye Care",
+    "id": "pins_20261220_0237",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W4N9F3AY1VBDYYAZDWVN",
+    "content": "Catalog reference for The Ordinary Salicylic Acid 0.5% Body Serum - Acne Treatment, Exfoliating, Vegan & Cruelty-Free: the-ordinary-salicylic-acid-0-5-body-serum-acne-treatment-exfoliating-vegan-cruelty-free.",
+    "source_field": "handle",
+    "source_text": "the-ordinary-salicylic-acid-0-5-body-serum-acne-treatment-exfoliating-vegan-cruelty-free",
+    "id": "pins_20261220_0238",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VS47HX6RH01JS50Y4Q24",
+    "content": "Catalog reference for John Jeff - 20% Azelaic Acid Acne Treatment Gel: john-jeff-20-azelaic-acid-acne-treatment-gel.",
+    "source_field": "handle",
+    "source_text": "john-jeff-20-azelaic-acid-acne-treatment-gel",
+    "id": "pins_20261220_0239",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1V9C0HQPYZ3XN9DZR2QSA1",
+    "content": "Our catalog lists LacSoft Ammonium Lactate 12% (Lactic Acid) in Dark Knees & Elbows.",
+    "source_field": "categories.name",
+    "source_text": "Dark Knees & Elbows",
+    "id": "pins_20261220_0240",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WKTHWK76FSQ4TCHNFD12",
+    "content": "Catalog reference for Cos De BAHA Salicylic Acid 2% Liquid: cos-de-baha-salicylic-acid-2-liquid.",
+    "source_field": "handle",
+    "source_text": "cos-de-baha-salicylic-acid-2-liquid",
+    "id": "pins_20261220_0241",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1V97WDB34T8P3Y0DR9MJ54",
+    "content": "Catalog reference for The Ordinary Glycolic Acid 7% Exfoliating Toner: the-ordinary-glycolic-acid-7-exfoliating-toner.",
+    "source_field": "handle",
+    "source_text": "the-ordinary-glycolic-acid-7-exfoliating-toner",
+    "id": "pins_20261220_0242",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1V9C0HQPYZ3XN9DZR2QSA1",
+    "content": "Catalog reference for LacSoft Ammonium Lactate 12% (Lactic Acid): lacsoft-ammonium-lactate-12-lactic-acid.",
+    "source_field": "handle",
+    "source_text": "lacsoft-ammonium-lactate-12-lactic-acid",
+    "id": "pins_20261220_0243",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQEPETKX87SQSMZKPPBGTB",
+    "content": "Catalog reference for The Ordinary Mandelic Acid 10% + HA Serum: the-ordinary-mandelic-acid-10-percent-plus-ha-serum.",
+    "source_field": "handle",
+    "source_text": "the-ordinary-mandelic-acid-10-percent-plus-ha-serum",
+    "id": "pins_20261220_0244",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBDR4K4GNQBDW3MXEQP95",
+    "content": "Our catalog lists BeBodywise Advanced Hair Growth Serum in Hair Care.",
+    "source_field": "categories.name",
+    "source_text": "Hair Care",
+    "id": "pins_20261220_0245",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1V97WDB34T8P3Y0DR9MJ54",
+    "content": "Our catalog lists The Ordinary Glycolic Acid 7% Exfoliating Toner in Body Pigmentation.",
+    "source_field": "categories.name",
+    "source_text": "Body Pigmentation",
+    "id": "pins_20261220_0246",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA35SJM34VJT7W3ENCAMM",
+    "content": "Our catalog lists Glycolic Acid Cream 6% - Exfoliation & Pigmentation in Dark Knees & Elbows.",
+    "source_field": "categories.name",
+    "source_text": "Dark Knees & Elbows",
+    "id": "pins_20261220_0247",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1WBDTWF651JKQQJC6EANGB",
+    "content": "Our catalog lists Cos De Baha Retinol Serum 2.5% in Dark Knees & Elbows.",
+    "source_field": "categories.name",
+    "source_text": "Dark Knees & Elbows",
+    "id": "pins_20261220_0248",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WDHA6G4JMWVVPEKX44W4",
+    "content": "Catalog reference for La Roche-Posay Effaclar Adapalene Gel 0.1% Retinoid Cream for Acne, 45g: la-roche-posay-effaclar-adapalene-gel-0-1-retinoid-cream-for-acne-45g.",
+    "source_field": "handle",
+    "source_text": "la-roche-posay-effaclar-adapalene-gel-0-1-retinoid-cream-for-acne-45g",
+    "id": "pins_20261220_0249",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NNYYGPFBSX7EVK725WWZ25",
+    "content": "Catalog reference for SOME BY MI Cica Peptide Anti Hair Loss Derma Scalp Shampoo 285ml: some-by-mi-cica-peptide-anti-hair-loss-derma-scalp-shampoo-285ml.",
+    "source_field": "handle",
+    "source_text": "some-by-mi-cica-peptide-anti-hair-loss-derma-scalp-shampoo-285ml",
+    "id": "pins_20261220_0250",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPC1MPGRH6HHD6GB0SNX36",
+    "content": "Our catalog lists IPCA Kerablak Serum in Hair Care.",
+    "source_field": "categories.name",
+    "source_text": "Hair Care",
+    "id": "pins_20261220_0251",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAP0BE0GPW2NQG6TZ4S0X",
+    "content": "Catalog reference for Minimalist Retinol 0.6% Face Serum: minimalist-retinol-0-6-face-serum.",
+    "source_field": "handle",
+    "source_text": "minimalist-retinol-0-6-face-serum",
+    "id": "pins_20261220_0252",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WH01JQV160C9DGE5JYBA",
+    "content": "Our catalog lists BeBodywise 2% Salicylic Acid Face Wash for Acne-Prone Skin in Acne.",
+    "source_field": "categories.name",
+    "source_text": "Acne",
+    "id": "pins_20261220_0253",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5ZJ1Y5Z1AAXWPV02ND9J",
+    "content": "Catalog reference for Dr. Melaxin Eyephalt Retinol Eyebag Cream: dr-melaxin-eyephalt-retinol-eyebag-cream.",
+    "source_field": "handle",
+    "source_text": "dr-melaxin-eyephalt-retinol-eyebag-cream",
+    "id": "pins_20261220_0254",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WEY5KJZRKV2RRC1XT4VP",
+    "content": "Catalog reference for Cosrx AHA/BHA Clarifying Treatment Toner: cosrx-aha-bha-clarifying-treatment-toner.",
+    "source_field": "handle",
+    "source_text": "cosrx-aha-bha-clarifying-treatment-toner",
+    "id": "pins_20261220_0255",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VR8V89FT6J9KVNXEPKSN",
+    "content": "Catalog reference for Cos De BAHA Azelaic Acid 20% Serum: cos-de-baha-azelaic-acid-20-serum.",
+    "source_field": "handle",
+    "source_text": "cos-de-baha-azelaic-acid-20-serum",
+    "id": "pins_20261220_0256",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPCHFACZM8P1ENTNHNYWC7",
+    "content": "Catalog reference for Redenser+ Hair Growth Serum: redenser-hair-growth-serum.",
+    "source_field": "handle",
+    "source_text": "redenser-hair-growth-serum",
+    "id": "pins_20261220_0257",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBTHK13JQM1AQ2VZ7RWZX",
+    "content": "Catalog reference for Triclenz Hair Cleanse: triclenz-hair-cleanse.",
+    "source_field": "handle",
+    "source_text": "triclenz-hair-cleanse",
+    "id": "pins_20261220_0258",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WK4V88QXVR27ZPCXC42M",
+    "content": "Our catalog lists BeBodywise 1% Salicylic Acid Body Wash in Body Pigmentation.",
+    "source_field": "categories.name",
+    "source_text": "Body Pigmentation",
+    "id": "pins_20261220_0259",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W5BKDA6W2BFH8HZDV9GV",
+    "content": "Catalog reference for Medicube Zero Pore One Day Cream: medicube-zero-pore-one-day-cream.",
+    "source_field": "handle",
+    "source_text": "medicube-zero-pore-one-day-cream",
+    "id": "pins_20261220_0260",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WDHA6G4JMWVVPEKX44W4",
+    "content": "Our catalog lists La Roche-Posay Effaclar Adapalene Gel 0.1% Retinoid Cream for Acne, 45g in Acne.",
+    "source_field": "categories.name",
+    "source_text": "Acne",
+    "id": "pins_20261220_0261",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5HQGMA61J8XAVVY9CX9E",
+    "content": "Catalog reference for Depiwhite Cream - Dark Spots & Discoloration: depiwhite-cream-dark-spots-discoloration.",
+    "source_field": "handle",
+    "source_text": "depiwhite-cream-dark-spots-discoloration",
+    "id": "pins_20261220_0262",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W1BX5XBBR7X0PMGP19WM",
+    "content": "Our catalog lists The Ordinary Salicylic Acid 2% Anhydrous Pore Clearing Serum: Exfoliate, Reduce Acne & Blemishes for Clear, Smooth Skin in Acne.",
+    "source_field": "categories.name",
+    "source_text": "Acne",
+    "id": "pins_20261220_0263",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAAP421M4ERANWHT15WPD",
+    "content": "Our catalog lists Wishcare Collagen Retinol Body Lotion in Aging.",
+    "source_field": "categories.name",
+    "source_text": "Aging",
+    "id": "pins_20261220_0264",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1V9HKN0ZV95ECGX9K3F7Z5",
+    "content": "Our catalog lists WishCare 10% AHA + 1% BHA Body Lotion for Smooths Rough & Bumpy Skin in Body Pigmentation.",
+    "source_field": "categories.name",
+    "source_text": "Body Pigmentation",
+    "id": "pins_20261220_0265",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA3RSG85VSN2QYXVQ06CE",
+    "content": "Catalog reference for SOME BY MI - Retinol Intense Advanced Triple Action Eye Cream: some-by-mi-retinol-intense-advanced-triple-action-eye-cream.",
+    "source_field": "handle",
+    "source_text": "some-by-mi-retinol-intense-advanced-triple-action-eye-cream",
+    "id": "pins_20261220_0266",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQFA7SX59XQJVBJ1D8VX1N",
+    "content": "Catalog reference for CeraVe PM Oil-Free Ultra-Lightweight Facial Moisturizer: cerave-pm-oil-free-ultra-lightweight-facial-moisturizer.",
+    "source_field": "handle",
+    "source_text": "cerave-pm-oil-free-ultra-lightweight-facial-moisturizer",
+    "id": "pins_20261220_0267",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5JZ94D2P8A32FHXM9ECR",
+    "content": "Our catalog lists K SECRET SEOUL 1988 Eye Cream – Retinal Liposome 4% + Fermented Bean in Lip & Eye Care.",
+    "source_field": "categories.name",
+    "source_text": "Lip & Eye Care",
+    "id": "pins_20261220_0268",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5TENPMNQG2H485ZGFPZ7",
+    "content": "Our catalog lists Vaseline Lip Tins - Rosy Lips in Lip & Eye Care.",
+    "source_field": "categories.name",
+    "source_text": "Lip & Eye Care",
+    "id": "pins_20261220_0269",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAMRQBP08F4VZ7MGXNJ4W",
+    "content": "Catalog reference for The Derma Co 10% Vitamin C Face Serum For Skin Radiance: the-derma-co-10-vitamin-c-face-serum-for-skin-radiance.",
+    "source_field": "handle",
+    "source_text": "the-derma-co-10-vitamin-c-face-serum-for-skin-radiance",
+    "id": "pins_20261220_0270",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01MA1Y5JZ94D2P8A32FHXM9ECR",
+    "content": "Catalog reference for K SECRET SEOUL 1988 Eye Cream – Retinal Liposome 4% + Fermented Bean: k-secret-seoul-1988-eye-cream-retinal-liposome-4-fermented-bean.",
+    "source_field": "handle",
+    "source_text": "k-secret-seoul-1988-eye-cream-retinal-liposome-4-fermented-bean",
+    "id": "pins_20261220_0271",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA1VY9S1Z06K5A5E0K53C",
+    "content": "Our catalog lists Glycolic Acid Cream 12% in Aging.",
+    "source_field": "categories.name",
+    "source_text": "Aging",
+    "id": "pins_20261220_0272",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VVV56T2C3WZJV8RNE5MZ",
+    "content": "Catalog reference for Salicylic Acid 1% by Zitcare S: salicylic-acid-1-by-zitcare-s.",
+    "source_field": "handle",
+    "source_text": "salicylic-acid-1-by-zitcare-s",
+    "id": "pins_20261220_0273",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBREAA5BKRZNXFXVKXNBE",
+    "content": "Catalog reference for DUTAMAX LOTION 0.025% (DUTASTERIDE LOTION), 60ml: dutamax-lotion-0-025-dutasteride-lotion-60ml.",
+    "source_field": "handle",
+    "source_text": "dutamax-lotion-0-025-dutasteride-lotion-60ml",
+    "id": "pins_20261220_0274",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WBEY12C477J6RGPZ7Z9Y",
+    "content": "Catalog reference for PanOxyl® Acne Creamy Wash, 6 oz. 30316022706: panoxyl-acne-creamy-wash-6-oz-30316022706.",
+    "source_field": "handle",
+    "source_text": "panoxyl-acne-creamy-wash-6-oz-30316022706",
+    "id": "pins_20261220_0275",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WKTHWK76FSQ4TCHNFD12",
+    "content": "Our catalog lists Cos De BAHA Salicylic Acid 2% Liquid in Acne.",
+    "source_field": "categories.name",
+    "source_text": "Acne",
+    "id": "pins_20261220_0276",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WH01JQV160C9DGE5JYBA",
+    "content": "Catalog reference for BeBodywise 2% Salicylic Acid Face Wash for Acne-Prone Skin: bebodywise-2-salicylic-acid-face-wash-for-acne-prone-skin.",
+    "source_field": "handle",
+    "source_text": "bebodywise-2-salicylic-acid-face-wash-for-acne-prone-skin",
+    "id": "pins_20261220_0277",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXACP4J6HF3003ZK9TJ7GF",
+    "content": "Catalog reference for CeraVe Skin Renewing Retinol Face Cream Serum 1 Oz: cerave-skin-renewing-retinol-face-cream-serum-1-oz.",
+    "source_field": "handle",
+    "source_text": "cerave-skin-renewing-retinol-face-cream-serum-1-oz",
+    "id": "pins_20261220_0278",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPC56K0RJT63A6KAZBT6V3",
+    "content": "Catalog reference for Diara Ronagen+ Advanced Penta-Peptide Hair Serum: diara-ronagen-advanced-penta-peptide-hair-serum.",
+    "source_field": "handle",
+    "source_text": "diara-ronagen-advanced-penta-peptide-hair-serum",
+    "id": "pins_20261220_0279",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAH3KW2DVPT42MK2XJPHM",
+    "content": "Our catalog lists Medicube PDRN Pink Collagen Capsule Cream in Aging.",
+    "source_field": "categories.name",
+    "source_text": "Aging",
+    "id": "pins_20261220_0280",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA2J97CMCBD5MS75TD6YX",
+    "content": "Our catalog lists Glycolic Acid 12% by KLM – Exfoliating Treatment for Smooth, Radiant Skin in Aging.",
+    "source_field": "categories.name",
+    "source_text": "Aging",
+    "id": "pins_20261220_0281",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WK4V88QXVR27ZPCXC42M",
+    "content": "Our catalog lists BeBodywise 1% Salicylic Acid Body Wash in Acne.",
+    "source_field": "categories.name",
+    "source_text": "Acne",
+    "id": "pins_20261220_0282",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VZ4XYWW8G388ETQBD5M7",
+    "content": "Our catalog lists Benzac AC Wash (Galderma) in Acne.",
+    "source_field": "categories.name",
+    "source_text": "Acne",
+    "id": "pins_20261220_0283",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBY4VAJRMJZHYJKHK7VVP",
+    "content": "Our catalog lists Perlice Permethrin Cream in Hair Care.",
+    "source_field": "categories.name",
+    "source_text": "Hair Care",
+    "id": "pins_20261220_0284",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W6N2ZHDJ0E5T904PSADK",
+    "content": "Our catalog lists CeraVe Cleanser, Acne Control️ in Acne.",
+    "source_field": "categories.name",
+    "source_text": "Acne",
+    "id": "pins_20261220_0285",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQF4JGV8GVMA8D3746HRC8",
+    "content": "Catalog reference for La Roche-Posay Effaclar Purifying Foaming Gel Cleanser (200ml): la-roche-posay-effaclar-purifying-foaming-gel-cleanser-200ml.",
+    "source_field": "handle",
+    "source_text": "la-roche-posay-effaclar-purifying-foaming-gel-cleanser-200ml",
+    "id": "pins_20261220_0286",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBV74N3TV8R3GS5R3HFJE",
+    "content": "Our catalog lists Ketocip 2% Shampoo in Hair Care.",
+    "source_field": "categories.name",
+    "source_text": "Hair Care",
+    "id": "pins_20261220_0287",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA2J97CMCBD5MS75TD6YX",
+    "content": "Our catalog lists Glycolic Acid 12% by KLM – Exfoliating Treatment for Smooth, Radiant Skin in Dark Knees & Elbows.",
+    "source_field": "categories.name",
+    "source_text": "Dark Knees & Elbows",
+    "id": "pins_20261220_0288",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA4GM09AKM6934VVSCZ8B",
+    "content": "Our catalog lists SOME BY MI - Retinol Intense Reactivating Serum in Aging.",
+    "source_field": "categories.name",
+    "source_text": "Aging",
+    "id": "pins_20261220_0289",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAC1VMG14YD7T2XTRFNKF",
+    "content": "Catalog reference for Benton Bakuchiol Serum: benton-bakuchiol-serum.",
+    "source_field": "handle",
+    "source_text": "benton-bakuchiol-serum",
+    "id": "pins_20261220_0290",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7VX3XQ5YGDSH1Y6XJEZFD",
+    "content": "Catalog reference for Cos De Baha Salicylic Acid Serum 2%: cos-de-baha-salicylic-acid-serum-2.",
+    "source_field": "handle",
+    "source_text": "cos-de-baha-salicylic-acid-serum-2",
+    "id": "pins_20261220_0291",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQEX8024Z8WJXMRQQSPZY3",
+    "content": "Our catalog lists Biore UV Aqua Rich Watery Essence SPF 50+ PA++++ (70ml) in Oily Skin.",
+    "source_field": "categories.name",
+    "source_text": "Oily Skin",
+    "id": "pins_20261220_0292",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WC4H8FP943XNNB2W8QNN",
+    "content": "Catalog reference for PanOxyl 4% Benzoyl Peroxide Acne Creamy Wash, Gentle, pH Balanced: panoxyl-4-benzoyl-peroxide-acne-creamy-wash-gentle-ph-balanced.",
+    "source_field": "handle",
+    "source_text": "panoxyl-4-benzoyl-peroxide-acne-creamy-wash-gentle-ph-balanced",
+    "id": "pins_20261220_0293",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXABBCQVQY5MGTPR1ADPFS",
+    "content": "Our catalog lists Dr. Sheth's Gulab & Glycolic Acid Face Serum with 5% Niacinamide, Skin Texture & Uneven Skin, For Normal to Oily Skin in Oily Skin.",
+    "source_field": "categories.name",
+    "source_text": "Oily Skin",
+    "id": "pins_20261220_0294",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NPBJYBWFCZ581X9HK3BAB8",
+    "content": "Catalog reference for Mintop 2% Solution: mintop-2-solution.",
+    "source_field": "handle",
+    "source_text": "mintop-2-solution",
+    "id": "pins_20261220_0295",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M9NQETV5V9GR0HMEYD908RBP",
+    "content": "Catalog reference for ANUA Peach 77 Niacin Essence Toner: anua-peach-77-niacin-essence-toner.",
+    "source_field": "handle",
+    "source_text": "anua-peach-77-niacin-essence-toner",
+    "id": "pins_20261220_0296",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7W38TY87NYPAW5J3C0KFY",
+    "content": "Our catalog lists Medicube Zero Pore Pad Mild in Large Pores/Texture.",
+    "source_field": "categories.name",
+    "source_text": "Large Pores/Texture",
+    "id": "pins_20261220_0297",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5S7WJH615EDAF4GYZJ8DVRB",
+    "content": "Catalog reference for Minimalist Salicylic Acid 2%: minimalist-salicylic-acid-2.",
+    "source_field": "handle",
+    "source_text": "minimalist-salicylic-acid-2",
+    "id": "pins_20261220_0298",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXAQ7B5K5XK7HY1FB93PT3",
+    "content": "Our catalog lists Retinol 0.3% by Minimalist in Aging.",
+    "source_field": "categories.name",
+    "source_text": "Aging",
+    "id": "pins_20261220_0299",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  },
+  {
+    "product_id": "prod_01M5WXA3RSG85VSN2QYXVQ06CE",
+    "content": "Our catalog lists SOME BY MI - Retinol Intense Advanced Triple Action Eye Cream in Aging.",
+    "source_field": "categories.name",
+    "source_text": "Aging",
+    "id": "pins_20261220_0300",
+    "batch_id": "catalog-insights-20261220",
+    "status": "approved"
+  }
+]

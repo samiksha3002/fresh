@@ -27,6 +27,12 @@ async function requestTimingLogger(
 export default defineMiddlewares({
   routes: [
     {
+      matcher: "/store/product-reviews",
+      method: "POST",
+      bodyParser: { sizeLimit: "16kb" },
+      middlewares: [],
+    },
+    {
       matcher: "/store/*",
       middlewares: [requestTimingLogger],
     },
