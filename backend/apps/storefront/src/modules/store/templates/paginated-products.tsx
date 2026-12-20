@@ -52,7 +52,7 @@ export default async function PaginatedProducts({
     queryParams["order"] = "created_at"
   }
 
-  const region = listing?.region || await getRegion(countryCode)
+  const region = listing?.region || (await getRegion(countryCode))
 
   if (!region) {
     return null
@@ -60,25 +60,27 @@ export default async function PaginatedProducts({
 
   let {
     response: { products, count },
-  } = listing ? { response: listing } : await listProductsWithSort({
-    page,
-    queryParams,
-    sortBy,
-    countryCode,
-  })
+  } = listing
+    ? { response: listing }
+    : await listProductsWithSort({
+        page,
+        queryParams,
+        sortBy,
+        countryCode,
+      })
 
   const totalPages = Math.ceil(count / PRODUCT_LIMIT)
 
   return (
     <>
       <ul
-        className="grid grid-cols-2 w-full small:grid-cols-3 medium:grid-cols-4 gap-x-6 gap-y-8"
+        className="grid grid-cols-2 w-full md:grid-cols-3 gap-x-3 gap-y-5 md:gap-x-6 md:gap-y-8"
         data-testid="products-list"
       >
         {products.map((p) => {
           return (
             <li key={p.id}>
-              <ProductPreview product={p} region={region} />
+              <ProductPreview product={p} region={region} spacious />
             </li>
           )
         })}

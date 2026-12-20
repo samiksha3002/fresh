@@ -1,5 +1,8 @@
 import { regionalAlternates } from "@lib/util/regional-alternates"
-import { getRegionalCountries, listIndexableCategories } from "@lib/data/regional-indexing"
+import {
+  getRegionalCountries,
+  listIndexableCategories,
+} from "@lib/data/regional-indexing"
 import { getStoreCatalogPage } from "@lib/data/store-filters"
 import { storeCategoryRedirect } from "@lib/util/store-category-redirect"
 import { redirect } from "next/navigation"
@@ -14,26 +17,49 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
     props.params,
     props.searchParams,
   ])
-  if (searchParams.category !== undefined || searchParams.concern !== undefined) {
-    const destination = storeCategoryRedirect(countryCode, searchParams, await listIndexableCategories())
+  if (
+    searchParams.brand === undefined &&
+    searchParams.edit === undefined &&
+    (searchParams.category !== undefined || searchParams.concern !== undefined)
+  ) {
+    const destination = storeCategoryRedirect(
+      countryCode,
+      searchParams,
+      await listIndexableCategories()
+    )
     if (destination) redirect(destination)
   }
   const [countries] = await Promise.all([
     getRegionalCountries(),
-    getStoreCatalogPage(countryCode, searchParams.page, searchParams.sortBy, searchParams.category, searchParams.concern),
+    getStoreCatalogPage(
+      countryCode,
+      searchParams.page,
+      searchParams.sortBy,
+      searchParams.category,
+      searchParams.concern,
+      searchParams.brand,
+      searchParams.edit
+    ),
     listIndexableCategories(),
   ])
   return {
     title: "Store | Kovea Touch",
     description: "Explore all of our products.",
     // Preserve the intentional exclusion of legacy query-filter URLs.
-    ...((searchParams.category !== undefined || searchParams.concern !== undefined)
-      ? { robots: { index: false, follow: true } } : {}),
-    alternates: regionalAlternates({
+    ...(searchParams.category !== undefined ||
+    searchParams.concern !== undefined ||
+    searchParams.brand !== undefined ||
+    searchParams.edit !== undefined
+      ? { robots: { index: false, follow: true } }
+      : {}),
+    alternates: regionalAlternates(
+      {
         countryCode,
         segments: ["store"],
         searchParams,
-      }, countries),
+      },
+      countries
+    ),
   }
 }
 
@@ -50,14 +76,30 @@ type Params = {
 }
 
 export default async function StorePage(props: Params) {
-  const params = await props.params;
-  const searchParams = await props.searchParams;
+  const params = await props.params
+  const searchParams = await props.searchParams
   const { sortBy, page } = searchParams
-  if (searchParams.category !== undefined || searchParams.concern !== undefined) {
-    const destination = storeCategoryRedirect(params.countryCode, searchParams, await listIndexableCategories())
+  if (
+    searchParams.brand === undefined &&
+    searchParams.edit === undefined &&
+    (searchParams.category !== undefined || searchParams.concern !== undefined)
+  ) {
+    const destination = storeCategoryRedirect(
+      params.countryCode,
+      searchParams,
+      await listIndexableCategories()
+    )
     if (destination) redirect(destination)
   }
-  const listing = await getStoreCatalogPage(params.countryCode, page, sortBy, searchParams.category, searchParams.concern)
+  const listing = await getStoreCatalogPage(
+    params.countryCode,
+    page,
+    sortBy,
+    searchParams.category,
+    searchParams.concern,
+    searchParams.brand,
+    searchParams.edit
+  )
 
   return (
     <StoreTemplate

@@ -29,10 +29,9 @@ const StoreTemplate = async ({
 
   return (
     <div
-      className="flex flex-col small:flex-row small:items-start py-6 content-container"
+      className="py-6 content-container max-w-7xl"
       data-testid="category-container"
     >
-      <RefinementList sortBy={sort} />
       <div className="w-full">
         <div className="mb-8 text-2xl-semi">
           <h1 data-testid="store-page-title">{label}</h1>
@@ -40,15 +39,19 @@ const StoreTemplate = async ({
         <nav aria-label="Shop by category" className="mb-8">
           <h2 className="mb-3 text-lg">Shop by category</h2>
           <ul className="flex flex-wrap gap-3">
-            {categories.map(category => (
+            {categories.map((category) => (
               <li key={category.handle}>
-                <LocalizedClientLink href={categoryPath(category.handle)} className="text-sm underline">
+                <LocalizedClientLink
+                  href={categoryPath(category.handle)}
+                  className="text-sm underline"
+                >
                   {category.name || category.handle}
                 </LocalizedClientLink>
               </li>
             ))}
           </ul>
         </nav>
+        <RefinementList sortBy={sort} />
         <Suspense fallback={<SkeletonProductGrid />}>
           {listing?.count === 0 && label !== "All products" ? (
             <p role="status">No products match this selection.</p>

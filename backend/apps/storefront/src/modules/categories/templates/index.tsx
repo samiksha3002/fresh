@@ -41,17 +41,11 @@ export default function CategoryTemplate({
 
   return (
     <div
-      className="flex flex-col small:flex-row small:items-start py-10 px-4 md:px-8 content-container max-w-7xl mx-auto gap-8"
+      className="py-10 px-4 md:px-8 content-container max-w-7xl mx-auto"
       data-testid="category-container"
     >
-      {/* Refinement / Filters Sidebar */}
-      <div className="w-full small:w-64 bg-zinc-50/50 p-6 rounded-3xl border border-zinc-200/80">
-        <RefinementList sortBy={sort} data-testid="sort-by-container" />
-      </div>
-
       {/* Main Content */}
       <div className="w-full flex-1">
-        
         {/* Category Header Banner / Breadcrumbs */}
         <div className="bg-[#f5f0ea] rounded-3xl p-8 mb-8 border border-black/5">
           <div className="flex flex-wrap items-center mb-3 text-xs uppercase tracking-widest text-zinc-500 gap-2">
@@ -71,7 +65,10 @@ export default function CategoryTemplate({
             <span>Collection</span>
           </div>
 
-          <h1 className="text-4xl font-serif font-normal text-zinc-900 tracking-tight" data-testid="category-page-title">
+          <h1
+            className="text-4xl font-serif font-normal text-zinc-900 tracking-tight"
+            data-testid="category-page-title"
+          >
             {category.name}
           </h1>
 
@@ -83,31 +80,37 @@ export default function CategoryTemplate({
           {listing?.count === 0 && (
             <p className="mt-4 text-sm text-zinc-600">
               No products are currently available in this collection.{" "}
-              <LocalizedClientLink href="/store" className="underline">Browse all products</LocalizedClientLink>
+              <LocalizedClientLink href="/store" className="underline">
+                Browse all products
+              </LocalizedClientLink>
             </p>
           )}
         </div>
 
         {/* Sub-categories List (if any) */}
-        {category.category_children && category.category_children.length > 0 && (
-          <div className="mb-10 bg-white border border-zinc-200/80 rounded-2xl p-6">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-4">Subcategories</h3>
-            <ul className="flex flex-wrap gap-3">
-              {category.category_children?.map((c) => (
-                <li key={c.id}>
-                  <LocalizedClientLink 
-                    href={`/categories/${c.handle}`}
-                    className="px-4 py-2 rounded-full border border-zinc-200 text-sm font-medium bg-zinc-50 hover:bg-black hover:text-white transition inline-block"
-                  >
-                    {c.name}
-                  </LocalizedClientLink>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        {category.category_children &&
+          category.category_children.length > 0 && (
+            <div className="mb-10 bg-white border border-zinc-200/80 rounded-2xl p-6">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-4">
+                Subcategories
+              </h3>
+              <ul className="flex flex-wrap gap-3">
+                {category.category_children?.map((c) => (
+                  <li key={c.id}>
+                    <LocalizedClientLink
+                      href={`/categories/${c.handle}`}
+                      className="px-4 py-2 rounded-full border border-zinc-200 text-sm font-medium bg-zinc-50 hover:bg-black hover:text-white transition inline-block"
+                    >
+                      {c.name}
+                    </LocalizedClientLink>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
         {/* Products Grid with Suspense */}
+        <RefinementList sortBy={sort} data-testid="sort-by-container" />
         <Suspense
           fallback={
             <SkeletonProductGrid

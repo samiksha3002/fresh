@@ -1,0 +1,41 @@
+.viewport {
+  display: flex;
+  overflow: hidden;
+}
+.track {
+  display: flex;
+  flex-shrink: 0;
+  animation: brand-scroll linear infinite;
+}
+.viewport:hover .track,
+.viewport:focus-within .track {
+  animation-play-state: paused;
+}
+.viewport:focus-within {
+  overflow-x: auto;
+}
+.viewport:focus-within .track {
+  animation: none;
+}
+.viewport:focus-within .track[aria-hidden="true"] {
+  display: none;
+}
+@keyframes brand-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewport {
+    overflow-x: auto;
+  }
+  .track {
+    animation: none;
+  }
+  .track[aria-hidden="true"] {
+    display: none;
+  }
+}
