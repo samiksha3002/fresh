@@ -9,7 +9,7 @@ import { getProductPrice } from "@lib/util/get-product-price"
 import Thumbnail from "../thumbnail"
 import PreviewPrice from "./price"
 
-export default async function ProductPreview({
+export default function ProductPreview({
   product,
   isFeatured,
   region,

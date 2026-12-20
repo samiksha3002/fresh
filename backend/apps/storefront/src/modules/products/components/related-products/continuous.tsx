@@ -2,8 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { loadRelatedProducts, RelatedCursor } from "./actions"
+import { HttpTypes } from "@medusajs/types"
+import ProductPreview from "../product-preview"
 
-export default function ContinuousRelatedProducts({ productId, countryCode }: { productId: string; countryCode: string }) {
+export default function ContinuousRelatedProducts({ productId, countryCode, region }: { productId: string; countryCode: string; region: HttpTypes.StoreRegion }) {
   const [items, setItems] = useState<Awaited<ReturnType<typeof loadRelatedProducts>>["items"]>([])
   const [cursor, setCursor] = useState<RelatedCursor | null>({ phase: "category", page: 1 })
   const [loading, setLoading] = useState(false)
@@ -44,7 +46,7 @@ export default function ContinuousRelatedProducts({ productId, countryCode }: { 
       <p className="mt-3 text-gray-600">You might also want to check out these products.</p>
     </div>
     <ul className="grid grid-cols-2 small:grid-cols-3 medium:grid-cols-4 gap-x-6 gap-y-8">
-      {items.map(item => <li key={item.id} data-related-product-id={item.id} style={{ contentVisibility: "auto", containIntrinsicSize: "auto 450px" }}>{item.card}</li>)}
+      {items.map(item => <li key={item.id} data-related-product-id={item.id} style={{ contentVisibility: "auto", containIntrinsicSize: "auto 450px" }}><ProductPreview product={item} region={region} /></li>)}
     </ul>
     <div ref={sentinel} className="mt-8 text-center" aria-live="polite" aria-busy={loading}>
       {loading ? <p>Loading products...</p> : cursor ? <button type="button" onClick={() => void load()} className="border border-zinc-400 px-5 py-3">{error ? "Retry loading products" : "Load more products"}</button> : <p>{items.length ? "You have reached the end of the catalog." : "No related products available."}</p>}

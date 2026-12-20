@@ -2,7 +2,6 @@
 
 import { listProducts } from "@lib/data/products"
 import { getRegion } from "@lib/data/regions"
-import ProductPreview from "../product-preview"
 
 export type RelatedCursor = { phase: "category" | "catalog"; page: number }
 
@@ -32,7 +31,7 @@ export async function loadRelatedProducts(productId: string, countryCode: string
     ? { phase, page: result.nextPage }
     : phase === "category" ? { phase: "catalog", page: 1 } : null
   return {
-    items: await Promise.all(products.map(async product => ({ id: product.id, card: await ProductPreview({ product, region }) }))),
+    items: products,
     cursor: next,
   }
 }

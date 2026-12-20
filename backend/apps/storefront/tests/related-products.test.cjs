@@ -29,7 +29,6 @@ for (const countryCode of ['us', 'gb', 'au']) test(`${countryCode}: exhausts cat
   const second = await loadPage('prod_current', countryCode, first.cursor)
   assert.deepEqual(Array.from(second.items, p => p.id), ['prod_other'])
   assert.equal(second.cursor, null)
-  assert.equal(second.items[0].card.region, countryCode)
   assert.ok(calls.every(call => call.countryCode === countryCode))
   assert.equal(calls[1].queryParams.limit, 12)
   assert.equal(calls[1].queryParams.order, 'id')

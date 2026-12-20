@@ -215,7 +215,7 @@ const ProductTemplate = ({
       <div className="mt-10 lg:mt-14">
         <ProductReviews key={product.id} productId={product.id} />
       </div>
-      <ContinuousRelatedProducts key={`${countryCode}:${product.id}`} productId={product.id} countryCode={countryCode} />
+      <ContinuousRelatedProducts key={`${countryCode}:${product.id}`} productId={product.id} countryCode={countryCode} region={region} />
     </div>
   )
 }
