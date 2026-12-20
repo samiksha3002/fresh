@@ -6,6 +6,12 @@ import { CreateN8nBlogDraft, N8nBlogDraftQuery } from "./integrations/n8n/blog-d
 export default defineMiddlewares({
   routes: [
     {
+      matcher: "/store/product-reviews",
+      method: "POST",
+      bodyParser: { sizeLimit: "16kb" },
+      middlewares: [],
+    },
+    {
       matcher: "/integrations/n8n/blog-drafts",
       middlewares: [authenticateN8nBlogDraft],
     },
