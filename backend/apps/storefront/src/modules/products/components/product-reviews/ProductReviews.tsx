@@ -1,7 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { useRouter } from "next/navigation"
+import { useCallback, useEffect, useRef, useState } from "react"
 
 type Testimonial = {
   id: string
@@ -17,19 +16,11 @@ type ProductReviewsProps = {
   productId: string
 }
 
-const MEDUSA_BACKEND_URL =
-  process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL ||
-  "http://localhost:9000"
-
-const PUBLISHABLE_KEY =
-  process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_API_KEY ||
-  process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY ||
-  ""
-
 const ProductReviews = ({
   productId,
 }: ProductReviewsProps) => {
-  const router = useRouter()
+  const inFlight = useRef(false)
+  const [insights, setInsights] = useState<{ id: string; content: string }[]>([])
 
   const [reviews, setReviews] = useState<Testimonial[]>([])
   const [loading, setLoading] = useState(true)
@@ -51,13 +42,15 @@ const ProductReviews = ({
   // LOAD REVIEWS
   // =========================================================
 
-  const loadReviews = async () => {
+  const loadReviews = useCallback(async (quiet = false) => {
+    if (inFlight.current) return
+    inFlight.current = true
     try {
-      setLoading(true)
+      if (!quiet) setLoading(true)
       setLoadError(false)
 
       const response = await fetch(
-        `/api/testimonials?product_id=${encodeURIComponent(
+        `/api/product-reviews?product_id=${encodeURIComponent(
           productId
         )}`,
         {
@@ -72,20 +65,23 @@ const ProductReviews = ({
       const data = await response.json()
 
       if (!Array.isArray(data.testimonials)) throw new Error("Invalid reviews response")
-      setReviews(data.testimonials)
+      setReviews(data.testimonials.slice(0, 7))
+      setInsights(Array.isArray(data.insights) ? data.insights : [])
     } catch (error) {
-      setReviews([])
-      setLoadError(true)
+      if (!quiet) { setReviews([]); setLoadError(true) }
     } finally {
       setLoading(false)
-    }
-  }
-
-  useEffect(() => {
-    if (productId) {
-      loadReviews()
+      inFlight.current = false
     }
   }, [productId])
+
+  useEffect(() => {
+    void loadReviews()
+    const refresh = () => { if (document.visibilityState === "visible") void loadReviews(true) }
+    const timer = window.setInterval(refresh, 30000)
+    window.addEventListener("focus", refresh)
+    return () => { window.clearInterval(timer); window.removeEventListener("focus", refresh) }
+  }, [loadReviews])
 
   // =========================================================
   // OPEN REVIEW FORM
@@ -129,8 +125,8 @@ const ProductReviews = ({
       return
     }
 
-    if (!reviewText.trim()) {
-      setError("Please write a review.")
+    if (reviewText.trim().length < 10) {
+      setError("Please write at least 10 characters.")
       return
     }
 
@@ -143,7 +139,7 @@ const ProductReviews = ({
       setSubmitting(true)
 
       const response = await fetch(
-        `${MEDUSA_BACKEND_URL}/store/testimonials`,
+        "/api/product-reviews",
         {
           method: "POST",
 
@@ -151,7 +147,6 @@ const ProductReviews = ({
 
           headers: {
             "Content-Type": "application/json",
-            "x-publishable-api-key": PUBLISHABLE_KEY,
           },
 
           body: JSON.stringify({
@@ -167,16 +162,6 @@ const ProductReviews = ({
       const data = await response.json()
 
       if (!response.ok) {
-        if (response.status === 401) {
-          router.push(
-            `/account?redirect=${encodeURIComponent(
-              window.location.pathname
-            )}`
-          )
-
-          return
-        }
-
         throw new Error(
           data?.message || "Failed to submit your review."
         )
@@ -229,7 +214,7 @@ const ProductReviews = ({
     <section className="border-t border-zinc-100 mt-12 pt-10">
       {loadError && (
         <p role="status" className="mb-4 text-sm text-zinc-600">
-          Reviews could not be loaded. <button type="button" className="underline" onClick={loadReviews}>Try again</button>
+          Reviews could not be loaded. <button type="button" className="underline" onClick={() => void loadReviews()}>Try again</button>
         </p>
       )}
 
@@ -352,6 +337,9 @@ const ProductReviews = ({
 
               <input
                 type="text"
+                aria-label="Your Name"
+                required
+                maxLength={100}
                 value={customerName}
                 onChange={(event) =>
                   setCustomerName(event.target.value)
@@ -369,6 +357,9 @@ const ProductReviews = ({
 
               <input
                 type="email"
+                aria-label="Email Address"
+                required
+                maxLength={254}
                 value={customerEmail}
                 onChange={(event) =>
                   setCustomerEmail(event.target.value)
@@ -416,6 +407,10 @@ const ProductReviews = ({
               </label>
 
               <textarea
+                aria-label="Your Review"
+                required
+                minLength={10}
+                maxLength={3000}
                 value={reviewText}
                 onChange={(event) =>
                   setReviewText(event.target.value)
@@ -446,6 +441,16 @@ const ProductReviews = ({
 
           </form>
         </div>
+      )}
+
+      {insights.length > 0 && (
+        <section aria-label="Product insights" className="mt-8 rounded-3xl border border-zinc-200 bg-zinc-50 p-6 md:p-8">
+          <h3 className="text-2xl font-serif text-zinc-900">Product insights</h3>
+          <p className="mt-2 text-sm text-zinc-500">Generated from our product catalog. These are product facts, not customer reviews or personal experiences.</p>
+          <ul className="mt-4 space-y-3 text-sm text-zinc-700">
+            {insights.map(insight => <li key={insight.id}>{insight.content}</li>)}
+          </ul>
+        </section>
       )}
 
       {/* =====================================================

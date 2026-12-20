@@ -6,6 +6,10 @@ import { HttpTypes } from "@medusajs/types"
 import dynamic from "next/dynamic"
 import ProductActions from "@modules/products/components/product-actions"
 import ProductTabs from "@modules/products/components/product-tabs"
+const ContinuousRelatedProducts = dynamic(
+  () => import("@modules/products/components/related-products/continuous"),
+  { ssr: false }
+)
 
 // Lazy-load reviews because they are below the main product content.
 const ProductReviews = dynamic(
@@ -209,8 +213,9 @@ const ProductTemplate = ({
 
       {/* Reviews */}
       <div className="mt-10 lg:mt-14">
-        <ProductReviews productId={product.id} />
+        <ProductReviews key={product.id} productId={product.id} />
       </div>
+      <ContinuousRelatedProducts key={`${countryCode}:${product.id}`} productId={product.id} countryCode={countryCode} />
     </div>
   )
 }
