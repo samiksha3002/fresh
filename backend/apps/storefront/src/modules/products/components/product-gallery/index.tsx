@@ -14,10 +14,11 @@ export default function ProductGallery({ productId, title, images }: Props) {
   const [message, setMessage] = useState("")
   const [zoom, setZoom] = useState(false)
   const dialog = useRef<HTMLDialogElement>(null)
+  const imageKey = images.map((image) => image.url).join("\n")
   useEffect(() => {
     setActive(0)
     setZoom(false)
-  }, [images])
+  }, [imageKey])
   useEffect(() => {
     try {
       setSaved(
