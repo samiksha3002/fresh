@@ -1,11 +1,8 @@
-
 "use client"
 
 import { HttpTypes } from "@medusajs/types"
-import Back from "@modules/common/icons/back"
-import FastDelivery from "@modules/common/icons/fast-delivery"
-import Refresh from "@modules/common/icons/refresh"
-import { useEffect, useMemo, useState } from "react"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import { useMemo } from "react"
 
 type ProductTabsProps = {
   product: HttpTypes.StoreProduct
@@ -26,7 +23,7 @@ type ParsedSections = {
 
 const SECTION_LABELS = {
   description: "Description",
-  benefits: "Benefits",
+  benefits: "Key Benefits",
   "how-to-use": "How to Use",
   ingredients: "Ingredients",
 } as const
@@ -40,9 +37,7 @@ const SECTION_LABELS = {
  *
  * Supports headings on separate lines or inline after existing text.
  */
-function parseProductDescription(
-  description?: string | null
-): ParsedSections {
+function parseProductDescription(description?: string | null): ParsedSections {
   const result: ParsedSections = {
     description: "",
     ingredients: "",
@@ -50,9 +45,7 @@ function parseProductDescription(
     howToUse: "",
   }
 
-  const text = (description || "")
-    .replace(/\r\n?/g, "\n")
-    .trim()
+  const text = (description || "").replace(/\r\n?/g, "\n").trim()
 
   if (!text) return result
 
@@ -77,9 +70,7 @@ function parseProductDescription(
 
   const aliases = Object.keys(headingAliases)
     .sort((a, b) => b.length - a.length)
-    .map((heading) =>
-      heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
-    )
+    .map((heading) => heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
     .join("|")
 
   // A heading is recognized when it is on its own line,
@@ -101,9 +92,7 @@ function parseProductDescription(
 
   for (const match of matches) {
     const start = match.index ?? 0
-    const headingText = (match[1] || match[2] || "")
-      .trim()
-      .toLowerCase()
+    const headingText = (match[1] || match[2] || "").trim().toLowerCase()
 
     const sectionKey = headingAliases[headingText]
     if (!sectionKey) continue
@@ -112,10 +101,7 @@ function parseProductDescription(
     const precedingContent = text.slice(cursor, start).trim()
 
     if (precedingContent) {
-      result[currentSection] = [
-        result[currentSection],
-        precedingContent,
-      ]
+      result[currentSection] = [result[currentSection], precedingContent]
         .filter(Boolean)
         .join("\n\n")
         .trim()
@@ -128,10 +114,7 @@ function parseProductDescription(
   const remaining = text.slice(cursor).trim()
 
   if (remaining) {
-    result[currentSection] = [
-      result[currentSection],
-      remaining,
-    ]
+    result[currentSection] = [result[currentSection], remaining]
       .filter(Boolean)
       .join("\n\n")
       .trim()
@@ -157,9 +140,7 @@ const ProductText = ({ content }: { content: string }) => {
           .map((line) => line.trim())
           .filter(Boolean)
 
-        const isBulletList = lines.every((line) =>
-          /^[-•*]\s*/.test(line)
-        )
+        const isBulletList = lines.every((line) => /^[-•*]\s*/.test(line))
 
         if (isBulletList) {
           return (
@@ -195,9 +176,7 @@ const ProductText = ({ content }: { content: string }) => {
 /**
  * Additional product details from Medusa.
  */
-const ProductDetails = ({
-  product,
-}: ProductTabsProps) => {
+const ProductDetails = ({ product }: ProductTabsProps) => {
   const details = [
     { label: "Material", value: product.material },
     { label: "Country of origin", value: product.origin_country },
@@ -229,9 +208,7 @@ const ProductDetails = ({
             <p className="text-[11px] uppercase tracking-[0.12em] text-[#9a9088]">
               {detail.label}
             </p>
-            <p className="mt-1 text-[14px] text-[#4f4944]">
-              {detail.value}
-            </p>
+            <p className="mt-1 text-[14px] text-[#4f4944]">{detail.value}</p>
           </div>
         ))}
       </div>
@@ -243,50 +220,30 @@ const ProductDetails = ({
  * Shipping and returns tab.
  */
 const ShippingInfoTab = () => (
-  <div className="grid grid-cols-1 gap-7 py-2">
-    <div className="flex items-start gap-4">
-      <div className="mt-0.5 shrink-0 text-[#96745c]">
-        <FastDelivery />
-      </div>
-      <div>
-        <p className="text-[14px] font-medium text-[#2b2724]">
-          Fast delivery
-        </p>
-        <p className="mt-1 max-w-md text-[14px] leading-6 text-[#6d655f]">
-          Your package will arrive in 3–5 business days at your
-          pickup location or in the comfort of your home.
-        </p>
-      </div>
-    </div>
-
-    <div className="flex items-start gap-4">
-      <div className="mt-0.5 shrink-0 text-[#96745c]">
-        <Refresh />
-      </div>
-      <div>
-        <p className="text-[14px] font-medium text-[#2b2724]">
-          Simple exchanges
-        </p>
-        <p className="mt-1 max-w-md text-[14px] leading-6 text-[#6d655f]">
-          If your product isn't quite right, we'll help you with
-          a simple exchange.
-        </p>
-      </div>
-    </div>
-
-    <div className="flex items-start gap-4">
-      <div className="mt-0.5 shrink-0 text-[#96745c]">
-        <Back />
-      </div>
-      <div>
-        <p className="text-[14px] font-medium text-[#2b2724]">
-          Easy returns
-        </p>
-        <p className="mt-1 max-w-md text-[14px] leading-6 text-[#6d655f]">
-          Return your product according to our return policy
-          and we'll help make the process simple.
-        </p>
-      </div>
+  <div className="space-y-4 text-sm leading-7 text-[#625b55]">
+    <p>
+      Shipping charges and available delivery options are shown at checkout.
+      Delivery estimates depend on item availability and your selected shipping
+      option.
+    </p>
+    <p>
+      Most new, unopened items may be returned within 30 days of delivery,
+      subject to our refund policy. Contact our team with your order number to
+      request a return.
+    </p>
+    <div className="flex flex-wrap gap-5">
+      <LocalizedClientLink
+        href="/shipping-policy"
+        className="underline underline-offset-4"
+      >
+        Shipping policy
+      </LocalizedClientLink>
+      <LocalizedClientLink
+        href="/refund-policy"
+        className="underline underline-offset-4"
+      >
+        Refund policy
+      </LocalizedClientLink>
     </div>
   </div>
 )
@@ -346,69 +303,40 @@ const ProductTabs = ({ product }: ProductTabsProps) => {
     return items
   }, [parsed, product])
 
-  const [activeTab, setActiveTab] = useState("description")
-
-  // Keep the selected tab valid when navigating between products.
-  useEffect(() => {
-    if (!tabs.some((tab) => tab.id === activeTab)) {
-      setActiveTab(tabs[0]?.id || "shipping")
-    }
-  }, [tabs, activeTab])
-
-  const activeContent =
-    tabs.find((tab) => tab.id === activeTab) || tabs[0]
-
-  if (!tabs.length) return null
-
   return (
-    <div className="w-full">
-      <div className="no-scrollbar overflow-x-auto border-b border-black/[0.08]">
-        <div
-          role="tablist"
-          aria-label="Product information"
-          className="flex min-w-max items-center gap-7 md:gap-9"
-        >
-          {tabs.map((tab) => {
-            const active = tab.id === activeContent?.id
-
-            return (
-              <button
-                key={tab.id}
-                id={`product-tab-${tab.id}`}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                aria-controls={`product-panel-${tab.id}`}
-                onClick={() => setActiveTab(tab.id)}
-                className={`relative shrink-0 pb-3 pt-1 text-[10px] uppercase tracking-[0.15em] transition-colors duration-200 md:text-[11px] ${
-                  active
-                    ? "text-[#2b2724]"
-                    : "text-[#9a9088] hover:text-[#4d4742]"
-                }`}
-              >
-                {tab.label}
-
-                {active && (
-                  <span className="absolute bottom-[-1px] left-0 right-0 h-[1px] bg-[#96745c]" />
-                )}
-              </button>
-            )
-          })}
-        </div>
+    <section
+      aria-label="Product information"
+      className="border-t border-[#ded6cd]"
+    >
+      <div className="py-8">
+        <p className="text-[10px] uppercase tracking-[0.22em] text-[#96745c]">
+          A closer look
+        </p>
+        <h2 className="mt-2 font-serif text-3xl text-[#2b2724]">
+          The details, thoughtfully considered.
+        </h2>
       </div>
-
-      {activeContent && (
-        <div
-          key={activeContent.id}
-          id={`product-panel-${activeContent.id}`}
-          role="tabpanel"
-          aria-labelledby={`product-tab-${activeContent.id}`}
-          className="py-7 md:py-8"
+      {tabs.map((tab, index) => (
+        <details
+          key={tab.id}
+          open={index === 0}
+          className="group border-b border-[#ded6cd] py-5"
         >
-          {activeContent.content}
-        </div>
-      )}
-    </div>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-[#2b2724] [&::-webkit-details-marker]:hidden">
+            {tab.label}
+            <span
+              aria-hidden="true"
+              className="text-xl font-light group-open:rotate-45"
+            >
+              +
+            </span>
+          </summary>
+          <div id={`product-panel-${tab.id}`} className="max-w-4xl pt-5 pb-2">
+            {tab.content}
+          </div>
+        </details>
+      ))}
+    </section>
   )
 }
 

@@ -1,5 +1,6 @@
 "use client"
 
+import type { ProductReviewData } from "@lib/data/product-reviews"
 import { useCallback, useEffect, useRef, useState } from "react"
 
 type Testimonial = {
@@ -7,23 +8,27 @@ type Testimonial = {
   customer_name: string
   rating: number
   review: string
-  status: "pending" | "approved" | "rejected"
-  is_featured: boolean
+  status?: "pending" | "approved" | "rejected"
+  is_featured?: boolean
   created_at?: string
 }
 
 type ProductReviewsProps = {
   productId: string
+  initialData?: ProductReviewData
 }
 
-const ProductReviews = ({
-  productId,
-}: ProductReviewsProps) => {
+const ProductReviews = ({ productId, initialData }: ProductReviewsProps) => {
   const inFlight = useRef(false)
-  const [insights, setInsights] = useState<{ id: string; content: string }[]>([])
+  const [insights, setInsights] = useState<{ id: string; content: string }[]>(
+    initialData?.insights || []
+  )
 
-  const [reviews, setReviews] = useState<Testimonial[]>([])
-  const [loading, setLoading] = useState(true)
+  const [reviews, setReviews] = useState<Testimonial[]>(
+    initialData?.testimonials || []
+  )
+  const [loading, setLoading] = useState(!initialData)
+  const [reviewCount, setReviewCount] = useState(initialData?.count || 0)
   const [loadError, setLoadError] = useState(false)
 
   // Review form
@@ -42,46 +47,57 @@ const ProductReviews = ({
   // LOAD REVIEWS
   // =========================================================
 
-  const loadReviews = useCallback(async (quiet = false) => {
-    if (inFlight.current) return
-    inFlight.current = true
-    try {
-      if (!quiet) setLoading(true)
-      setLoadError(false)
+  const loadReviews = useCallback(
+    async (quiet = false) => {
+      if (inFlight.current) return
+      inFlight.current = true
+      try {
+        if (!quiet) setLoading(true)
+        setLoadError(false)
 
-      const response = await fetch(
-        `/api/product-reviews?product_id=${encodeURIComponent(
-          productId
-        )}`,
-        {
-          cache: "no-store",
+        const response = await fetch(
+          `/api/product-reviews?product_id=${encodeURIComponent(productId)}`,
+          {
+            cache: "no-store",
+          }
+        )
+
+        if (!response.ok) {
+          throw new Error("Failed to load reviews")
         }
-      )
 
-      if (!response.ok) {
-        throw new Error("Failed to load reviews")
+        const data = await response.json()
+
+        if (!Array.isArray(data.testimonials))
+          throw new Error("Invalid reviews response")
+        setReviews(data.testimonials.slice(0, 7))
+        setReviewCount(data.count || 0)
+        setInsights(Array.isArray(data.insights) ? data.insights : [])
+      } catch (error) {
+        if (!quiet) {
+          setReviews([])
+          setLoadError(true)
+        }
+      } finally {
+        setLoading(false)
+        inFlight.current = false
       }
-
-      const data = await response.json()
-
-      if (!Array.isArray(data.testimonials)) throw new Error("Invalid reviews response")
-      setReviews(data.testimonials.slice(0, 7))
-      setInsights(Array.isArray(data.insights) ? data.insights : [])
-    } catch (error) {
-      if (!quiet) { setReviews([]); setLoadError(true) }
-    } finally {
-      setLoading(false)
-      inFlight.current = false
-    }
-  }, [productId])
+    },
+    [productId]
+  )
 
   useEffect(() => {
-    void loadReviews()
-    const refresh = () => { if (document.visibilityState === "visible") void loadReviews(true) }
+    void loadReviews(!!initialData)
+    const refresh = () => {
+      if (document.visibilityState === "visible") void loadReviews(true)
+    }
     const timer = window.setInterval(refresh, 30000)
     window.addEventListener("focus", refresh)
-    return () => { window.clearInterval(timer); window.removeEventListener("focus", refresh) }
-  }, [loadReviews])
+    return () => {
+      window.clearInterval(timer)
+      window.removeEventListener("focus", refresh)
+    }
+  }, [loadReviews, initialData])
 
   // =========================================================
   // OPEN REVIEW FORM
@@ -94,12 +110,10 @@ const ProductReviews = ({
     setShowForm(true)
 
     window.setTimeout(() => {
-      document
-        .getElementById("write-review-form")
-        ?.scrollIntoView({
-          behavior: "smooth",
-          block: "center",
-        })
+      document.getElementById("write-review-form")?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      })
     }, 100)
   }
 
@@ -138,33 +152,28 @@ const ProductReviews = ({
     try {
       setSubmitting(true)
 
-      const response = await fetch(
-        "/api/product-reviews",
-        {
-          method: "POST",
+      const response = await fetch("/api/product-reviews", {
+        method: "POST",
 
-          credentials: "include",
+        credentials: "include",
 
-          headers: {
-            "Content-Type": "application/json",
-          },
+        headers: {
+          "Content-Type": "application/json",
+        },
 
-          body: JSON.stringify({
-            customer_name: customerName.trim(),
-            customer_email: customerEmail.trim(),
-            rating,
-            review: reviewText.trim(),
-            product_id: productId,
-          }),
-        }
-      )
+        body: JSON.stringify({
+          customer_name: customerName.trim(),
+          customer_email: customerEmail.trim(),
+          rating,
+          review: reviewText.trim(),
+          product_id: productId,
+        }),
+      })
 
       const data = await response.json()
 
       if (!response.ok) {
-        throw new Error(
-          data?.message || "Failed to submit your review."
-        )
+        throw new Error(data?.message || "Failed to submit your review.")
       }
 
       // Reset form
@@ -200,10 +209,7 @@ const ProductReviews = ({
 
   const averageRating =
     reviews.length > 0
-      ? reviews.reduce(
-          (sum, review) => sum + review.rating,
-          0
-        ) / reviews.length
+      ? reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length
       : 0
 
   // =========================================================
@@ -214,7 +220,14 @@ const ProductReviews = ({
     <section className="border-t border-zinc-100 mt-12 pt-10">
       {loadError && (
         <p role="status" className="mb-4 text-sm text-zinc-600">
-          Reviews could not be loaded. <button type="button" className="underline" onClick={() => void loadReviews()}>Try again</button>
+          Reviews could not be loaded.{" "}
+          <button
+            type="button"
+            className="underline"
+            onClick={() => void loadReviews()}
+          >
+            Try again
+          </button>
         </p>
       )}
 
@@ -223,7 +236,6 @@ const ProductReviews = ({
       ====================================================== */}
 
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
-
         <div>
           <p className="text-xs uppercase tracking-[0.2em] text-zinc-400">
             Customer Reviews
@@ -235,30 +247,30 @@ const ProductReviews = ({
         </div>
 
         <div className="flex items-center gap-4">
-
           {reviews.length > 0 && (
             <div className="flex items-center gap-3">
-
-              <div className="text-2xl font-medium text-zinc-900">
+              <div
+                aria-label="Average of displayed reviews"
+                className="text-2xl font-medium text-zinc-900"
+              >
                 {averageRating.toFixed(1)}
+                {reviewCount > reviews.length && (
+                  <span className="block text-[10px] font-normal">
+                    latest {reviews.length} reviews
+                  </span>
+                )}
               </div>
 
               <div>
                 <div className="text-yellow-500 text-sm tracking-wide">
                   {"★".repeat(Math.round(averageRating))}
-                  {"☆".repeat(
-                    5 - Math.round(averageRating)
-                  )}
+                  {"☆".repeat(5 - Math.round(averageRating))}
                 </div>
 
                 <p className="text-xs text-zinc-500">
-                  {reviews.length}{" "}
-                  {reviews.length === 1
-                    ? "review"
-                    : "reviews"}
+                  {reviewCount} {reviewCount === 1 ? "review" : "reviews"}
                 </p>
               </div>
-
             </div>
           )}
 
@@ -270,7 +282,6 @@ const ProductReviews = ({
           >
             Write a Review
           </button>
-
         </div>
       </div>
 
@@ -293,9 +304,7 @@ const ProductReviews = ({
           id="write-review-form"
           className="mt-8 rounded-3xl border border-zinc-200 bg-zinc-50 p-6 md:p-8"
         >
-
           <div className="flex items-start justify-between gap-4">
-
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-zinc-400">
                 Share your experience
@@ -321,14 +330,9 @@ const ProductReviews = ({
             >
               ×
             </button>
-
           </div>
 
-          <form
-            onSubmit={handleSubmitReview}
-            className="mt-6 space-y-5"
-          >
-
+          <form onSubmit={handleSubmitReview} className="mt-6 space-y-5">
             {/* Name */}
             <div>
               <label className="mb-2 block text-sm font-medium text-zinc-900">
@@ -341,9 +345,7 @@ const ProductReviews = ({
                 required
                 maxLength={100}
                 value={customerName}
-                onChange={(event) =>
-                  setCustomerName(event.target.value)
-                }
+                onChange={(event) => setCustomerName(event.target.value)}
                 placeholder="Enter your name"
                 className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-zinc-500"
               />
@@ -361,9 +363,7 @@ const ProductReviews = ({
                 required
                 maxLength={254}
                 value={customerEmail}
-                onChange={(event) =>
-                  setCustomerEmail(event.target.value)
-                }
+                onChange={(event) => setCustomerEmail(event.target.value)}
                 placeholder="you@example.com"
                 className="w-full rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm outline-none transition focus:border-zinc-500"
               />
@@ -376,16 +376,13 @@ const ProductReviews = ({
               </label>
 
               <div className="flex items-center gap-1">
-
                 {[1, 2, 3, 4, 5].map((star) => (
                   <button
                     key={star}
                     type="button"
                     onClick={() => setRating(star)}
                     className={`text-3xl transition ${
-                      star <= rating
-                        ? "text-yellow-500"
-                        : "text-zinc-300"
+                      star <= rating ? "text-yellow-500" : "text-zinc-300"
                     } hover:scale-110`}
                     aria-label={`Rate ${star} out of 5`}
                   >
@@ -393,10 +390,7 @@ const ProductReviews = ({
                   </button>
                 ))}
 
-                <span className="ml-2 text-sm text-zinc-500">
-                  {rating}/5
-                </span>
-
+                <span className="ml-2 text-sm text-zinc-500">{rating}/5</span>
               </div>
             </div>
 
@@ -412,9 +406,7 @@ const ProductReviews = ({
                 minLength={10}
                 maxLength={3000}
                 value={reviewText}
-                onChange={(event) =>
-                  setReviewText(event.target.value)
-                }
+                onChange={(event) => setReviewText(event.target.value)}
                 placeholder="Tell us about your experience with this product..."
                 rows={6}
                 className="w-full resize-none rounded-xl border border-zinc-200 bg-white px-4 py-3 text-sm leading-6 outline-none transition focus:border-zinc-500"
@@ -434,21 +426,28 @@ const ProductReviews = ({
               disabled={submitting}
               className="w-full rounded-full bg-zinc-900 px-6 py-4 text-sm font-medium text-white transition hover:bg-zinc-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              {submitting
-                ? "Submitting Review..."
-                : "Submit Review"}
+              {submitting ? "Submitting Review..." : "Submit Review"}
             </button>
-
           </form>
         </div>
       )}
 
       {insights.length > 0 && (
-        <section aria-label="Product insights" className="mt-8 rounded-3xl border border-zinc-200 bg-zinc-50 p-6 md:p-8">
-          <h3 className="text-2xl font-serif text-zinc-900">Product insights</h3>
-          <p className="mt-2 text-sm text-zinc-500">Generated from our product catalog. These are product facts, not customer reviews or personal experiences.</p>
+        <section
+          aria-label="Product insights"
+          className="mt-8 rounded-3xl border border-zinc-200 bg-zinc-50 p-6 md:p-8"
+        >
+          <h3 className="text-2xl font-serif text-zinc-900">
+            Product insights
+          </h3>
+          <p className="mt-2 text-sm text-zinc-500">
+            Generated from our product catalog. These are product facts, not
+            customer reviews or personal experiences.
+          </p>
           <ul className="mt-4 space-y-3 text-sm text-zinc-700">
-            {insights.map(insight => <li key={insight.id}>{insight.content}</li>)}
+            {insights.map((insight) => (
+              <li key={insight.id}>{insight.content}</li>
+            ))}
           </ul>
         </section>
       )}
@@ -458,9 +457,7 @@ const ProductReviews = ({
       ====================================================== */}
 
       {loading && (
-        <div className="mt-8 text-sm text-zinc-500">
-          Loading reviews...
-        </div>
+        <div className="mt-8 text-sm text-zinc-500">Loading reviews...</div>
       )}
 
       {/* =====================================================
@@ -469,10 +466,7 @@ const ProductReviews = ({
 
       {!loading && !loadError && reviews.length === 0 && (
         <div className="mt-8 rounded-2xl bg-zinc-50 p-8 text-center">
-
-          <div className="text-3xl text-zinc-300">
-            ★
-          </div>
+          <div className="text-3xl text-zinc-300">★</div>
 
           <p className="mt-3 text-sm font-medium text-zinc-700">
             No reviews yet.
@@ -481,7 +475,6 @@ const ProductReviews = ({
           <p className="text-xs text-zinc-400 mt-1">
             Be the first customer to review this product.
           </p>
-
         </div>
       )}
 
@@ -491,15 +484,12 @@ const ProductReviews = ({
 
       {!loading && reviews.length > 0 && (
         <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
-
           {reviews.map((review) => (
             <article
               key={review.id}
               className="rounded-2xl border border-zinc-100 bg-white p-6"
             >
-
               <div className="flex items-center justify-between gap-4">
-
                 <div className="font-medium text-zinc-900">
                   {review.customer_name}
                 </div>
@@ -508,27 +498,21 @@ const ProductReviews = ({
                   {"★".repeat(review.rating)}
                   {"☆".repeat(5 - review.rating)}
                 </div>
-
               </div>
 
               <p className="mt-4 text-sm text-zinc-600 leading-7">
-                "{review.review}"
+                &ldquo;{review.review}&rdquo;
               </p>
 
               {review.created_at && (
                 <p className="mt-4 text-xs text-zinc-400">
-                  {new Date(
-                    review.created_at
-                  ).toLocaleDateString()}
+                  {new Date(review.created_at).toLocaleDateString()}
                 </p>
               )}
-
             </article>
           ))}
-
         </div>
       )}
-
     </section>
   )
 }

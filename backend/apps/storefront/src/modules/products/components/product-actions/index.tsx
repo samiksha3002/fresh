@@ -1,4 +1,3 @@
-
 "use client"
 
 import { addToCart } from "@lib/data/cart"
@@ -28,27 +27,26 @@ type ProductActionsProps = {
   product: HttpTypes.StoreProduct
   region: HttpTypes.StoreRegion
   disabled?: boolean
+  compact?: boolean
 }
 
 const optionsAsKeymap = (
   variantOptions: HttpTypes.StoreProductVariant["options"]
 ): Record<string, string> => {
   return (
-    variantOptions?.reduce(
-      (acc: Record<string, string>, varopt) => {
-        if (varopt.option_id && varopt.value) {
-          acc[varopt.option_id] = varopt.value
-        }
-        return acc
-      },
-      {} as Record<string, string>
-    ) ?? {}
+    variantOptions?.reduce((acc: Record<string, string>, varopt) => {
+      if (varopt.option_id && varopt.value) {
+        acc[varopt.option_id] = varopt.value
+      }
+      return acc
+    }, {} as Record<string, string>) ?? {}
   )
 }
 
 export default function ProductActions({
   product,
   disabled,
+  compact = false,
 }: ProductActionsProps) {
   const router = useRouter()
   const pathname = usePathname()
@@ -58,9 +56,17 @@ export default function ProductActions({
   const countryCode = params.countryCode as string
 
   const [options, setOptions] = useState<Record<string, string | undefined>>(
-    {}
+    () => {
+      const variant =
+        product.variants?.find(
+          (item) => item.id === searchParams.get("v_id")
+        ) || (product.variants?.length === 1 ? product.variants[0] : undefined)
+      return variant ? optionsAsKeymap(variant.options) : {}
+    }
   )
   const [isAdding, setIsAdding] = useState(false)
+  const [quantity, setQuantity] = useState(1)
+  const [cartError, setCartError] = useState("")
   const [optimisticAdded, setOptimisticAdded] = useState(false)
 
   const selectedVariant = useMemo(() => {
@@ -77,25 +83,16 @@ export default function ProductActions({
     return isEqual(optionsAsKeymap(selectedVariant.options), options)
   }, [selectedVariant, options])
 
-  // Preselect options when the product has exactly one variant.
-  useEffect(() => {
-    if (product.variants?.length !== 1) return
-
-    setOptions(optionsAsKeymap(product.variants[0].options))
-  }, [product.id, product.variants])
-
-  const setOptionValue = useCallback(
-    (optionId: string, value: string) => {
-      setOptions((prev) => ({
-        ...prev,
-        [optionId]: value,
-      }))
-    },
-    []
-  )
+  const setOptionValue = useCallback((optionId: string, value: string) => {
+    setOptions((prev) => ({
+      ...prev,
+      [optionId]: value,
+    }))
+  }, [])
 
   // Keep the selected variant in the URL without navigating when unchanged.
   useEffect(() => {
+    if (compact) return
     const currentVariantId = searchParams.get("v_id")
     const nextVariantId = isValidVariant ? selectedVariant?.id : null
 
@@ -119,6 +116,7 @@ export default function ProductActions({
     pathname,
     router,
     searchParams,
+    compact,
   ])
 
   const inStock = useMemo(() => {
@@ -129,48 +127,81 @@ export default function ProductActions({
     return (selectedVariant.inventory_quantity ?? 0) > 0
   }, [selectedVariant])
 
+  const priced =
+    typeof selectedVariant?.calculated_price?.calculated_amount === "number"
+  const maxQuantity =
+    selectedVariant?.manage_inventory && !selectedVariant.allow_backorder
+      ? Math.max(0, selectedVariant.inventory_quantity ?? 0)
+      : 99
+  const canPurchase =
+    inStock &&
+    isValidVariant &&
+    priced &&
+    quantity > 0 &&
+    quantity <= maxQuantity &&
+    !disabled &&
+    !isAdding
+  useEffect(() => {
+    setQuantity(1)
+    setCartError("")
+  }, [selectedVariant?.id])
+
   const actionsRef = useRef<HTMLDivElement>(null)
   const inView = useIntersection(actionsRef, "0px")
 
-  const handleAddToCart = useCallback(async () => {
-    if (
-      !selectedVariant?.id ||
-      !isValidVariant ||
-      !inStock ||
-      disabled ||
-      isAdding
-    ) {
-      return
-    }
+  const handleAddToCart = useCallback(
+    async (buyNow = false) => {
+      if (
+        !selectedVariant?.id ||
+        !isValidVariant ||
+        !inStock ||
+        !priced ||
+        quantity > maxQuantity ||
+        disabled ||
+        isAdding
+      ) {
+        return
+      }
 
-    setIsAdding(true)
+      setIsAdding(true)
+      setCartError("")
 
-    try {
-      const updatedCart = await addToCart({
-        variantId: selectedVariant.id,
-        quantity: 1,
-        countryCode,
-      })
+      try {
+        const updatedCart = await addToCart({
+          variantId: selectedVariant.id,
+          quantity,
+          countryCode,
+        })
 
-      setOptimisticAdded(true)
-      trackEcommerce(
-        "add_to_cart",
-        cartEcommerceData(updatedCart, selectedVariant.id, 1)
-      )
-    } catch (error) {
-      console.error("Add to cart failed:", error)
-      setOptimisticAdded(false)
-    } finally {
-      setIsAdding(false)
-    }
-  }, [
-    selectedVariant?.id,
-    isValidVariant,
-    inStock,
-    disabled,
-    isAdding,
-    countryCode,
-  ])
+        setOptimisticAdded(true)
+        trackEcommerce(
+          "add_to_cart",
+          cartEcommerceData(updatedCart, selectedVariant.id, quantity)
+        )
+        if (buyNow) router.push(`/${countryCode}/checkout`)
+      } catch (error) {
+        console.error("Add to cart failed:", error)
+        setOptimisticAdded(false)
+        setCartError(
+          "Could not add this item. Please check availability and try again."
+        )
+      } finally {
+        setIsAdding(false)
+      }
+    },
+    [
+      selectedVariant?.id,
+      isValidVariant,
+      inStock,
+      disabled,
+      isAdding,
+      countryCode,
+      priced,
+      quantity,
+      maxQuantity,
+      router,
+    ]
+  )
 
   useEffect(() => {
     if (!optimisticAdded) return
@@ -184,11 +215,13 @@ export default function ProductActions({
 
   return (
     <div className="flex flex-col gap-y-2" ref={actionsRef}>
-      <EcommerceEvent
-        name="view_item"
-        data={productViewData(product, selectedVariant)}
-        dedupeKey={product.id}
-      />
+      {!compact && (
+        <EcommerceEvent
+          name="view_item"
+          data={productViewData(product, selectedVariant)}
+          dedupeKey={product.id}
+        />
+      )}
       {(product.variants?.length ?? 0) > 1 && (
         <div className="flex flex-col gap-y-4">
           {(product.options || []).map((option) => (
@@ -207,42 +240,140 @@ export default function ProductActions({
         </div>
       )}
 
-      <ProductPrice product={product} variant={selectedVariant} />
+      {compact &&
+      !product.variants?.some(
+        (variant) =>
+          typeof variant.calculated_price?.calculated_amount === "number"
+      ) ? (
+        <p className="text-sm text-ui-fg-subtle">
+          Currently unavailable in this region
+        </p>
+      ) : (
+        <ProductPrice product={product} variant={selectedVariant} />
+      )}
 
+      {!compact && (
+        <>
+          {selectedVariant?.sku && (
+            <p className="text-xs text-[#8a7e73]">SKU: {selectedVariant.sku}</p>
+          )}
+          {selectedVariant?.title &&
+            selectedVariant.title !== "Default variant" && (
+              <p className="text-xs text-[#6d655f]">
+                Pack / size: {selectedVariant.title}
+              </p>
+            )}
+          <div className="my-3 flex items-center justify-between gap-4">
+            <label
+              htmlFor="product-quantity"
+              className="text-xs text-[#6d655f]"
+            >
+              Quantity
+            </label>
+            <div className="flex h-11 items-center border border-[#ded6cd]">
+              <button
+                type="button"
+                aria-label="Decrease quantity"
+                disabled={quantity <= 1 || isAdding}
+                onClick={() => setQuantity((value) => value - 1)}
+                className="h-full w-11 disabled:opacity-30"
+              >
+                &minus;
+              </button>
+              <input
+                id="product-quantity"
+                aria-label="Quantity"
+                type="number"
+                min="1"
+                max={Math.max(1, maxQuantity)}
+                value={quantity}
+                disabled={isAdding}
+                onChange={(event) =>
+                  setQuantity(
+                    Math.max(
+                      1,
+                      Math.min(
+                        Math.max(1, maxQuantity),
+                        Number(event.target.value) || 1
+                      )
+                    )
+                  )
+                }
+                className="h-full w-12 border-0 bg-transparent text-center text-sm"
+              />
+              <button
+                type="button"
+                aria-label="Increase quantity"
+                disabled={quantity >= maxQuantity || isAdding}
+                onClick={() => setQuantity((value) => value + 1)}
+                className="h-full w-11 disabled:opacity-30"
+              >
+                +
+              </button>
+            </div>
+          </div>
+        </>
+      )}
       <Button
-        onClick={handleAddToCart}
-        disabled={
-          !inStock ||
-          !selectedVariant ||
-          !!disabled ||
-          isAdding ||
-          !isValidVariant
-        }
+        onClick={() => handleAddToCart()}
+        disabled={!canPurchase}
         variant="primary"
-        className="h-10 w-full"
+        className={
+          compact
+            ? "h-10 w-full"
+            : "h-12 w-full rounded-none bg-[#2b2724] text-xs uppercase tracking-[0.16em] hover:bg-[#4f4034]"
+        }
         isLoading={isAdding}
         data-testid="add-product-button"
       >
         {optimisticAdded
           ? "Added!"
           : !selectedVariant
-            ? "Select variant"
-            : !inStock
-              ? "Out of stock"
-              : "Add to cart"}
+          ? "Select variant"
+          : !inStock
+          ? "Out of stock"
+          : !priced
+          ? "Unavailable in this region"
+          : "Add to cart"}
       </Button>
 
-      <MobileActions
-        product={product}
-        variant={selectedVariant}
-        options={options}
-        updateOptions={setOptionValue}
-        inStock={inStock && isValidVariant}
-        handleAddToCart={handleAddToCart}
-        isAdding={isAdding}
-        show={!inView}
-        optionsDisabled={!!disabled || isAdding}
-      />
+      {!compact && (
+        <Button
+          type="button"
+          onClick={() => handleAddToCart(true)}
+          disabled={!canPurchase}
+          variant="secondary"
+          className="h-12 w-full rounded-none border border-[#96745c] bg-transparent text-xs uppercase tracking-[0.16em] text-[#6f513b]"
+          data-testid="buy-now-button"
+        >
+          Buy now
+        </Button>
+      )}
+      {cartError && (
+        <p role="alert" className="text-sm text-red-700">
+          {cartError}
+        </p>
+      )}
+      {optimisticAdded && (
+        <p role="status" className="text-xs text-[#6f513b]">
+          Added to your cart.
+        </p>
+      )}
+      {!compact && (
+        <MobileActions
+          product={product}
+          variant={selectedVariant}
+          options={options}
+          updateOptions={setOptionValue}
+          inStock={
+            inStock && isValidVariant && priced && quantity <= maxQuantity
+          }
+          handleAddToCart={() => handleAddToCart()}
+          isAdding={isAdding}
+          show={!inView}
+          optionsDisabled={!!disabled || isAdding}
+        />
+      )}
     </div>
   )
 }

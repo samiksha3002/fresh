@@ -1,223 +1,151 @@
-
-"use client"
-
-import { memo, useState } from "react"
 import { HttpTypes } from "@medusajs/types"
-import dynamic from "next/dynamic"
+import Link from "next/link"
 import ProductActions from "@modules/products/components/product-actions"
 import ProductTabs from "@modules/products/components/product-tabs"
-const ContinuousRelatedProducts = dynamic(
-  () => import("@modules/products/components/related-products/continuous"),
-  { ssr: false }
-)
+import ProductReviews from "@modules/products/components/product-reviews/ProductReviews"
+import ContinuousRelatedProducts from "@modules/products/components/related-products/continuous"
+import ProductGallery from "@modules/products/components/product-gallery"
+import ProductServicePanel from "@modules/products/components/product-service-panel"
+import { verifiedBrand } from "@lib/util/catalog-discovery"
+import { listCartPaymentMethods } from "@lib/data/payment"
+import { paymentInfoMap } from "@lib/constants"
+import { getProductReviews } from "@lib/data/product-reviews"
+import { categoryPath } from "@lib/util/category-path"
 
-// Lazy-load reviews because they are below the main product content.
-const ProductReviews = dynamic(
-  () => import("@modules/products/components/product-reviews/ProductReviews"),
-  {
-    ssr: false,
-    loading: () => <p>Loading reviews...</p>,
-  }
-)
-
-type ProductTemplateProps = {
+type Props = {
   product: HttpTypes.StoreProduct
   region: HttpTypes.StoreRegion
   countryCode: string
-  images?: HttpTypes.StoreProductImage[]
+  images?: { id?: string; url: string }[]
 }
 
-const ProductTemplate = ({
+export default async function ProductTemplate({
   product,
   region,
   countryCode,
   images = [],
-}: ProductTemplateProps) => {
-  const productImages: { id?: string; url: string }[] =
-    images.length > 0
-      ? images
-      : product.images ||
-        (product.thumbnail ? [{ url: product.thumbnail }] : [])
-
-  const [activeImage, setActiveImage] = useState(0)
-
-  const currentImage = productImages[activeImage]?.url
-
-  const goToPreviousImage = () => {
-    if (productImages.length <= 1) return
-
-    setActiveImage((prev) =>
-      prev === 0 ? productImages.length - 1 : prev - 1
+}: Props) {
+  const gallery = images.length
+    ? images
+    : product.images?.length
+    ? product.images
+    : product.thumbnail
+    ? [{ url: product.thumbnail }]
+    : []
+  const brand = verifiedBrand(product)
+  const [reviewData, providers] = await Promise.all([
+    getProductReviews(product.id),
+    listCartPaymentMethods(region.id),
+  ])
+  const paymentMethods = Array.from(
+    new Set(
+      (providers || [])
+        .map((provider) => paymentInfoMap[provider.id]?.title)
+        .filter((title): title is string => !!title)
     )
-  }
-
-  const goToNextImage = () => {
-    if (productImages.length <= 1) return
-
-    setActiveImage((prev) =>
-      prev === productImages.length - 1 ? 0 : prev + 1
-    )
-  }
-
+  )
   return (
-    <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8 lg:py-4">
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-10">
-        {/* LEFT: PRODUCT IMAGE */}
-        <div className="flex min-w-0 flex-col gap-3 lg:sticky lg:top-4">
-          <div className="relative flex h-[340px] items-center justify-center overflow-hidden rounded-sm border border-zinc-300 bg-white shadow-[0_2px_12px_rgba(0,0,0,0.05)] sm:h-[420px] lg:h-[min(65vh,520px)] lg:min-h-[400px]">
-            {currentImage ? (
-              <img
-                src={currentImage}
-                alt={product.title}
-                className="h-full w-full object-contain p-5 sm:p-7"
-                loading="eager"
-                fetchPriority="high"
-                decoding="async"
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center text-sm text-zinc-500">
-                No product image available
-              </div>
-            )}
-
-            {/* Image navigation */}
-            {productImages.length > 1 && (
-              <>
-                <button
-                  type="button"
-                  onClick={goToPreviousImage}
-                  aria-label="Previous product image"
-                  className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-xl text-zinc-900 shadow-md transition hover:bg-zinc-100"
-                >
-                  ‹
-                </button>
-
-                <button
-                  type="button"
-                  onClick={goToNextImage}
-                  aria-label="Next product image"
-                  className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-xl text-zinc-900 shadow-md transition hover:bg-zinc-100"
-                >
-                  ›
-                </button>
-
-                <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-white/95 px-3 py-2 shadow-sm">
-                  {productImages.map((image, index) => (
-                    <button
-                      key={image.id || index}
-                      type="button"
-                      onClick={() => setActiveImage(index)}
-                      aria-label={`View image ${index + 1}`}
-                      aria-pressed={activeImage === index}
-                      className={`h-2 w-2 rounded-full transition ${
-                        activeImage === index
-                          ? "bg-zinc-900"
-                          : "bg-zinc-300"
-                      }`}
-                    />
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
-
-          {/* Thumbnails */}
-          {productImages.length > 1 && (
-            <div className="flex gap-2 overflow-x-auto pb-1">
-              {productImages.map((image, index) => (
-                <button
-                  key={image.id || index}
-                  type="button"
-                  onClick={() => setActiveImage(index)}
-                  aria-label={`Select image ${index + 1}`}
-                  aria-pressed={activeImage === index}
-                  className={`h-16 w-16 shrink-0 overflow-hidden rounded-sm bg-white p-1 transition ${
-                    activeImage === index
-                      ? "border border-zinc-800"
-                      : "border border-zinc-200 hover:border-zinc-400"
-                  }`}
-                >
-                  <img
-                    src={image.url}
-                    alt={`${product.title} ${index + 1}`}
-                    className="h-full w-full object-contain"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* RIGHT: PRODUCT DETAILS */}
-        <div className="flex min-w-0 flex-col gap-3 text-zinc-900">
+    <div className="mx-auto w-full max-w-[1680px] px-4 pb-8 pt-5 text-[#2b2724] sm:px-6 lg:px-8">
+      <nav
+        aria-label="Breadcrumb"
+        className="mb-7 flex flex-wrap items-center gap-2 text-[11px] text-[#8a7e73]"
+      >
+        <Link href={`/${countryCode}`}>Home</Link>
+        <span aria-hidden="true">/</span>
+        <Link href={`/${countryCode}/store`}>The collection</Link>
+        <span aria-hidden="true">/</span>
+        <span className="break-words">{product.title}</span>
+      </nav>
+      <div
+        data-testid="product-main-grid"
+        className="grid grid-cols-1 items-start gap-7 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,40fr)_minmax(0,35fr)_minmax(0,25fr)] xl:gap-8"
+      >
+        <ProductGallery
+          key={product.id}
+          productId={product.id}
+          title={product.title}
+          images={gallery}
+        />
+        <section
+          aria-label="Product and purchase"
+          className="min-w-0 space-y-5"
+        >
           <div>
-            <h1 className="font-serif text-3xl font-normal leading-tight tracking-tight text-zinc-950 sm:text-4xl lg:text-[38px]">
+            {brand && (
+              <Link
+                href={`/${countryCode}/store?brand=${encodeURIComponent(
+                  brand
+                )}`}
+                className="mb-3 inline-block text-[11px] uppercase tracking-[0.22em] text-[#96745c] underline-offset-4 hover:underline"
+              >
+                {brand}
+              </Link>
+            )}
+            <h1 className="break-words font-serif text-3xl font-normal leading-[1.2] tracking-tight sm:text-4xl xl:text-[36px]">
               {product.title}
             </h1>
-
             {product.subtitle && (
-              <p className="mt-1.5 text-sm leading-5 text-zinc-700 sm:text-base">
+              <p className="mt-3 text-sm leading-6 text-[#6d655f]">
                 {product.subtitle}
               </p>
             )}
           </div>
-
-          <div className="min-w-0 text-zinc-800 [&_*]:max-w-full">
-            <ProductTabs product={product} />
-          </div>
-
-          {product.tags && product.tags.length > 0 && (
+          {!!product.categories?.length && (
             <div className="flex flex-wrap gap-2">
-              {product.tags.map((tag) => (
-                <span
-                  key={tag.id}
-                  className="rounded-full bg-[#f3f0eb] px-3 py-1 text-xs font-medium text-zinc-800"
+              {product.categories.map((category) => (
+                <Link
+                  key={category.id}
+                  href={`/${countryCode}${categoryPath(category.handle)}`}
+                  className="border border-[#e5dfd8] bg-[#f8f5f0] px-3 py-1.5 text-[11px] text-[#6d655f]"
                 >
-                  {tag.value}
-                </span>
+                  {category.name}
+                </Link>
               ))}
             </div>
           )}
-
-          <div className="mt-1">
-            <ProductActions product={product} region={region} />
+          <a
+            href="#customer-reviews"
+            className="inline-block text-xs text-[#6f513b] underline underline-offset-4"
+          >
+            {reviewData?.count
+              ? `${reviewData.count} customer ${
+                  reviewData.count === 1 ? "review" : "reviews"
+                }`
+              : "Read customer reviews"}
+          </a>
+          <div className="border-t border-[#e5dfd8] pt-5">
+            <ProductActions
+              key={`${countryCode}:${product.id}`}
+              product={product}
+              region={region}
+            />
           </div>
-
-          <div className="mt-1 space-y-3 border-t border-zinc-200 pt-3">
-            <div>
-              <h2 className="text-sm font-semibold text-zinc-950">
-                About this product
-              </h2>
-
-              <p className="mt-1 text-sm leading-5 text-zinc-700">
-                Discover more about {product.title} and how it fits into
-                your skincare routine.
-              </p>
-            </div>
-
-            <div>
-              <h2 className="text-sm font-semibold text-zinc-950">
-                Shipping &amp; Returns
-              </h2>
-
-              <p className="mt-1 text-sm leading-5 text-zinc-700">
-                Carefully packed and shipped to your address. Please check
-                our shipping and return policy for more information.
-              </p>
-            </div>
-          </div>
-        </div>
+          <p className="text-[11px] leading-5 text-[#8a7e73]">
+            A considered addition to your everyday routine.
+          </p>
+        </section>
+        <ProductServicePanel
+          countryCode={countryCode}
+          handle={product.handle || ""}
+          paymentMethods={paymentMethods}
+        />
       </div>
-
-      {/* Reviews */}
-      <div className="mt-10 lg:mt-14">
-        <ProductReviews key={product.id} productId={product.id} />
+      <div className="mt-12 lg:mt-16">
+        <ProductTabs product={product} />
       </div>
-      <ContinuousRelatedProducts key={`${countryCode}:${product.id}`} productId={product.id} countryCode={countryCode} region={region} />
+      <div id="customer-reviews" className="scroll-mt-8">
+        <ProductReviews
+          key={product.id}
+          productId={product.id}
+          initialData={reviewData}
+        />
+      </div>
+      <ContinuousRelatedProducts
+        key={`${countryCode}:${product.id}`}
+        productId={product.id}
+        countryCode={countryCode}
+        region={region}
+      />
     </div>
   )
 }
-
-export default memo(ProductTemplate)

@@ -18,7 +18,7 @@ const getPageProduct = cache(async (countryCode: string, handle: string) => list
   countryCode,
   queryParams: {
     handle,
-    fields: "id,title,handle,status,description,subtitle,thumbnail,metadata,*variants,*variants.calculated_price,+variants.inventory_quantity,*variants.images,images",
+    fields: "id,title,handle,status,description,subtitle,thumbnail,metadata,material,origin_country,weight,length,width,height,*type,*categories,*tags,*options,*variants,*variants.calculated_price,+variants.inventory_quantity,*variants.images,images",
   },
 }))
 
