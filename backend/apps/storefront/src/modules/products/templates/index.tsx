@@ -37,6 +37,15 @@ export default async function ProductTemplate({
     getProductReviews(product.id),
     listCartPaymentMethods(region.id),
   ])
+  const completeRatings =
+    reviewData &&
+    reviewData.count > 0 &&
+    reviewData.count === reviewData.testimonials.length
+      ? reviewData.testimonials.reduce(
+          (sum, review) => sum + review.rating,
+          0
+        ) / reviewData.count
+      : undefined
   const paymentMethods = Array.from(
     new Set(
       (providers || [])
@@ -103,10 +112,27 @@ export default async function ProductTemplate({
               ))}
             </div>
           )}
+          {!!product.tags?.length && (
+            <div className="flex flex-wrap gap-2">
+              {product.tags.map((tag) => (
+                <Link
+                  key={tag.id}
+                  href={`/${countryCode}/search?q=${encodeURIComponent(
+                    tag.value
+                  )}`}
+                  className="border border-[#e5dfd8] px-3 py-1.5 text-[11px] text-[#6d655f]"
+                >
+                  {tag.value}
+                </Link>
+              ))}
+            </div>
+          )}
           <a
             href="#customer-reviews"
             className="inline-block text-xs text-[#6f513b] underline underline-offset-4"
           >
+            {completeRatings !== undefined &&
+              `${completeRatings.toFixed(1)} / 5 - `}
             {reviewData?.count
               ? `${reviewData.count} customer ${
                   reviewData.count === 1 ? "review" : "reviews"

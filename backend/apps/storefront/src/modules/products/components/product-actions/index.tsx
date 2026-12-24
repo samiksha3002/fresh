@@ -240,7 +240,7 @@ export default function ProductActions({
         </div>
       )}
 
-      {compact &&
+      {(selectedVariant && !priced) ||
       !product.variants?.some(
         (variant) =>
           typeof variant.calculated_price?.calculated_amount === "number"
@@ -258,7 +258,7 @@ export default function ProductActions({
             <p className="text-xs text-[#8a7e73]">SKU: {selectedVariant.sku}</p>
           )}
           {selectedVariant?.title &&
-            selectedVariant.title !== "Default variant" && (
+            !/^default(?: variant)?$/i.test(selectedVariant.title) && (
               <p className="text-xs text-[#6d655f]">
                 Pack / size: {selectedVariant.title}
               </p>
@@ -294,7 +294,7 @@ export default function ProductActions({
                       1,
                       Math.min(
                         Math.max(1, maxQuantity),
-                        Number(event.target.value) || 1
+                        Math.trunc(Number(event.target.value) || 1)
                       )
                     )
                   )

@@ -68,8 +68,8 @@ const MobileActions: React.FC<MobileActionsProps> = ({
     }
     const { variantPrice, cheapestPrice } = price
 
-    return variantPrice || cheapestPrice || null
-  }, [price])
+    return variant ? variantPrice || null : cheapestPrice || null
+  }, [price, variant])
 
   const isSimple = isSimpleProduct(product)
 
@@ -155,6 +155,9 @@ const MobileActions: React.FC<MobileActionsProps> = ({
               >
                 {!variant
                   ? "Select variant"
+                  : typeof variant.calculated_price?.calculated_amount !==
+                    "number"
+                  ? "Unavailable in this region"
                   : !inStock
                   ? "Out of stock"
                   : "Add to cart"}
