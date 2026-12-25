@@ -27,6 +27,8 @@ async function ready(page, selector) {
 }
 async function metadata(page) {
   const url = new URL(page.url()), query = new URLSearchParams(url.search)
+  query.delete("sortBy")
+  if (query.get("page") === "1") query.delete("page")
   query.sort()
   const expected = live + url.pathname + (query.size ? "?" + query : "")
   await page.waitForFunction(expected => [...document.querySelectorAll('link[rel="canonical"]')].some(node => node.href === expected), expected)

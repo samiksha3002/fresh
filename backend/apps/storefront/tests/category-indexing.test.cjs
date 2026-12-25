@@ -116,10 +116,13 @@ test("empty categories are noindex until the live count is positive; failed coun
   }
   await assert.rejects(page(api, [], async () => { throw Error("count unavailable") }).generateMetadata(props("us", ["acne"])), /count unavailable/)
 })
-test("canonical query preserves sorting/pagination/filters and removes campaign tracking", async () => {
+test("canonical query preserves pagination/filters and removes sorting, page 1 and campaign tracking", async () => {
   const api = data(() => [{ id: "category", name: "Acne", handle: "acne" }])
   const metadata = await page(api).generateMetadata(props("au", ["acne"], { page: "2", sortBy: "price_desc", concern: ["acne", "oily"], utm_source: "test", gclid: "tracking" }))
-  assert.equal(metadata.alternates.canonical, "https://www.koveatouch.com/au/categories/acne?concern=acne&concern=oily&page=2&sortBy=price_desc")
+  assert.equal(metadata.alternates.canonical, "https://www.koveatouch.com/au/categories/acne?concern=acne&concern=oily&page=2")
+  const first = await page(api).generateMetadata(props("au", ["acne"], { page: "1", sortBy: "created_at", srsltid: "merchant" }))
+  assert.equal(first.alternates.canonical, "https://www.koveatouch.com/au/categories/acne")
+  assert.equal(first.alternates.languages["en-GB"], "https://www.koveatouch.com/gb/categories/acne")
 })
 test("category rendering preserves category identity, product membership, sort, page and country", async () => {
   const category = { id: "category", handle: "lip-&-eye-care", name: "Lip care", products: [{ id: "p1" }], category_children: [{ id: "child" }] }
