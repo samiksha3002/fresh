@@ -33,3 +33,7 @@ test("unverified consultation page is titled and excluded from search", () => {
   assert.equal(metadata.robots.index, false)
   assert.equal(metadata.robots.follow, true)
 })
+test("About page has exactly one main heading", () => {
+  const source = fs.readFileSync(path.join(root, "app/[countryCode]/(main)/about/page.tsx"), "utf8")
+  assert.equal(source.split("<h1").length - 1, 1)
+})

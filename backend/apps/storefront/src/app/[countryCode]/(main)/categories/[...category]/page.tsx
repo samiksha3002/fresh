@@ -79,9 +79,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   ])
   if (!countries.includes(params.countryCode)) notFound()
 
-  const title = productCategory.name + " | Kovea Touch"
+  const title = `${productCategory.name}${listing.page > 1 ? ` – Page ${listing.page}` : ""} | Kovea Touch`
 
-  const description = categoryDescriptions[productCategory.handle] ?? productCategory.description ?? `${title} category.`
+  const description = categoryDescriptions[productCategory.handle] ?? productCategory.description ?? `${productCategory.name} | Kovea Touch category.`
 
   return {
     title,

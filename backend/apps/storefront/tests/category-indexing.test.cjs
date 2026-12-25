@@ -116,6 +116,15 @@ test("empty categories are noindex until the live count is positive; failed coun
   }
   await assert.rejects(page(api, [], async () => { throw Error("count unavailable") }).generateMetadata(props("us", ["acne"])), /count unavailable/)
 })
+test("later pages have their own title; page 1 is unchanged", async () => {
+  const api = data(() => [{ id: "category", name: "Acne", handle: "acne" }])
+  for (const [page_, title] of [[1, "Acne | Kovea Touch"], [2, "Acne – Page 2 | Kovea Touch"]]) {
+    const route = page(api, [], async () => ({ products: [], count: 13, totalPages: 2, page: page_ }))
+    const metadata = await route.generateMetadata(props("us", ["acne"], { page: String(page_) }))
+    assert.equal(metadata.title, title)
+    assert.equal(metadata.description, "Acne | Kovea Touch category.")
+  }
+})
 test("canonical query preserves pagination/filters and removes sorting, page 1 and campaign tracking", async () => {
   const api = data(() => [{ id: "category", name: "Acne", handle: "acne" }])
   const metadata = await page(api).generateMetadata(props("au", ["acne"], { page: "2", sortBy: "price_desc", concern: ["acne", "oily"], utm_source: "test", gclid: "tracking" }))

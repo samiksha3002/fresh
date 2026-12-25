@@ -29,7 +29,7 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
     )
     if (destination) redirect(destination)
   }
-  const [countries] = await Promise.all([
+  const [countries, listing] = await Promise.all([
     getRegionalCountries(),
     getStoreCatalogPage(
       countryCode,
@@ -43,7 +43,7 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
     listIndexableCategories(),
   ])
   return {
-    title: "Store | Kovea Touch",
+    title: `Store${listing.page > 1 ? ` – Page ${listing.page}` : ""} | Kovea Touch`,
     description: "Explore all of our products.",
     // Preserve the intentional exclusion of legacy query-filter URLs.
     ...(searchParams.category !== undefined ||
