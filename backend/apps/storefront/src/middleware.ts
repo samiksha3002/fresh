@@ -8,6 +8,12 @@ const unprefixedRoutes = new Set([
   "contact", "faq", "track-order",
 ])
 
+// Retired product handles and the listing that replaced each one.
+const replacedProducts = new Map([
+  ["cosrx-salicylic-acid-daily-gentle-cleanser", "salicylic-acid-cleanser-cosrx"],
+  ["panoxyl-4-benzoyl-peroxide-acne-creamy-wash-gentle-ph-balanced", "panoxyl-acne-creamy-wash-6-oz-30316022706"],
+])
+
 type Region = { id: string; countries: { iso_2: string }[] }
 
 async function readCatalog(path: string) {
@@ -63,11 +69,12 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 307)
   }
 
-  // Resolve the known legacy handle before the publication lookup rejects it.
-  if (segments[1] === "products" && segments.length === 3 &&
-    segments[2] === "cosrx-salicylic-acid-daily-gentle-cleanser") {
+  // Resolve known legacy handles before the publication lookup rejects them.
+  const replacement = segments[1] === "products" && segments.length === 3
+    ? replacedProducts.get(segments[2]) : undefined
+  if (replacement) {
     const url = request.nextUrl.clone()
-    url.pathname = `/${explicitMarket}/products/salicylic-acid-cleanser-cosrx`
+    url.pathname = `/${explicitMarket}/products/${replacement}`
     return NextResponse.redirect(url, 308)
   }
 
