@@ -46,3 +46,26 @@ test('invalid cursors and product IDs are rejected before fetching', async () =>
   for (const cursor of [{ phase: 'catalog', page: -1 }, { phase: 'catalog', page: 1.2 }, { phase: 'invalid', page: 1 }]) await assert.rejects(page('prod_current', 'us', cursor), /Invalid/)
   await assert.rejects(page('../private', 'us'), /Invalid/)
 })
+
+function loadInitial(listProducts) {
+  const file = require('node:path').join(__dirname, '../src/modules/products/components/related-products/initial.ts')
+  const module = { exports: {} }
+  const mocks = { 'server-only': {}, 'next/navigation': { unstable_rethrow() {} }, '@lib/data/products': { listProducts } }
+  vm.runInNewContext(ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, { module, exports: module.exports, require: key => { assert.ok(mocks[key], key); return mocks[key] } })
+  return module.exports.getInitialRelatedProducts
+}
+test('server batch is one read of four priced neighbours, excludes the current product and wraps around', async () => {
+  const rows = ['prod_1', 'prod_2', 'prod_3', 'prod_4', 'prod_5', 'prod_6'].map(id => product(id, ['cat_a'], id !== 'prod_5'))
+  const calls = []
+  const initial = loadInitial(async input => { calls.push(input); return { response: { products: rows } } })
+  assert.deepEqual(Array.from(await initial(product('prod_4'), 'gb'), p => p.id), ['prod_6', 'prod_1', 'prod_2', 'prod_3'])
+  assert.deepEqual(Array.from(await initial(product('prod_missing'), 'gb'), p => p.id), ['prod_1', 'prod_2', 'prod_3', 'prod_4'])
+  assert.equal(calls.length, 2)
+  assert.equal(calls[0].countryCode, 'gb')
+  assert.deepEqual(Array.from(calls[0].queryParams.category_id), ['cat_a'])
+  await initial(product('prod_4', []), 'gb')
+  assert.equal(calls[2].queryParams.category_id, undefined)
+})
+test('a failed server batch leaves the client loader in charge', async () => {
+  assert.equal((await loadInitial(async () => { throw Error('backend unavailable') })(product('prod_1'), 'us')).length, 0)
+})
