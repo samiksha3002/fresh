@@ -60,7 +60,9 @@ export async function middleware(request: NextRequest) {
     const url = request.nextUrl.clone()
     const suffix = countrySegment ? segments.slice(1).join("/") : segments.join("/")
     url.pathname = `/${country}${suffix ? `/${suffix}` : ""}`
-    return NextResponse.redirect(url, 307)
+    // An unsupported prefix always means US, so it can be permanent. Routes
+    // without a prefix depend on visitor location and must stay temporary.
+    return NextResponse.redirect(url, countrySegment ? 308 : 307)
   }
 
   // Resolve the known legacy handle before the publication lookup rejects it.

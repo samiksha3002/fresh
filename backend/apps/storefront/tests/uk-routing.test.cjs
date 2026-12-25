@@ -55,7 +55,7 @@ for (const configured of [undefined, "us,au,in,de,dk,es"]) {
       assert.equal(result.status, 200)
       assert.equal(result.location, undefined)
     }
-    assert.equal((await run(request("/zz/blog"))).status, 307)
+    assert.equal((await run(request("/zz/blog"))).status, 308)
     assert.equal((await run(request("/api/testimonials"))).status, 200)
   })
   test(`Geo redirects preserve UK/US/Australia and query strings; country config=${configured || "default"}`, async () => {
