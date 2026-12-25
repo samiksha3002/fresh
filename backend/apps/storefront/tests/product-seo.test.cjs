@@ -84,3 +84,31 @@ test("fallback descriptions reuse product copy, skip labels and instructions, an
     assert.match(result, /[.…]$/)
   }
 })
+
+test("medical claims and other brands' copy use the neutral description", () => {
+  const neutral = /^Shop Brand Gel at Kovea Touch\./
+  for (const claim of [
+    "A daily gel that helps treat acne and prevents new breakouts from forming on the face.",
+    "This lightweight serum fades dark spots and hyperpigmentation for a more even tone.",
+    "A scalp solution used for hereditary hair loss and visible thinning at the crown.",
+    "A shampoo that controls the fungus linked with dandruff, flakes and itching scalp.",
+    "A clinically proven cream that relieves dryness and leaves skin soft all day long.",
+    "A prescription lotion for the scalp supplied in a sixty millilitre bottle with pump.",
+  ]) assert.match(productMetaDescription("Brand Gel", claim), neutral, claim)
+  for (const safe of [
+    "A gentle everyday face wash made for oily and acne-prone skin that rinses clean.",
+    "A lightweight gel with 2% salicylic acid that leaves skin feeling smooth and healthy.",
+  ]) assert.equal(productMetaDescription("Brand Gel", safe), safe)
+
+  const named = "Brand Clarifying Treatment Toner combines exfoliating acids with willow bark water."
+  assert.equal(productMetaDescription("Brand Clarifying Treatment Toner", named), named)
+  assert.match(productMetaDescription("Brand Gel", named), neutral)
+  assert.equal(productMetaDescription("Long ".repeat(20) + "Name"), "Shop " + "Long ".repeat(20) + "Name at Kovea Touch.")
+
+  const cerave = "CeraVe Foaming Wash combines ceramides and niacinamide in a daily cleanser."
+  assert.match(productMetaDescription("PanOxyl 10% Foaming Wash", cerave), /^Shop PanOxyl 10% Foaming Wash at Kovea Touch\./)
+  assert.equal(productMetaDescription("CeraVe Foaming Wash", cerave), cerave)
+  const loreal = "L\u2019Or\u00e9al Paris Bright Kit is a simple daily routine for dull-looking skin."
+  assert.equal(productMetaDescription("L'Oreal Paris Bright Kit", loreal), loreal)
+  assert.match(productMetaDescription("Brand Gel", loreal), neutral)
+})
