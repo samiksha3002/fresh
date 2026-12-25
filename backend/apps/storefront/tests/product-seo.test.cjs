@@ -18,7 +18,7 @@ function load(file, mocks) {
   } })
   return module.exports
 }
-const { getProductSeo } = load("lib/util/product-seo.ts", { "./regional-product-seo.json": approved })
+const { getProductSeo, productMetaDescription } = load("lib/util/product-seo.ts", { "./regional-product-seo.json": approved })
 
 test("75 approved pairs have unique titles and descriptions and exact region scoping", () => {
   const entries = Object.values(approved).flatMap(value => Object.values(value))
@@ -37,9 +37,9 @@ test("all 21 held pairs and unrelated/inherited keys retain their fallback", () 
   for (const handle of [...heldHandles, "unrelated-product", "toString", "constructor", "__proto__"]) for (const country of ["us", "gb", "au"]) {
     const result = getProductSeo(handle, country, "Original Product")
     assert.equal(result.title, "Original Product | Kovea Touch")
-    assert.equal(result.description, "Original Product")
+    assert.match(result.description, /^Shop Original Product at Kovea Touch\./)
   }
-  assert.equal(getProductSeo(Object.keys(approved)[0], "toString", "Original").description, "Original")
+  assert.equal(getProductSeo(Object.keys(approved)[0], "toString", "Original").description, productMetaDescription("Original"))
 })
 
 for (const country of ["us", "gb", "au"]) test(`${country}: metadata preserves product data, canonical/hreflang and Open Graph images`, async () => {
@@ -58,7 +58,7 @@ for (const country of ["us", "gb", "au"]) test(`${country}: metadata preserves p
       "@modules/products/templates": {},
     })
     const meta = await page.generateMetadata({ params: Promise.resolve({ countryCode: country, handle }), searchParams: Promise.resolve({}) })
-    const expected = getProductSeo(handle, country, product.title)
+    const expected = getProductSeo(handle, country, product.title, product.description)
     assert.equal(meta.title, expected.title)
     assert.equal(meta.description, expected.description)
     assert.equal(meta.openGraph.title, expected.title)
@@ -67,5 +67,20 @@ for (const country of ["us", "gb", "au"]) test(`${country}: metadata preserves p
     assert.equal(meta.openGraph.url, alternates.canonical)
     assert.equal(meta.openGraph.images[0], product.thumbnail)
     assert.equal(JSON.stringify(product), before)
+  }
+})
+
+test("fallback descriptions reuse product copy, skip labels and instructions, and stay within snippet length", () => {
+  const copy = "A lightweight gel cleanser with niacinamide for combination and oily skin."
+  assert.equal(productMetaDescription("Gel Cleanser", `Description:\nGel Cleanser\n${copy}\nHow to use\nMassage onto wet skin.`), copy)
+  assert.equal(productMetaDescription("Gel Cleanser", `Gel Cleanser\nHow to use:\nMassage onto wet skin and rinse thoroughly with water afterwards.\nBenefits\n${copy}`), copy)
+  for (const empty of [undefined, null, "", "Description", "Key Features & Benefits", "Gel Cleanser", "Legal Disclaimer: Images are for illustrative purposes only and packaging may vary."]) {
+    assert.match(productMetaDescription("Gel Cleanser:", empty), /^Shop Gel Cleanser at Kovea Touch\./)
+  }
+  assert.match(productMetaDescription("Gel Cleanser", "Yeh cleanser oily skin ke liye banaya gaya hai aur skin ko clean karta hai."), /^Shop /)
+  for (const long of [`${copy} ${copy} ${copy}`, "word ".repeat(80)]) {
+    const result = productMetaDescription("Gel Cleanser", long)
+    assert.ok(result.length >= 50 && result.length <= 155)
+    assert.match(result, /[.…]$/)
   }
 })
