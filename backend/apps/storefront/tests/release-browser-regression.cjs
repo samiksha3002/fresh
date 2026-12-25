@@ -34,8 +34,8 @@ async function metadata(page) {
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
   assert.deepEqual(await page.locator('link[rel="canonical"]').evaluateAll(nodes => nodes.map(node => node.href)), [expected], "Canonical must be unique and current: " + page.url())
   const languages = await page.locator("link[hreflang]").evaluateAll(nodes => nodes.map(node => ({ language: node.hreflang, href: node.href })))
-  assert.equal(languages.length, 3, "No stale hreflang links: " + page.url())
-  for (const [country, language] of [["us", "en-US"], ["gb", "en-GB"], ["au", "en-AU"]]) {
+  assert.equal(languages.length, 4, "No stale hreflang links: " + page.url())
+  for (const [country, language] of [["us", "en-US"], ["gb", "en-GB"], ["au", "en-AU"], ["us", "x-default"]]) {
     assert.ok(languages.some(link => link.language === language && link.href === expected.replace(/\/(us|gb|au)(?=\/|\?|$)/, "/" + country)))
   }
   if (url.pathname.endsWith("/store") && (query.has("category") || query.has("concern"))) {

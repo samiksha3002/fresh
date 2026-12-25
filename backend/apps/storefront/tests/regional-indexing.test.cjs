@@ -101,11 +101,11 @@ test("sitemap excludes unsupported regions, drafts, private categories and inval
     for (const [locale, alternate] of Object.entries(row.alternates.languages)) {
       assert.ok(byUrl.has(alternate))
       assert.deepEqual(normal(byUrl.get(alternate).alternates.languages), normal(row.alternates.languages))
-      assert.equal(new URL(alternate).pathname.split("/")[1], { "en-US": "us", "en-GB": "gb", "en-AU": "au" }[locale])
+      assert.equal(new URL(alternate).pathname.split("/")[1], { "en-US": "us", "en-GB": "gb", "en-AU": "au", "x-default": "us" }[locale])
     }
   }
   const product = byUrl.get("https://www.koveatouch.com/au/products/cream")
-  assert.deepEqual(Object.keys(product.alternates.languages).sort(), ["en-AU", "en-US"])
+  assert.deepEqual(Object.keys(product.alternates.languages).sort(), ["en-AU", "en-US", "x-default"])
   assert.ok(!byUrl.has("https://www.koveatouch.com/gb/products/cream"))
   assert.ok(f.calls.every(call => call.options.cache === "no-store" && !call.options.headers))
 })
@@ -140,7 +140,9 @@ test("regional alternates preserve self-canonicals, filters, encoding and equiva
   const api = catalog().load("lib/util/regional-alternates.ts")
   const result = api.regionalAlternates({ countryCode: "au", segments: ["categories", "lip-&-eye-care"], searchParams: { page: "2", utm_source: "test" } }, ["us", "gb", "au", "in"])
   assert.equal(result.canonical, "https://www.koveatouch.com/au/categories/lip-%26-eye-care?page=2")
-  assert.equal(Object.keys(result.languages).length, 3)
+  assert.equal(Object.keys(result.languages).length, 4)
+  assert.equal(result.languages["x-default"], result.languages["en-US"])
+  assert.equal(api.regionalAlternates({ countryCode: "au", segments: ["store"] }, ["gb", "au"]).languages["x-default"], undefined)
   assert.equal(result.languages["en-AU"], result.canonical)
   const product = api.regionalAlternates({ countryCode: "au", segments: ["products", "cream"], searchParams: { v_id: "variant" }, equivalentProductVariants: true }, ["us", "au"])
   assert.equal(product.canonical, "https://www.koveatouch.com/au/products/cream")

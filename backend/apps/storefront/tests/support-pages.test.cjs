@@ -35,7 +35,7 @@ for (const country of ["us", "gb", "au"]) {
       const metadata = await api.supportMetadata(kind, country)
       assert.equal(metadata.alternates.canonical, `https://www.koveatouch.com/${country}/${kind}`)
       assert.equal(metadata.robots, undefined)
-      assert.equal(Object.keys(metadata.alternates.languages).length, 3)
+      assert.equal(Object.keys(metadata.alternates.languages).length, 4)
       descriptions.add(metadata.description)
       const html = renderToStaticMarkup(React.createElement(api.default, { kind }))
       for (const route of ["contact", "faq", "track-order"]) assert.ok(html.includes(`href="/${country}/${route}"`))
