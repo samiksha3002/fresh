@@ -7,7 +7,7 @@ const ts = require("typescript")
 const root = path.resolve(__dirname, "../src")
 function load(file, dependencies) {
   const module = { exports: {} }
-  vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(root,file),"utf8"), {compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText, {module,exports:module.exports,require:name=>dependencies[name]})
+  vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(root,file),"utf8"), {compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText, {module,exports:module.exports,require:name=>dependencies[name] ?? (name === "react/jsx-runtime" ? require(name) : undefined)})
   return module.exports
 }
 test("information pages get their own regional metadata and only configured equivalents", async () => {
@@ -25,4 +25,11 @@ test("information pages get their own regional metadata and only configured equi
     assert.ok(layout.includes(`"${route}"`))
   }
   await assert.rejects(informationMetadata("de","about","About","Description"),/NOT_FOUND/)
+})
+
+test("unverified consultation page is titled and excluded from search", () => {
+  const { metadata } = load("app/[countryCode]/(main)/dermatologist-consultation/page.tsx", {})
+  assert.match(metadata.title, /Consultation \| Kovea Touch$/)
+  assert.equal(metadata.robots.index, false)
+  assert.equal(metadata.robots.follow, true)
 })
