@@ -4,7 +4,7 @@ import { sdk } from "@lib/config"
 import { regionalLocales, validHandle } from "@lib/util/regional-alternates"
 import { listRegions } from "./regions"
 
-type Product = { handle: string; status: string }
+type Product = { handle: string; status: string; categories?: { handle: string }[] | null }
 type Category = { handle: string; name?: string; is_active: boolean; is_internal: boolean }
 
 // Request-scoped memoization only: publication changes must not linger in SEO output.
@@ -51,7 +51,7 @@ export const listIndexableCategories = cache(async () => {
 })
 export async function listIndexableProducts(regionId: string, handle?: string) {
   const products: Product[] = []
-  for await (const product of pages<Product>("/store/products", "products", { region_id: regionId, fields: "handle,status", ...(handle ? { handle } : {}) })) {
+  for await (const product of pages<Product>("/store/products", "products", { region_id: regionId, fields: "handle,status,categories.handle", ...(handle ? { handle } : {}) })) {
     if (product.status === "published" && validHandle(product.handle) && (!handle || product.handle === handle)) products.push(product)
   }
   return products
@@ -62,6 +62,12 @@ export const getProductCountries = cache(async (handle: string): Promise<string[
   const available = new Map(await Promise.all(Array.from(new Set(markets.values())).map(async id => [id, (await listIndexableProducts(id, handle)).length > 0] as const)))
   return Array.from(markets).filter(([, id]) => available.get(id)).map(([country]) => country)
 })
+// Only a complete product read proves that a category is empty. A product whose
+// memberships are missing from the response makes the answer unknown, not zero.
+export function hasCategoryProducts(products: Product[], handle: string) {
+  return products.some(product => !Array.isArray(product.categories) ||
+    product.categories.some(category => category.handle === handle))
+}
 export const getCategoryCountries = cache(async (handle: string): Promise<string[]> => {
   const categories = await listIndexableCategories()
   return categories.some(category => category.handle === handle) ? getRegionalCountries() : []

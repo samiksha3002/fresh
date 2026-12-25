@@ -83,7 +83,9 @@ function catalog(options = {}) {
 test("sitemap excludes unsupported regions, drafts, private categories and invalid routes; every alternate is reciprocal", async () => {
   const f = catalog(), rows = await f.load("app/sitemap.ts").default()
   const byUrl = new Map(rows.map(row => [row.url, row]))
-  assert.equal(rows.length, 38)
+  assert.equal(rows.length, 37)
+  // GB has no published products in this fixture, so its category is empty there.
+  assert.ok(!byUrl.has("https://www.koveatouch.com/gb/categories/lip-%26-eye-care"))
   for (const country of ["us", "gb", "au"]) {
     for (const route of ["about", "contact", "faq", "privacy-policy", "refund-policy", "shipping-policy", "terms-of-service"]) {
       assert.ok(byUrl.has(`https://www.koveatouch.com/${country}/${route}`), `Missing public information page: ${country}/${route}`)
@@ -106,6 +108,15 @@ test("sitemap excludes unsupported regions, drafts, private categories and inval
   assert.deepEqual(Object.keys(product.alternates.languages).sort(), ["en-AU", "en-US"])
   assert.ok(!byUrl.has("https://www.koveatouch.com/gb/products/cream"))
   assert.ok(f.calls.every(call => call.options.cache === "no-store" && !call.options.headers))
+})
+test("sitemap omits only categories proven empty; unknown memberships and failed reads do not count as empty", async () => {
+  const url = "https://www.koveatouch.com/us/categories/lip-%26-eye-care"
+  const listed = async categories => (await catalog({ rows: () => [{ handle: "cream", status: "published", ...(categories ? { categories } : {}) }] }).load("app/sitemap.ts").default()).some(row => row.url === url)
+  assert.equal(await listed([{ handle: "lip-&-eye-care" }]), true)
+  assert.equal(await listed([{ handle: "acne" }]), false)
+  assert.equal(await listed([]), false)
+  assert.equal(await listed(undefined), true)
+  await assert.rejects(catalog({ fail: true }).load("app/sitemap.ts").default(), /backend unavailable/)
 })
 test("availability is publication-aware and backend failures are errors rather than missing products", async () => {
   const api = catalog().load("lib/data/regional-indexing.ts")

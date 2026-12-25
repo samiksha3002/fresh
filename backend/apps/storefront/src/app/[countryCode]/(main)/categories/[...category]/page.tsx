@@ -73,7 +73,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const productCategory = await getCategoryByHandle(params.category)
   if (!productCategory) notFound()
 
-  const [countries] = await Promise.all([
+  const [countries, listing] = await Promise.all([
     getCategoryCountries(productCategory.handle),
     getCatalogPage(params.countryCode, searchParams.page, searchParams.sortBy, productCategory.id),
   ])
@@ -86,6 +86,9 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return {
     title,
     description,
+    // Uses the same live count as the visible listing. A failed read throws
+    // instead of reaching here, so an outage is never treated as empty.
+    ...(listing.count === 0 ? { robots: { index: false, follow: true } } : {}),
     alternates: regionalAlternates({
         countryCode: params.countryCode,
         segments: ["categories", ...productCategory.handle.split("/")],
