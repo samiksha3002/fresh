@@ -55,7 +55,7 @@ for (const country of ["us", "gb", "au"]) test(`${country}: metadata preserves p
       "next/navigation": { notFound: () => { throw Error("404") } },
       "@lib/data/products": { listProducts: async () => ({ response: { products: [product] } }) },
       "@lib/data/regions": { getRegion: async () => ({ id: country }) },
-      "@modules/products/templates": {},
+      "@modules/products/templates": {}, "@lib/data/build-catalog": {},
     })
     const meta = await page.generateMetadata({ params: Promise.resolve({ countryCode: country, handle }), searchParams: Promise.resolve({}) })
     const expected = getProductSeo(handle, country, product.title, product.description)
