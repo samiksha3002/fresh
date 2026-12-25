@@ -9,21 +9,21 @@
         title: "Hair Loss",
         bg: "bg-[#f4efe6]",
         image: "/hairloss.jpg",
-        href: "/store?category=hair-care",
+        href: "/categories/hair-loss/care",
       },
       {
         subtitle: "Hair concern",
         title: "Frizzy Hair",
         bg: "bg-[#f4efe6]",
         image: "/freezy.png",
-        href: "/store?category=hair-care",
+        href: "/categories/hair-loss/care",
       },
       {
         subtitle: "Scalp concern",
         title: "Dandruff",
         bg: "bg-[#f4efe6]",
         image: "/dandruff.webp",
-        href: "/store?category=hair-care",
+        href: "/categories/hair-loss/care",
       },
     ]
 

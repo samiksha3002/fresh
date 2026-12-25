@@ -27,6 +27,8 @@ async function ready(page, selector) {
 }
 async function metadata(page) {
   const url = new URL(page.url()), query = new URLSearchParams(url.search)
+  query.delete("sortBy")
+  if (query.get("page") === "1") query.delete("page")
   query.sort()
   const expected = live + url.pathname + (query.size ? "?" + query : "")
   await page.waitForFunction(expected => [...document.querySelectorAll('link[rel="canonical"]')].some(node => node.href === expected), expected)
@@ -34,8 +36,8 @@ async function metadata(page) {
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))
   assert.deepEqual(await page.locator('link[rel="canonical"]').evaluateAll(nodes => nodes.map(node => node.href)), [expected], "Canonical must be unique and current: " + page.url())
   const languages = await page.locator("link[hreflang]").evaluateAll(nodes => nodes.map(node => ({ language: node.hreflang, href: node.href })))
-  assert.equal(languages.length, 3, "No stale hreflang links: " + page.url())
-  for (const [country, language] of [["us", "en-US"], ["gb", "en-GB"], ["au", "en-AU"]]) {
+  assert.equal(languages.length, 4, "No stale hreflang links: " + page.url())
+  for (const [country, language] of [["us", "en-US"], ["gb", "en-GB"], ["au", "en-AU"], ["us", "x-default"]]) {
     assert.ok(languages.some(link => link.language === language && link.href === expected.replace(/\/(us|gb|au)(?=\/|\?|$)/, "/" + country)))
   }
   if (url.pathname.endsWith("/store") && (query.has("category") || query.has("concern"))) {
@@ -86,9 +88,9 @@ async function main() {
       for (const market of ["us", "gb", "au"]) {
         await page.goto(origin + "/" + market + "/store", { waitUntil: "domcontentloaded" })
         for (let cycle = 0; cycle < 2; cycle++) {
-          for (const route of ["contact", "faq", "track-order", "blog", "store?concern=acne-texture", "store?category=sunscreens"]) {
+          for (const route of ["contact", "faq", "track-order", "blog", "categories/acne", "store?category=sunscreens"]) {
             await page.locator(`footer a[href="/${market}/${route}"]`).click()
-            const destination = route === "store?concern=acne-texture" ? "categories/acne" : route
+            const destination = route
             await page.waitForURL(origin + "/" + market + "/" + destination, { waitUntil: "domcontentloaded" })
             await page.getByRole("heading", { level: 1 }).waitFor()
             await metadata(page)

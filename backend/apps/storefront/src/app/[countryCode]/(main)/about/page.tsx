@@ -44,9 +44,9 @@ export default function AboutPage() {
         <div className="mx-auto max-w-[1440px] px-6 py-20 sm:px-10 md:py-28 lg:px-16 lg:py-36">
           <div className="grid items-end gap-12 lg:grid-cols-[1.25fr_0.75fr]">
             <div>
-              <p className="mb-7 text-[10px] font-medium uppercase tracking-[0.28em] text-[#77736b]">
+              <h1 className="mb-7 text-[10px] font-medium uppercase tracking-[0.28em] text-[#77736b]">
                 About Kovea Touch
-              </p>
+              </h1>
 
              
             </div>

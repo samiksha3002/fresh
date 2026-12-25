@@ -135,7 +135,7 @@ export async function generateMetadata(
     equivalentProductVariants: true,
   }, countries)
   const canonical = alternates.canonical
-  const seo = getProductSeo(handle, params.countryCode, product.title)
+  const seo = getProductSeo(handle, params.countryCode, product.title, product.description)
   return {
     title: seo.title,
     description: seo.description,

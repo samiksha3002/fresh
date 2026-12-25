@@ -83,7 +83,9 @@ function catalog(options = {}) {
 test("sitemap excludes unsupported regions, drafts, private categories and invalid routes; every alternate is reciprocal", async () => {
   const f = catalog(), rows = await f.load("app/sitemap.ts").default()
   const byUrl = new Map(rows.map(row => [row.url, row]))
-  assert.equal(rows.length, 38)
+  assert.equal(rows.length, 37)
+  // GB has no published products in this fixture, so its category is empty there.
+  assert.ok(!byUrl.has("https://www.koveatouch.com/gb/categories/lip-%26-eye-care"))
   for (const country of ["us", "gb", "au"]) {
     for (const route of ["about", "contact", "faq", "privacy-policy", "refund-policy", "shipping-policy", "terms-of-service"]) {
       assert.ok(byUrl.has(`https://www.koveatouch.com/${country}/${route}`), `Missing public information page: ${country}/${route}`)
@@ -99,13 +101,22 @@ test("sitemap excludes unsupported regions, drafts, private categories and inval
     for (const [locale, alternate] of Object.entries(row.alternates.languages)) {
       assert.ok(byUrl.has(alternate))
       assert.deepEqual(normal(byUrl.get(alternate).alternates.languages), normal(row.alternates.languages))
-      assert.equal(new URL(alternate).pathname.split("/")[1], { "en-US": "us", "en-GB": "gb", "en-AU": "au" }[locale])
+      assert.equal(new URL(alternate).pathname.split("/")[1], { "en-US": "us", "en-GB": "gb", "en-AU": "au", "x-default": "us" }[locale])
     }
   }
   const product = byUrl.get("https://www.koveatouch.com/au/products/cream")
-  assert.deepEqual(Object.keys(product.alternates.languages).sort(), ["en-AU", "en-US"])
+  assert.deepEqual(Object.keys(product.alternates.languages).sort(), ["en-AU", "en-US", "x-default"])
   assert.ok(!byUrl.has("https://www.koveatouch.com/gb/products/cream"))
   assert.ok(f.calls.every(call => call.options.cache === "no-store" && !call.options.headers))
+})
+test("sitemap omits only categories proven empty; unknown memberships and failed reads do not count as empty", async () => {
+  const url = "https://www.koveatouch.com/us/categories/lip-%26-eye-care"
+  const listed = async categories => (await catalog({ rows: () => [{ handle: "cream", status: "published", ...(categories ? { categories } : {}) }] }).load("app/sitemap.ts").default()).some(row => row.url === url)
+  assert.equal(await listed([{ handle: "lip-&-eye-care" }]), true)
+  assert.equal(await listed([{ handle: "acne" }]), false)
+  assert.equal(await listed([]), false)
+  assert.equal(await listed(undefined), true)
+  await assert.rejects(catalog({ fail: true }).load("app/sitemap.ts").default(), /backend unavailable/)
 })
 test("availability is publication-aware and backend failures are errors rather than missing products", async () => {
   const api = catalog().load("lib/data/regional-indexing.ts")
@@ -129,7 +140,9 @@ test("regional alternates preserve self-canonicals, filters, encoding and equiva
   const api = catalog().load("lib/util/regional-alternates.ts")
   const result = api.regionalAlternates({ countryCode: "au", segments: ["categories", "lip-&-eye-care"], searchParams: { page: "2", utm_source: "test" } }, ["us", "gb", "au", "in"])
   assert.equal(result.canonical, "https://www.koveatouch.com/au/categories/lip-%26-eye-care?page=2")
-  assert.equal(Object.keys(result.languages).length, 3)
+  assert.equal(Object.keys(result.languages).length, 4)
+  assert.equal(result.languages["x-default"], result.languages["en-US"])
+  assert.equal(api.regionalAlternates({ countryCode: "au", segments: ["store"] }, ["gb", "au"]).languages["x-default"], undefined)
   assert.equal(result.languages["en-AU"], result.canonical)
   const product = api.regionalAlternates({ countryCode: "au", segments: ["products", "cream"], searchParams: { v_id: "variant" }, equivalentProductVariants: true }, ["us", "au"])
   assert.equal(product.canonical, "https://www.koveatouch.com/au/products/cream")

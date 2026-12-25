@@ -80,34 +80,6 @@ export default async function Nav() {
                       </LocalizedClientLink>
 
                       <LocalizedClientLink
-                        href="/store?category=azelaic-acid"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Azelaic Acid
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/store?category=brighteners"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Brighteners
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/store?category=cleansers-body-washes"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Cleansers & Body Washes
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/store?category=exfoliants"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Exfoliants
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
                         href="/categories/hair-loss/care"
                         className="hover:theme-text hover:translate-x-1 transition-transform"
                       >
@@ -115,45 +87,10 @@ export default async function Nav() {
                       </LocalizedClientLink>
 
                       <LocalizedClientLink
-                        href="/store?category=hydroquinone-break-products"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Hydroquinone Break Products
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/store?category=moisturizers"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Moisturizers
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/store?category=serums-retinoids"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Serums & Retinoids
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
                         href="/store?category=sunscreens"
                         className="hover:theme-text hover:translate-x-1 transition-transform"
                       >
                         Sunscreens
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/store?category=toners-essense-ampoule"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Toners/Essense/Ampoule
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/store?category=vitamin-c-antioxidant"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Vitamin C / Antioxidant
                       </LocalizedClientLink>
 
                     </div>

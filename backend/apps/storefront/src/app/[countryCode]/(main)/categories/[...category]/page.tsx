@@ -73,19 +73,22 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const productCategory = await getCategoryByHandle(params.category)
   if (!productCategory) notFound()
 
-  const [countries] = await Promise.all([
+  const [countries, listing] = await Promise.all([
     getCategoryCountries(productCategory.handle),
     getCatalogPage(params.countryCode, searchParams.page, searchParams.sortBy, productCategory.id),
   ])
   if (!countries.includes(params.countryCode)) notFound()
 
-  const title = productCategory.name + " | Kovea Touch"
+  const title = `${productCategory.name}${listing.page > 1 ? ` – Page ${listing.page}` : ""} | Kovea Touch`
 
-  const description = categoryDescriptions[productCategory.handle] ?? productCategory.description ?? `${title} category.`
+  const description = categoryDescriptions[productCategory.handle] ?? productCategory.description ?? `${productCategory.name} | Kovea Touch category.`
 
   return {
     title,
     description,
+    // Uses the same live count as the visible listing. A failed read throws
+    // instead of reaching here, so an outage is never treated as empty.
+    ...(listing.count === 0 ? { robots: { index: false, follow: true } } : {}),
     alternates: regionalAlternates({
         countryCode: params.countryCode,
         segments: ["categories", ...productCategory.handle.split("/")],
