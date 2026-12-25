@@ -17,3 +17,11 @@ test("menu, hero and footer do not link to product types that return the whole s
   assert.ok(read("layout/templates/nav/index.tsx").includes('href="/store?category=sunscreens"'))
   assert.ok(read("layout/templates/nav/index.tsx").includes('href="/categories/hair-loss/care"'))
 })
+
+test("links with a matching populated category go straight to it instead of through a redirect", () => {
+  const footer = read("layout/templates/footer/index.tsx"), grid = read("home/components/local-grid/index.tsx")
+  for (const old of ["concern=aging", "concern=acne-texture"]) assert.ok(!footer.includes(old))
+  for (const direct of ["/categories/aging", "/categories/acne"]) assert.ok(footer.includes(`"${direct}"`))
+  assert.ok(!grid.includes("/store?"))
+  assert.equal(grid.split('"/categories/hair-loss/care"').length - 1, 3)
+})

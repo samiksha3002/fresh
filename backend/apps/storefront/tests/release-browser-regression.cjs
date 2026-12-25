@@ -86,9 +86,9 @@ async function main() {
       for (const market of ["us", "gb", "au"]) {
         await page.goto(origin + "/" + market + "/store", { waitUntil: "domcontentloaded" })
         for (let cycle = 0; cycle < 2; cycle++) {
-          for (const route of ["contact", "faq", "track-order", "blog", "store?concern=acne-texture", "store?category=sunscreens"]) {
+          for (const route of ["contact", "faq", "track-order", "blog", "categories/acne", "store?category=sunscreens"]) {
             await page.locator(`footer a[href="/${market}/${route}"]`).click()
-            const destination = route === "store?concern=acne-texture" ? "categories/acne" : route
+            const destination = route
             await page.waitForURL(origin + "/" + market + "/" + destination, { waitUntil: "domcontentloaded" })
             await page.getByRole("heading", { level: 1 }).waitFor()
             await metadata(page)
