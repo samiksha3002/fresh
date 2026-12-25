@@ -6,14 +6,14 @@ const vm = require("node:vm")
 const ts = require("typescript")
 const { createRequire } = require("node:module")
 const root = path.resolve(__dirname, "../src")
-function load(relative, mocks = {}) {
+function load(relative, mocks = {}, globals = {}) {
   const filename = path.join(root, relative), localRequire = createRequire(filename)
   const module = { exports: {} }
   const code = ts.transpileModule(fs.readFileSync(filename, "utf8"), {
     fileName: filename,
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, jsx: ts.JsxEmit.ReactJSX },
   }).outputText
-  vm.runInNewContext(code, { module, exports: module.exports, URL, console,
+  vm.runInNewContext(code, { module, exports: module.exports, URL, console, ...globals,
     require: name => mocks[name] ?? localRequire(name) })
   return module.exports
 }
@@ -30,12 +30,17 @@ function data(read) {
 }
 const canonical = load("lib/util/canonical-url.ts")
 const CategoryTemplate = () => null
+const alternates = load("lib/util/regional-alternates.ts", { "./canonical-url": canonical })
+function buildCatalog(listRegions) {
+  return load("lib/data/build-catalog.ts", { "@lib/util/regional-alternates": alternates, "./regions": { listRegions } }, { setTimeout, clearTimeout, console: { warn() {} } })
+}
+const allRegions = async () => ["us", "gb", "au"].map(country => ({ countries: [{ iso_2: country }] }))
 function page(api, categories = []) {
   return load("app/[countryCode]/(main)/categories/[...category]/page.tsx", {
     "@lib/data/categories": { ...api, listCategories: async () => categories },
-    "@lib/data/regions": { listRegions: async () => ["us", "gb", "au"].map(country => ({ countries: [{ iso_2: country }] })) },
+    "@lib/data/build-catalog": buildCatalog(allRegions),
     "@lib/util/canonical-url": canonical,
-    "@lib/util/regional-alternates": load("lib/util/regional-alternates.ts", { "./canonical-url": canonical }),
+    "@lib/util/regional-alternates": alternates,
     "@lib/data/regional-indexing": { getCategoryCountries: async () => ["us", "gb", "au"] },
     "@lib/data/catalog-page": { getCatalogPage: async () => ({ products: [], count: 0, totalPages: 1, page: 1 }) },
     "@modules/categories/templates": { default: CategoryTemplate },
@@ -123,6 +128,31 @@ test("static catch-all params preserve real path segments for all regional route
   for (const country of ["us", "gb", "au"]) {
     assert.ok(params.some(p => p.countryCode === country && JSON.stringify(p.category) === '["hair-loss","care"]'))
   }
+})
+test("incomplete or failed store reads stop the build instead of returning empty pages", async () => {
+  const stopped = /BUILD STOPPED: the store API did not return complete/
+  for (const categories of [[], undefined, [{ handle: "acne" }, { handle: "" }]]) {
+    // undefined must reach the page as an invalid list, not the default.
+    const api = page(data(() => []), categories === undefined ? null : categories)
+    await assert.rejects(api.generateStaticParams(), stopped)
+  }
+  let calls = 0
+  const api = buildCatalog(allRegions)
+  assert.equal(await api.readForBuild("product", async () => { if (++calls < 3) throw Error("timeout"); return "ok" }, () => undefined), "ok")
+  assert.equal(calls, 3)
+  await assert.rejects(api.readForBuild("product", async () => { throw Error("HTTP 502") }, () => undefined), /product data \(HTTP 502\)/)
+  await assert.rejects(buildCatalog(async () => (await allRegions()).slice(0, 2)).buildCountries(), /missing markets: au/)
+  await assert.rejects(buildCatalog(async () => undefined).buildCountries(), /invalid region list/)
+
+  const products = (count, rows) => load("app/[countryCode]/(main)/products/[handle]/page.tsx", {
+    react: { cache: fn => fn }, "react/jsx-runtime": {}, "next/navigation": {},
+    "@lib/data/build-catalog": api, "@lib/data/regions": {}, "@lib/data/regional-indexing": {}, "@modules/products/templates": {},
+    "@lib/util/structured-data": {}, "@lib/util/regional-alternates": alternates, "@lib/util/product-seo": {}, "@lib/util/canonical-url": canonical, "@lib/util/product-jsonld": {},
+    "@lib/data/products": { listProducts: async () => ({ response: { count, products: Array.from({ length: rows }, (_, i) => ({ handle: "p" + i })) } }) },
+  })
+  assert.equal((await products(190, 100).generateStaticParams()).length, 300)
+  await assert.rejects(products(190, 40).generateStaticParams(), /40 of 100 products/)
+  await assert.rejects(products(0, 0).generateStaticParams(), /empty list/)
 })
 test("missing categories use notFound; backend and Next control-flow errors are not converted to 404", async () => {
   const missing = page(data(() => []))

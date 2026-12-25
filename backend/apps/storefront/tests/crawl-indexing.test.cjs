@@ -20,7 +20,7 @@ test('product route retrieves and server-renders all existing product sections',
   })
   let fields
   const x = load('app/[countryCode]/(main)/products/[handle]/page.tsx', {
-    '@lib/util/product-seo': {}, '@lib/util/regional-alternates': {},
+    '@lib/util/product-seo': {}, '@lib/util/regional-alternates': {}, '@lib/data/build-catalog': {},
     '@lib/util/canonical-url': { buildCanonicalUrl: () => 'https://www.koveatouch.com/au/products/cleanser' },
     '@lib/util/product-jsonld': { productJsonLd: () => null, serializeProductJsonLd: JSON.stringify },
     '@lib/util/structured-data': { breadcrumbs: () => ({ '@type': 'BreadcrumbList' }) },
