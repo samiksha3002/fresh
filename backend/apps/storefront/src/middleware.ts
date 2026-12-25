@@ -55,13 +55,14 @@ export async function middleware(request: NextRequest) {
   if (!explicitMarket) {
     if (first && !countrySegment && !unprefixedRoutes.has(first)) return missing()
     const detected = request.headers.get("x-vercel-ip-country")?.toLowerCase()
-    // Unsupported explicit prefixes and unsupported visitor countries use US.
-    const country = countrySegment ? "us" : detected && markets.has(detected) ? detected : "us"
+    // /uk is the common spelling of the GB market. Other unsupported prefixes
+    // and unsupported visitor countries use US.
+    const country = countrySegment ? (first === "uk" ? "gb" : "us") : detected && markets.has(detected) ? detected : "us"
     const url = request.nextUrl.clone()
     const suffix = countrySegment ? segments.slice(1).join("/") : segments.join("/")
     url.pathname = `/${country}${suffix ? `/${suffix}` : ""}`
-    // An unsupported prefix always means US, so it can be permanent. Routes
-    // without a prefix depend on visitor location and must stay temporary.
+    // A two-letter prefix always maps to the same market, so it can be permanent.
+    // Routes without a prefix depend on visitor location and must stay temporary.
     return NextResponse.redirect(url, countrySegment ? 308 : 307)
   }
 

@@ -58,6 +58,19 @@ for (const configured of [undefined, "us,au,in,de,dk,es"]) {
     assert.equal((await run(request("/zz/blog"))).status, 308)
     assert.equal((await run(request("/api/testimonials"))).status, 200)
   })
+  test(`/uk redirects permanently to the matching GB path; country config=${configured || "default"}`, async () => {
+    const run = middleware(env)
+    for (const geo of ["US", "AU", "GB"]) for (const suffix of ["", "/store", "/products/synthetic-product", "/categories/skin/serums", "/blog/synthetic-article"]) {
+      for (const prefix of ["/uk", "/UK"]) {
+        const result = await run(request(prefix + suffix, geo))
+        assert.equal(result.status, 308)
+        assert.equal(result.location, `https://www.koveatouch.com/gb${suffix}?keep=1`)
+      }
+    }
+    // Only the exact prefix maps to GB; others still use US.
+    assert.equal((await run(request("/de/store", "GB"))).location, "https://www.koveatouch.com/us/store?keep=1")
+    assert.equal((await run(request("/ukraine/store"))).status, 404)
+  })
   test(`Geo redirects preserve UK/US/Australia and query strings; country config=${configured || "default"}`, async () => {
     for (const country of ["gb", "us", "au"]) {
       const result = await middleware(env)(request("/", country.toUpperCase()))
