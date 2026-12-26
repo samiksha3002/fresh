@@ -1,10 +1,17 @@
 import { authenticate, defineMiddlewares, validateAndTransformBody, validateAndTransformQuery } from "@medusajs/framework/http"
 import { AdminBlogQuery, CreateBlogPost, EmptyBlogAction, PublicBlogQuery, UpdateBlogPost } from "./blog/validators"
+import { businessEnquiryLimit } from "./business-enquiry-limit"
 import { authenticateN8nBlogDraft } from "./integrations/n8n/blog-drafts/auth"
 import { CreateN8nBlogDraft, N8nBlogDraftQuery } from "./integrations/n8n/blog-drafts/validators"
 
 export default defineMiddlewares({
   routes: [
+    {
+      matcher: "/store/business-enquiries",
+      method: "POST",
+      bodyParser: { sizeLimit: "16kb" },
+      middlewares: [businessEnquiryLimit],
+    },
     {
       matcher: "/store/product-reviews",
       method: "POST",
