@@ -119,6 +119,57 @@ const redisModules = useRedis
   : []
 
 // ---------------------------------------------------------
+// Email delivery
+//
+// Sends through the existing mailbox on koveatouch.com, and is
+// registered only when its credentials are set. The local
+// provider keeps the default admin "feed" channel working.
+// The path is resolved like the testimonials module above.
+// ---------------------------------------------------------
+
+const compiledSmtpModule = path.resolve(
+  process.cwd(),
+  ".medusa/server/src/modules/smtp-notification"
+)
+
+const smtpModulePath = fs.existsSync(compiledSmtpModule)
+  ? compiledSmtpModule
+  : path.resolve(process.cwd(), "src/modules/smtp-notification")
+
+const emailModules =
+  process.env.SMTP_USER && process.env.SMTP_PASSWORD
+    ? [
+        {
+          resolve: "@medusajs/medusa/notification",
+          options: {
+            providers: [
+              {
+                resolve: "@medusajs/medusa/notification-local",
+                id: "local",
+                options: {
+                  name: "Local Notification Provider",
+                  channels: ["feed"],
+                },
+              },
+              {
+                resolve: smtpModulePath,
+                id: "smtp",
+                options: {
+                  channels: ["email"],
+                  host: process.env.SMTP_HOST || "smtp.hostinger.com",
+                  port: Number(process.env.SMTP_PORT || 465),
+                  user: process.env.SMTP_USER,
+                  password: process.env.SMTP_PASSWORD,
+                  from: `Kovea Touch <${process.env.SMTP_USER}>`,
+                },
+              },
+            ],
+          },
+        },
+      ]
+    : []
+
+// ---------------------------------------------------------
 // Medusa configuration
 // ---------------------------------------------------------
 
@@ -174,6 +225,7 @@ module.exports = defineConfig({
     // -----------------------------------------------------
 
     ...redisModules,
+    ...emailModules,
 
     // -----------------------------------------------------
     // S3 File Storage

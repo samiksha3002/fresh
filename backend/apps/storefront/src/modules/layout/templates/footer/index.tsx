@@ -1,4 +1,6 @@
-
+import EnquiryForm from "@modules/support/components/enquiry-form"
+import BusinessContact from "@modules/support/components/business-contact"
+import { businessContact } from "@lib/business-contact"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import Image from "next/image"
 
@@ -68,51 +70,13 @@ export default async function Footer({ countryCode }: { countryCode: string }) {
                 discoveries and brand updates.
               </p>
 
-              <form
-                action="#"
-                onSubmit={undefined}
-                className="group flex items-center gap-3 border-b pb-2 transition-colors duration-300 focus-within:border-[var(--kt-accent)]"
-                style={{
-                  borderColor: "var(--kt-border-strong, rgba(43,39,36,0.18))",
-                }}
-              >
-                <label htmlFor="footer-email" className="sr-only">
-                  Email address
-                </label>
-
-                <input
-                  id="footer-email"
-                  type="email"
-                  name="email"
-                  placeholder="Your email address"
-                  autoComplete="email"
-                  required
-                  className="min-w-0 flex-1 bg-transparent py-3 text-[12px] outline-none placeholder:opacity-60 sm:text-[13px]"
-                  style={{ color: "var(--kt-primary, #2b2724)" }}
-                />
-
-                <button
-                  type="button"
-                  className="group/button inline-flex shrink-0 items-center gap-2 py-3 text-[10px] font-semibold uppercase tracking-[0.16em] transition-opacity hover:opacity-65"
-                  style={{ color: "var(--kt-primary, #2b2724)" }}
-                  aria-label="Subscribe to the Kovea Touch newsletter"
-                >
-                  Subscribe
-                  <span
-                    aria-hidden="true"
-                    className="text-sm transition-transform duration-300 group-hover/button:translate-x-1"
-                  >
-                    →
-                  </span>
-                </button>
-              </form>
+              <EnquiryForm variant="newsletter" />
 
               <p
                 className="mt-3 text-[10px] leading-5"
                 style={{ color: "var(--kt-secondary, #766c63)" }}
               >
-                By subscribing, you agree to receive Kovea Touch updates.
-                You can unsubscribe at any time.
+                Your request is sent to the Kovea Touch team, who will reply by email.
               </p>
             </div>
           </div>
@@ -121,7 +85,7 @@ export default async function Footer({ countryCode }: { countryCode: string }) {
 
       {/* MAIN FOOTER */}
       <section className="content-container">
-        <div className="grid grid-cols-2 gap-x-7 gap-y-10 py-12 sm:gap-x-10 md:grid-cols-2 lg:grid-cols-[1.45fr_1fr_1fr_0.9fr] lg:gap-10 lg:py-14">
+        <div className="grid grid-cols-2 gap-x-7 gap-y-10 py-12 sm:gap-x-10 md:grid-cols-2 lg:grid-cols-[1.3fr_0.8fr_0.9fr_1.4fr_0.8fr] lg:gap-8 lg:py-14">
           {/* BRAND */}
           <div className="col-span-2 max-w-sm md:col-span-1">
             <LocalizedClientLink
@@ -256,6 +220,12 @@ export default async function Footer({ countryCode }: { countryCode: string }) {
             </ul>
           </div>
 
+          {/* CONTACT */}
+          <div className="col-span-2 min-w-0 md:col-span-1">
+            <h3 className={footerHeadingClass}>Contact</h3>
+            <BusinessContact />
+          </div>
+
           {/* FOLLOW */}
           <div className="col-span-2 grid grid-cols-2 gap-7 sm:gap-10 md:col-span-1 md:block">
             <div>
@@ -266,11 +236,12 @@ export default async function Footer({ countryCode }: { countryCode: string }) {
               >
                 <li>
                   <a
-                    href="https://instagram.com"
+                    href={businessContact.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`group ${footerLinkClass}`}
                   >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
                     Instagram
                     <span className="text-[10px] opacity-0 transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100">
                       ↗
@@ -279,11 +250,12 @@ export default async function Footer({ countryCode }: { countryCode: string }) {
                 </li>
                 <li>
                   <a
-                    href="https://facebook.com"
+                    href={businessContact.facebook}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`group ${footerLinkClass}`}
                   >
+                    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 shrink-0" fill="currentColor"><path d="M14 22v-9h3l.5-4H14V7c0-1 .3-2 2-2h2V1h-3c-3 0-5 2-5 5v3H7v4h3v9z"/></svg>
                     Facebook
                     <span className="text-[10px] opacity-0 transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100">
                       ↗

@@ -1,3 +1,4 @@
+import BusinessContact from "@modules/support/components/business-contact"
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -240,7 +241,7 @@ export default function PrivacyPolicyPage() {
         <section className="space-y-4">
           <h2 className="text-lg font-semibold text-gray-900">Contact</h2>
           <p>
-            Should you have any questions about our privacy practices or this Privacy Policy, or if you would like to exercise any of the rights available to you, please email us at <a href="mailto:support@koveatouch.com" className="text-black underline">support@koveatouch.com</a> or contact us on WhatsApp at <a href="https://wa.me/918668782155" className="text-black underline" target="_blank" rel="noopener noreferrer">+91 86687 82155</a>.
+            Should you have any questions about our privacy practices or this Privacy Policy, or if you would like to exercise any of the rights available to you, please email us at <a href="mailto:koveatouchofficial@gmail.com" className="text-black underline">koveatouchofficial@gmail.com</a> or contact us on WhatsApp at <a href="https://wa.me/919307468847" className="text-black underline" target="_blank" rel="noopener noreferrer">+91 93074 68847</a>.
           </p>
 
           <p>
@@ -249,6 +250,7 @@ export default function PrivacyPolicyPage() {
         </section>
 
       </div>
+      <section aria-label="Business contact" className="mt-10 border-t pt-6"><BusinessContact /></section>
     </div>
   )
 }

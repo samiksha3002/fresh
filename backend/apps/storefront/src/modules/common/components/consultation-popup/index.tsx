@@ -2,18 +2,6 @@
 
 import { useEffect, useState } from "react"
 
-const CONSULTATION_EMAIL = "support@koveatouch.com"
-
-const EMAIL_SUBJECT = "Kovea Touch — Product Consultation"
-
-const EMAIL_BODY = `Hi Kovea Touch,
-
-I would like some guidance regarding your products.
-
-My question is:
-
-Thank you.`
-
 export default function ConsultationPopup() {
   const [isOpen, setIsOpen] = useState(false)
   const [showButton, setShowButton] = useState(false)
@@ -26,12 +14,9 @@ export default function ConsultationPopup() {
     return () => clearTimeout(timer)
   }, [])
 
-  const openEmail = () => {
-    const mailtoUrl = `mailto:${CONSULTATION_EMAIL}?subject=${encodeURIComponent(
-      EMAIL_SUBJECT
-    )}&body=${encodeURIComponent(EMAIL_BODY)}`
-
-    window.location.href = mailtoUrl
+  const openConsultation = () => {
+    const country = window.location.pathname.split("/")[1]
+    window.location.assign(`/${["us", "gb", "au"].includes(country) ? country : "us"}/dermatologist-consultation`)
   }
 
   if (!showButton) return null
@@ -80,7 +65,7 @@ export default function ConsultationPopup() {
             {/* Email Button */}
             <button
               type="button"
-              onClick={openEmail}
+              onClick={openConsultation}
               className="mt-5 flex w-full items-center justify-center gap-2.5 rounded-full bg-[#2b2724] px-5 py-3.5 text-[13px] font-medium tracking-wide text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#765d49] hover:shadow-[0_8px_22px_rgba(43,39,36,0.18)]"
             >
               {/* Mail Icon */}
@@ -111,7 +96,7 @@ export default function ConsultationPopup() {
                 />
               </svg>
 
-              Email Our Team
+              Request Consultation
             </button>
           </div>
         </div>

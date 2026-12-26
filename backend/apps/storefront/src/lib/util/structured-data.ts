@@ -1,10 +1,16 @@
 import { CANONICAL_ORIGIN, buildCanonicalUrl } from "./canonical-url"
+import { businessContact } from "../business-contact"
 
 // Identity is established by the storefront name, canonical origin and public logo.
 export const organization = {
   "@type": "Organization", "@id": `${CANONICAL_ORIGIN}/#organization`,
   name: "Kovea Touch", url: CANONICAL_ORIGIN,
   logo: `${CANONICAL_ORIGIN}/brownlogo.png`,
+  email: businessContact.email,
+  telephone: businessContact.telephone,
+  sameAs: [businessContact.instagram, businessContact.facebook],
+  address: { "@type": "PostalAddress", streetAddress: "Madhavbhag Building, Opposite D-Mart, Shree Krishna Nagar", addressLocality: "Nagpur", addressRegion: "Maharashtra", postalCode: "440024", addressCountry: "IN" },
+  contactPoint: [{ "@type": "ContactPoint", contactType: "customer support", email: businessContact.email, telephone: businessContact.telephone, areaServed: ["US", "GB", "AU"], availableLanguage: ["English"] }],
 }
 
 export function articleAuthor(name: string) {

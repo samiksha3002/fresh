@@ -1,3 +1,4 @@
+import BusinessContact from "@modules/support/components/business-contact"
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -43,6 +44,7 @@ export default function ShippingPolicyPage() {
         </section>
 
       </div>
+      <section aria-label="Business contact" className="mt-10 border-t pt-6"><BusinessContact /></section>
     </div>
   )
 }

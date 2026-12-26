@@ -19,7 +19,7 @@ function load(name) {
       exports: m.exports,
       URL,
       Set,
-      require: (v) => load(v.replace("./", "")),
+      require: (v) => load(v.replace(/^\.\//, "")),
     }
   )
   return m.exports

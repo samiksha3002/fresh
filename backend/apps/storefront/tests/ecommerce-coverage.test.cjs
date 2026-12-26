@@ -203,8 +203,8 @@ test("privacy policy uses verified Kovea support details without inherited Shopi
     "utf8"
   )
   assert.ok(!/rsskincare|shopify|11111 Nexus|Stafford/i.test(source))
-  assert.ok(source.includes("support@koveatouch.com"))
-  assert.ok(source.includes("https://wa.me/918668782155"))
+  assert.ok(source.includes("koveatouchofficial@gmail.com"))
+  assert.ok(source.includes("https://wa.me/919307468847"))
   assert.ok(source.includes("only after you accept analytics"))
 })
 function component(file, f, actions = {}, globals = {}) {

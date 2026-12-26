@@ -18,9 +18,14 @@ function load(file, mocks = {}) {
   return module.exports
 }
 const canonical = load("lib/util/canonical-url.ts")
+const contact = load("lib/business-contact.ts")
+const ContactDetails = load("modules/support/components/business-contact/index.tsx", { "@lib/business-contact": contact })
 const alternates = load("lib/util/regional-alternates.ts", { "./canonical-url": canonical })
 function support(country, countries = ["us", "gb", "au"]) {
   return load("modules/support/templates/index.tsx", {
+    "@lib/business-contact": contact,
+    "@modules/support/components/business-contact": ContactDetails,
+    "@modules/support/components/enquiry-form": { default: () => React.createElement("div", { "data-testid": "enquiry-form" }) },
     "@lib/data/regional-indexing": { getRegionalCountries: async () => countries },
     "@lib/util/regional-alternates": alternates,
     "next/navigation": { notFound: () => { throw Error("NEXT_NOT_FOUND") } },
@@ -40,10 +45,10 @@ for (const country of ["us", "gb", "au"]) {
       const html = renderToStaticMarkup(React.createElement(api.default, { kind }))
       for (const route of ["contact", "faq", "track-order"]) assert.ok(html.includes(`href="/${country}/${route}"`))
       assert.ok(html.includes("<h1"))
-      assert.ok(!html.includes("<form"), "Support guidance must not pretend to submit or look up orders")
+      assert.ok(!html.includes("<form"), "Form delivery is covered by the business-contact tests")
       if (kind !== "faq") {
-        assert.ok(html.includes('href="mailto:support@koveatouch.com"'))
-        assert.ok(html.includes('href="https://wa.me/918668782155"'))
+        assert.ok(html.includes('href="mailto:koveatouchofficial@gmail.com"'))
+        assert.ok(html.includes('href="https://wa.me/919307468847"'))
       } else {
         assert.ok(html.includes(`href="/${country}/shipping-policy"`))
         assert.ok(html.includes(`href="/${country}/refund-policy"`))

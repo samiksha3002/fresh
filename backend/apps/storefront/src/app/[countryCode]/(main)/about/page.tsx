@@ -1,6 +1,8 @@
 
 "use client"
 
+import BusinessContact from "@modules/support/components/business-contact"
+
 import { useEffect, useRef, useState } from "react"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
@@ -311,6 +313,10 @@ export default function AboutPage() {
             </LocalizedClientLink>
           </div>
         </div>
+      </section>
+      <section aria-label="Business contact" className="content-container py-10">
+        <h2 className="mb-4 text-xl font-medium">Contact Kovea Touch</h2>
+        <BusinessContact />
       </section>
     </main>
   )
