@@ -1,3 +1,6 @@
+import BusinessContact from "@modules/support/components/business-contact"
+import { businessContact } from "@lib/business-contact"
+import EnquiryForm from "@modules/support/components/enquiry-form"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { getRegionalCountries } from "@lib/data/regional-indexing"
@@ -23,10 +26,12 @@ export async function supportMetadata(kind: SupportPageKind, countryCode: string
 
 function ContactDetails() {
   return (
-    <ul className="space-y-3">
-      <li>Email: <a className="underline" href="mailto:support@koveatouch.com">support@koveatouch.com</a></li>
-      <li>WhatsApp: <a className="underline" href="https://wa.me/918668782155" target="_blank" rel="noopener noreferrer">+91 86687 82155</a></li>
-    </ul>
+    <div className="space-y-2">
+      <BusinessContact />
+      <p className="text-sm">
+        <a className="underline" href={businessContact.whatsapp} target="_blank" rel="noopener noreferrer">Chat with us on WhatsApp</a>
+      </p>
+    </div>
   )
 }
 
@@ -39,6 +44,7 @@ export default function SupportPage({ kind }: { kind: SupportPageKind }) {
           <>
             <p>Need help with a product, delivery or an existing order? Contact the Kovea Touch team using the details below.</p>
             <ContactDetails />
+            <EnquiryForm />
             <p>For help with an order, include your order number so we can identify your purchase.</p>
           </>
         )}
@@ -59,6 +65,10 @@ export default function SupportPage({ kind }: { kind: SupportPageKind }) {
             <details className="border-b pb-4">
               <summary className="cursor-pointer font-medium">How can I ask about a return?</summary>
               <p className="mt-3">Read our <LocalizedClientLink className="underline" href="/refund-policy">Refund Policy</LocalizedClientLink>, then <LocalizedClientLink className="underline" href="/contact">contact us</LocalizedClientLink> with your order number and the items concerned.</p>
+            </details>
+            <details className="border-b pb-4">
+              <summary className="cursor-pointer font-medium">How do I contact Kovea Touch?</summary>
+              <div className="mt-3"><ContactDetails /></div>
             </details>
           </>
         )}

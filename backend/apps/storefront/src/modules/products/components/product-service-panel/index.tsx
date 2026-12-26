@@ -1,5 +1,6 @@
 "use client"
 
+import { businessContact } from "@lib/business-contact"
 import { useState, useTransition } from "react"
 import { updateRegion } from "@lib/data/cart"
 import Link from "next/link"
@@ -152,7 +153,7 @@ export default function ProductServicePanel({
               </Link>
               {card.icon === "support" && (
                 <a
-                  href="mailto:support@koveatouch.com"
+                  href={`mailto:${businessContact.email}`}
                   className="mt-2 block break-all text-xs text-[#6f513b] underline underline-offset-4"
                 >
                   Email support

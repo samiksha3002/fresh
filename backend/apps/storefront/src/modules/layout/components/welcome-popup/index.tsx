@@ -1,12 +1,16 @@
 
 "use client"
 
+import { businessContact } from "@lib/business-contact"
 import { useEffect, useState } from "react"
+
+const DELIVERY_ERROR = `Delivery could not be confirmed. Please email ${businessContact.email}.`
 
 export default function WelcomePopup() {
   const [isOpen, setIsOpen] = useState(false)
   const [email, setEmail] = useState("")
   const [submitted, setSubmitted] = useState(false)
+  const [deliveryError, setDeliveryError] = useState("")
 
   useEffect(() => {
     try {
@@ -32,11 +36,15 @@ export default function WelcomePopup() {
     }
   }
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
 
-    // UI only: connect a newsletter API before collecting real subscriptions.
-    setSubmitted(true)
+    setDeliveryError("")
+    try {
+      const response = await fetch("/api/business-enquiries", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: "Welcome offer request", email, message: "Please contact me about the advertised welcome offer and subscription terms.", kind: "newsletter" }) })
+      if (response.ok) setSubmitted(true)
+      else setDeliveryError(DELIVERY_ERROR)
+    } catch { setDeliveryError(DELIVERY_ERROR) }
   }
 
   if (!isOpen) return null
@@ -92,7 +100,7 @@ export default function WelcomePopup() {
                 Thank you for your interest!
               </p>
               <p className="mt-2 text-xs text-[var(--kt-secondary,#766c63)]">
-                Newsletter signup will be available once connected.
+                Our team has received your request and will contact you by email.
               </p>
               <button
                 type="button"
@@ -103,7 +111,7 @@ export default function WelcomePopup() {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit}>
+            <form method="post" onSubmit={handleSubmit}>
               <label htmlFor="kt-welcome-email" className="sr-only">
                 Email address
               </label>
@@ -123,8 +131,9 @@ export default function WelcomePopup() {
                 type="submit"
                 className="mt-3 w-full bg-[var(--kt-primary,#2b2724)] px-4 py-3.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-white transition-colors hover:bg-[var(--kt-accent,#96745c)]"
               >
-                Unlock My Welcome Offer
+                Request My Welcome Offer
               </button>
+              <p role="status" className="mt-2 text-center text-xs">{deliveryError}</p>
 
               <p className="mt-4 text-center text-[10px] leading-5 text-[var(--kt-secondary,#766c63)]">
                 By signing up, you agree to receive Kovea Touch updates.

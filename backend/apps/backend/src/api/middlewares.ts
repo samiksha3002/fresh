@@ -1,4 +1,5 @@
 import { defineMiddlewares } from "@medusajs/framework/http"
+import { businessEnquiryLimit } from "./business-enquiry-limit"
 import type {
   MedusaRequest,
   MedusaResponse,
@@ -26,6 +27,12 @@ async function requestTimingLogger(
 
 export default defineMiddlewares({
   routes: [
+    {
+      matcher: "/store/business-enquiries",
+      method: "POST",
+      bodyParser: { sizeLimit: "16kb" },
+      middlewares: [businessEnquiryLimit],
+    },
     {
       matcher: "/store/product-reviews",
       method: "POST",

@@ -1,3 +1,4 @@
+import BusinessContact from "@modules/support/components/business-contact"
 import { Metadata } from "next"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
@@ -281,11 +282,12 @@ export default function TermsOfServicePage() {
         <section className="space-y-4">
           <h2 className="text-lg font-semibold text-gray-900">SECTION 20 - CONTACT INFORMATION</h2>
           <p>
-            Questions about the Terms of Service should be sent to us at <a href="mailto:info@rsskincare.com" className="text-black underline">info@rsskincare.com</a>.
+            Questions about the Terms of Service should be sent to us at <a href="mailto:koveatouchofficial@gmail.com" className="text-black underline">koveatouchofficial@gmail.com</a>.
           </p>
         </section>
 
       </div>
+      <section aria-label="Business contact" className="mt-10 border-t pt-6"><BusinessContact /></section>
     </div>
   )
 }

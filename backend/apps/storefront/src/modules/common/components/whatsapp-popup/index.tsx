@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 
-const WHATSAPP_NUMBER = "918668782155"
+import { businessContact } from "@lib/business-contact"
 
 const MESSAGE = "Hi Kovea Touch, I need help choosing a product."
 
@@ -19,7 +19,7 @@ export default function WhatsAppPopup() {
   }, [])
 
   const openWhatsApp = () => {
-    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    const url = `${businessContact.whatsapp}?text=${encodeURIComponent(
       MESSAGE
     )}`
 

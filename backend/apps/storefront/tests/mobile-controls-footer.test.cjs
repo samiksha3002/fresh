@@ -73,7 +73,7 @@ test("support controls use mobile document flow and retain desktop offsets", () 
 })
 for (const [country, label] of [["us", "USD $"], ["gb", "GBP £"], ["au", "AUD A$"]]) {
   test(`${country}: layout passes route country to footer; badge is ${label}`, async () => {
-    const Footer = load("modules/layout/templates/footer/index.tsx")
+    const Footer = load("modules/layout/templates/footer/index.tsx", { "@lib/business-contact": { businessContact: {} } })
     const tree = await Footer({ countryCode: country })
     const badge = nodes(tree).find(node => node.props?.["data-testid"] === "footer-currency")
     assert.equal(badge.props.children, label)

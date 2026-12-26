@@ -119,6 +119,44 @@ const redisModules = useRedis
   : []
 
 // ---------------------------------------------------------
+// Email delivery
+//
+// Registered only when both variables are set. SENDGRID_FROM
+// must be a sender verified in SendGrid. The local provider
+// keeps the default admin "feed" channel working.
+// ---------------------------------------------------------
+
+const emailModules =
+  process.env.SENDGRID_API_KEY && process.env.SENDGRID_FROM
+    ? [
+        {
+          resolve: "@medusajs/medusa/notification",
+          options: {
+            providers: [
+              {
+                resolve: "@medusajs/medusa/notification-local",
+                id: "local",
+                options: {
+                  name: "Local Notification Provider",
+                  channels: ["feed"],
+                },
+              },
+              {
+                resolve: "@medusajs/medusa/notification-sendgrid",
+                id: "sendgrid",
+                options: {
+                  channels: ["email"],
+                  api_key: process.env.SENDGRID_API_KEY,
+                  from: process.env.SENDGRID_FROM,
+                },
+              },
+            ],
+          },
+        },
+      ]
+    : []
+
+// ---------------------------------------------------------
 // Medusa configuration
 // ---------------------------------------------------------
 
@@ -174,6 +212,7 @@ module.exports = defineConfig({
     // -----------------------------------------------------
 
     ...redisModules,
+    ...emailModules,
 
     // -----------------------------------------------------
     // S3 File Storage

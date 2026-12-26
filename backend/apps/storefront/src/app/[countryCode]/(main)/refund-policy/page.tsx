@@ -1,3 +1,5 @@
+import BusinessContact from "@modules/support/components/business-contact"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { Metadata } from "next"
 
 export const metadata: Metadata = {
@@ -22,9 +24,10 @@ export default function RefundPolicyPage() {
         </p>
         
         <p>
-          If you need to return an item, please contact us with your order number and details about the product you would like to return. We will respond quickly with instructions on how to return items from your order.
+          If you need to return an item, please <LocalizedClientLink href="/contact" className="text-black underline">contact us</LocalizedClientLink> with your order number and details about the product you would like to return. We will respond quickly with instructions on how to return items from your order.
         </p>
       </div>
+      <section aria-label="Business contact" className="mt-10 border-t pt-6"><BusinessContact /></section>
     </div>
   )
 }
