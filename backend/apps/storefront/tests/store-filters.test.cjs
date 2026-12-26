@@ -309,7 +309,7 @@ test("filtered routes retain regional canonicals, reciprocal alternates, noindex
           searchParams: query,
         })
       )
-      assert.equal(Object.keys(meta.alternates.languages).length, 3)
+      assert.equal(Object.keys(meta.alternates.languages).length, 4)
       const element = await route.default(props)
       assert.ok(element.props.label && element.props.label !== "All products")
     }

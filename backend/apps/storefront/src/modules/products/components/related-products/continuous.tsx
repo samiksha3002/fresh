@@ -5,8 +5,8 @@ import { loadRelatedProducts, RelatedCursor } from "./actions"
 import { HttpTypes } from "@medusajs/types"
 import ProductPreview from "../product-preview"
 
-export default function ContinuousRelatedProducts({ productId, countryCode, region }: { productId: string; countryCode: string; region: HttpTypes.StoreRegion }) {
-  const [items, setItems] = useState<Awaited<ReturnType<typeof loadRelatedProducts>>["items"]>([])
+export default function ContinuousRelatedProducts({ productId, countryCode, region, initialItems = [] }: { productId: string; countryCode: string; region: HttpTypes.StoreRegion; initialItems?: HttpTypes.StoreProduct[] }) {
+  const [items, setItems] = useState<Awaited<ReturnType<typeof loadRelatedProducts>>["items"]>(initialItems)
   const [cursor, setCursor] = useState<RelatedCursor | null>({ phase: "category", page: 1 })
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(false)

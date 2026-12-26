@@ -37,8 +37,8 @@ const heroSlides: HeroSlide[] = [
     title: ["Reset.", "Soothe. ", "Protect."],
     description:
       "Dermatologist-approved organic formulas crafted to fortify stressed barriers and bring effortless clarity back to sensitive skin.",
-    buttonText: "EXPLORE SERUMS",
-    buttonLink: "/store?category=serums-retinoids",
+    buttonText: "SHOP SKINCARE",
+    buttonLink: "/store",
     before: "/Hero Final 4.jpg",
     after: "/Hero final 3.png",
    

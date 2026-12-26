@@ -49,9 +49,12 @@ test("unsupported prefixes and visitor locations fall back to US, preserving pat
   const g = gate(() => { throw Error("redirects must not call API") })
   for (const prefix of ["in", "de", "dk", "es", "zz"]) {
     const r = await g.get(`/${prefix}/products/cleanser?v_id=blue&utm_source=test`)
-    assert.equal(r.status, 307)
+    assert.equal(r.status, 308)
     assert.equal(new URL(r.headers.get("location")).pathname, "/us/products/cleanser")
     assert.equal(new URL(r.headers.get("location")).search, "?v_id=blue&utm_source=test")
+  }
+  for (const path of ["/", "/store", "/products/cleanser"]) for (const visitor of ["US", "GB", "AU", "IN", ""]) {
+    assert.equal((await g.get(path, { "x-vercel-ip-country": visitor })).status, 307)
   }
   for (const visitor of ["IN", "DE", ""]) {
     const r = await g.get("/products/cleanser", { "x-vercel-ip-country": visitor })

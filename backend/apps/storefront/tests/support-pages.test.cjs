@@ -35,7 +35,7 @@ for (const country of ["us", "gb", "au"]) {
       const metadata = await api.supportMetadata(kind, country)
       assert.equal(metadata.alternates.canonical, `https://www.koveatouch.com/${country}/${kind}`)
       assert.equal(metadata.robots, undefined)
-      assert.equal(Object.keys(metadata.alternates.languages).length, 3)
+      assert.equal(Object.keys(metadata.alternates.languages).length, 4)
       descriptions.add(metadata.description)
       const html = renderToStaticMarkup(React.createElement(api.default, { kind }))
       for (const route of ["contact", "faq", "track-order"]) assert.ok(html.includes(`href="/${country}/${route}"`))
@@ -76,16 +76,19 @@ test("unprefixed support navigation gets the requested region; existing regional
   }
 })
 
-test("legacy COSRX redirects are permanent, regional and query-preserving before any catalog read", async () => {
+test("replaced product redirects are permanent, regional and query-preserving before any catalog read", async () => {
   const { middleware } = load("middleware.ts", {
     "next/server": { NextResponse: { redirect: (url, status) => ({ status, location: String(url) }) } },
   })
-  for (const country of ["us", "gb", "au"]) {
-    const input = new URL(`https://www.koveatouch.com/${country}/products/cosrx-salicylic-acid-daily-gentle-cleanser?v_id=variant&utm_source=bing&tag=one&tag=two`)
+  for (const [from, to] of [
+    ["cosrx-salicylic-acid-daily-gentle-cleanser", "salicylic-acid-cleanser-cosrx"],
+    ["panoxyl-4-benzoyl-peroxide-acne-creamy-wash-gentle-ph-balanced", "panoxyl-acne-creamy-wash-6-oz-30316022706"],
+  ]) for (const country of ["us", "gb", "au"]) {
+    const input = new URL(`https://www.koveatouch.com/${country}/products/${from}?v_id=variant&utm_source=bing&tag=one&tag=two`)
     const result = await middleware({ nextUrl: { pathname: input.pathname, clone: () => new URL(input) } })
     assert.equal(result.status, 308)
     const destination = new URL(result.location)
-    assert.equal(destination.pathname, `/${country}/products/salicylic-acid-cleanser-cosrx`)
+    assert.equal(destination.pathname, `/${country}/products/${to}`)
     assert.equal(destination.search, input.search)
   }
 })

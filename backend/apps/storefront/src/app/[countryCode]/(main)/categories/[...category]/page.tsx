@@ -1,3 +1,4 @@
+import { buildCountries, handleProblem, readForBuild } from "@lib/data/build-catalog"
 import { regionalAlternates } from "@lib/util/regional-alternates"
 import { getCategoryCountries } from "@lib/data/regional-indexing"
 import { getCatalogPage } from "@lib/data/catalog-page"
@@ -9,8 +10,6 @@ import { notFound } from "next/navigation"
 import { CanonicalSearchParams } from "@lib/util/canonical-url"
 
 import { getCategoryByHandle, listCategories } from "@lib/data/categories"
-import { listRegions } from "@lib/data/regions"
-import { StoreRegion } from "@medusajs/types"
 import CategoryTemplate from "@modules/categories/templates"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 
@@ -28,43 +27,14 @@ const categoryDescriptions: Record<string, string> = {
 }
 
 export async function generateStaticParams() {
-  try {
-    const product_categories = await listCategories()
+  const [countries, categories] = await Promise.all([
+    buildCountries(),
+    readForBuild("category", () => listCategories(), (rows) => handleProblem(rows)),
+  ])
 
-    if (!product_categories) {
-      return []
-    }
-
-    const countryCodes = await listRegions().then((regions: StoreRegion[]) =>
-      regions?.map((r) => r.countries?.map((c) => c.iso_2)).flat()
-    )
-
-    const categoryHandles = product_categories.map(
-      (category: any) => category.handle
-    )
-
-    const staticParams = countryCodes
-      ?.map((countryCode: string | undefined) =>
-        categoryHandles.map((handle: any) => ({
-          countryCode,
-          category: handle.split("/"),
-        }))
-      )
-      .flat()
-
-    return staticParams ?? []
-  } catch (error) {
-    // The Medusa backend wasn't reachable at build time (wrong/missing
-    // NEXT_PUBLIC_MEDUSA_BACKEND_URL, or the server was down/still deploying).
-    // Skip static generation for this route instead of failing the whole
-    // build — every category page will simply be rendered on-demand
-    // at request time (dynamicParams defaults to true).
-    console.warn(
-      "generateStaticParams (categories) skipped — could not reach Medusa backend at build time:",
-      error
-    )
-    return []
-  }
+  return countries.flatMap((countryCode) =>
+    categories.map(({ handle }) => ({ countryCode, category: handle.split("/") }))
+  )
 }
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
@@ -73,19 +43,22 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const productCategory = await getCategoryByHandle(params.category)
   if (!productCategory) notFound()
 
-  const [countries] = await Promise.all([
+  const [countries, listing] = await Promise.all([
     getCategoryCountries(productCategory.handle),
     getCatalogPage(params.countryCode, searchParams.page, searchParams.sortBy, productCategory.id),
   ])
   if (!countries.includes(params.countryCode)) notFound()
 
-  const title = productCategory.name + " | Kovea Touch"
+  const title = `${productCategory.name}${listing.page > 1 ? ` – Page ${listing.page}` : ""} | Kovea Touch`
 
-  const description = categoryDescriptions[productCategory.handle] ?? productCategory.description ?? `${title} category.`
+  const description = categoryDescriptions[productCategory.handle] ?? productCategory.description ?? `${productCategory.name} | Kovea Touch category.`
 
   return {
     title,
     description,
+    // Uses the same live count as the visible listing. A failed read throws
+    // instead of reaching here, so an outage is never treated as empty.
+    ...(listing.count === 0 ? { robots: { index: false, follow: true } } : {}),
     alternates: regionalAlternates({
         countryCode: params.countryCode,
         segments: ["categories", ...productCategory.handle.split("/")],
