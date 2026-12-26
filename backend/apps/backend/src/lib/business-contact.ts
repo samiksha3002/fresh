@@ -11,13 +11,16 @@ const escapeHtml = (value: string) =>
 export const businessNotification = (
   template: string,
   subject: string,
-  rows: Row[]
+  rows: Row[],
+  replyTo?: string
 ) => {
   const filled = rows.filter(([, value]) => value !== undefined && value !== null && value !== "")
   return {
     to: BUSINESS_EMAIL,
     channel: "email",
     template,
+    // Lets the team answer the customer directly from the inbox.
+    provider_data: replyTo ? { reply_to: replyTo } : undefined,
     content: {
       subject,
       text: filled.map(([label, value]) => `${label}: ${value}`).join("\n"),

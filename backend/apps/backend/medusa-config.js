@@ -121,13 +121,23 @@ const redisModules = useRedis
 // ---------------------------------------------------------
 // Email delivery
 //
-// Registered only when both variables are set. SENDGRID_FROM
-// must be a sender verified in SendGrid. The local provider
-// keeps the default admin "feed" channel working.
+// Sends through the existing mailbox on koveatouch.com, and is
+// registered only when its credentials are set. The local
+// provider keeps the default admin "feed" channel working.
+// The path is resolved like the testimonials module above.
 // ---------------------------------------------------------
 
+const compiledSmtpModule = path.resolve(
+  process.cwd(),
+  ".medusa/server/src/modules/smtp-notification"
+)
+
+const smtpModulePath = fs.existsSync(compiledSmtpModule)
+  ? compiledSmtpModule
+  : path.resolve(process.cwd(), "src/modules/smtp-notification")
+
 const emailModules =
-  process.env.SENDGRID_API_KEY && process.env.SENDGRID_FROM
+  process.env.SMTP_USER && process.env.SMTP_PASSWORD
     ? [
         {
           resolve: "@medusajs/medusa/notification",
@@ -142,12 +152,15 @@ const emailModules =
                 },
               },
               {
-                resolve: "@medusajs/medusa/notification-sendgrid",
-                id: "sendgrid",
+                resolve: smtpModulePath,
+                id: "smtp",
                 options: {
                   channels: ["email"],
-                  api_key: process.env.SENDGRID_API_KEY,
-                  from: process.env.SENDGRID_FROM,
+                  host: process.env.SMTP_HOST || "smtp.hostinger.com",
+                  port: Number(process.env.SMTP_PORT || 465),
+                  user: process.env.SMTP_USER,
+                  password: process.env.SMTP_PASSWORD,
+                  from: `Kovea Touch <${process.env.SMTP_USER}>`,
                 },
               },
             ],

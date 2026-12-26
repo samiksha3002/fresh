@@ -34,7 +34,7 @@ const sendBusinessEnquiry = createStep("send-business-enquiry", async (input: Bu
       ["Concern", input.concern],
       ["Preferred time", input.preferredTime],
       ["Message", input.message],
-    ])
+    ], input.email)
   )
   return new StepResponse({ delivered: true })
 })

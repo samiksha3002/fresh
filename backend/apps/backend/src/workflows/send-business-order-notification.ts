@@ -20,7 +20,7 @@ const sendBusinessOrderNotification = createStep("send-business-order-notificati
       ["Customer email", order.email],
       ["Items", (order.items ?? []).map((item) => `${item?.quantity} x ${item?.title}`).join("\n")],
       ["Total", `${Number(order.total).toFixed(2)} ${order.currency_code.toUpperCase()}`],
-    ]),
+    ], order.email ?? undefined),
     idempotency_key: `business-order:${order.id}`,
   })
   return new StepResponse({ delivered: true })

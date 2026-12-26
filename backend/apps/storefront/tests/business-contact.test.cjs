@@ -92,6 +92,7 @@ test("business notifications use the fixed inbox and a failed order email never 
   await steps["send-business-order-notification"]({ id: "order_fixture" }, { container })
   for (const message of sent) { assert.equal(message.to, helpers.BUSINESS_EMAIL); assert.equal(message.from, undefined) }
   assert.equal(sent[0].content.subject, "New return or refund request")
+  assert.equal(sent[0].provider_data.reply_to, "customer@example.test")
   assert.equal(sent[1].idempotency_key, "business-order:order_fixture")
   assert(sent[1].content.text.includes("2 x Serum")); assert(sent[1].content.text.includes("12.50 GBP"))
   const subscriber = load(path.join(backend, "subscribers/business-order-notification.ts"), { "@medusajs/framework/utils": utils, "../workflows/send-business-order-notification": { sendBusinessOrderNotificationWorkflow: () => ({ run: async () => { throw Error("SECRET_PROVIDER_ERROR") } }) } })
