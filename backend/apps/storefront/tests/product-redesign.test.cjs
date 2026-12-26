@@ -7,7 +7,7 @@ const ts = require('typescript')
 const root = path.resolve(__dirname, '../src')
 function harness(file, mocks = {}, globals = {}) {
   let cursor = 0
-  const state = [], refs = []
+  const state = [], refs = [], effects = []
   const react = {
     useState(initial) {
       const index = cursor++
@@ -15,7 +15,7 @@ function harness(file, mocks = {}, globals = {}) {
       return [state[index], value => { state[index] = typeof value === 'function' ? value(state[index]) : value }]
     },
     useRef(value) { const index = cursor++; return refs[index] ||= { current: value } },
-    useMemo: fn => fn(), useCallback: fn => fn, useEffect() {},
+    useMemo: fn => fn(), useCallback: fn => fn, useEffect(fn) { effects.push(fn) },
   }
   const module = { exports: {} }
   const jsx = (type, props) => ({ type, props })
@@ -29,7 +29,7 @@ function harness(file, mocks = {}, globals = {}) {
     if (name === 'lodash') return { isEqual: (a, b) => JSON.stringify(a) === JSON.stringify(b) }
     return { __esModule: true, default: name }
   } })
-  return { render(props) { cursor = 0; return module.exports.default(props) }, refs }
+  return { render(props) { cursor = 0; effects.length = 0; return module.exports.default(props) }, refs, runEffects() { effects.forEach(fn => fn()) } }
 }
 function nodes(value) {
   if (!value || typeof value !== 'object') return []
@@ -82,6 +82,33 @@ for (const countryCode of ['us', 'gb', 'au']) {
     assert.equal(writes, 0)
   })
 }
+test('only a real variant choice changes the product URL', () => {
+  const visit = (values, query = '') => {
+    const replaced = []
+    const variants = values.map((value, i) => ({ id: `variant_${i}`, options: [{ option_id: 'size', value }], calculated_price: { calculated_amount: 10 } }))
+    const h = harness('modules/products/components/product-actions/index.tsx', {
+      'next/navigation': { useParams: () => ({ countryCode: 'us' }), usePathname: () => '/us/products/fixture', useSearchParams: () => new URLSearchParams(query), useRouter: () => ({ replace: url => replaced.push(url) }) },
+      '@lib/hooks/use-in-view': { useIntersection: () => true },
+      '@lib/data/cart': { addToCart() {} },
+      '@lib/util/ecommerce': { productViewData: () => ({}) },
+    })
+    const props = { product: { id: 'prod_fixture', variants, options: [{ id: 'size', title: 'Size' }] } }
+    const tree = h.render(props)
+    h.runEffects()
+    return { replaced, h, props, tree }
+  }
+  // A single variant is preselected, so the page must not navigate again.
+  const single = visit(['One Size'])
+  assert.deepEqual(single.replaced, [])
+  assert.equal(find(single.tree, 'data-testid', 'add-product-button').props.disabled, false)
+
+  const multi = visit(['Small', 'Large'])
+  assert.deepEqual(multi.replaced, [])
+  nodes(multi.tree).find(node => node.props?.updateOption).props.updateOption('size', 'Large')
+  multi.h.render(multi.props)
+  multi.h.runEffects()
+  assert.deepEqual(multi.replaced, ['/us/products/fixture?v_id=variant_1'])
+})
 test('multi-image gallery switches images and persists/removes wishlist without catalog writes', () => {
   const store = new Map()
   const h = harness('modules/products/components/product-gallery/index.tsx', {}, {

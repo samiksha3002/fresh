@@ -1,9 +1,11 @@
 import { HttpTypes } from "@medusajs/types"
+import { Suspense } from "react"
 import Link from "next/link"
 import ProductActions from "@modules/products/components/product-actions"
 import ProductTabs from "@modules/products/components/product-tabs"
 import ProductReviews from "@modules/products/components/product-reviews/ProductReviews"
-import ContinuousRelatedProducts from "@modules/products/components/related-products/continuous"
+import RelatedProductsSection from "@modules/products/components/related-products/section"
+import { getInitialRelatedProducts } from "@modules/products/components/related-products/initial"
 import ProductGallery from "@modules/products/components/product-gallery"
 import ProductServicePanel from "@modules/products/components/product-service-panel"
 import { verifiedBrand } from "@lib/util/catalog-discovery"
@@ -33,6 +35,9 @@ export default async function ProductTemplate({
     ? [{ url: product.thumbnail }]
     : []
   const brand = verifiedBrand(product)
+  // Start alongside the reads below, but stream the result: the product itself
+  // never waits for related products.
+  const relatedProducts = getInitialRelatedProducts(product, countryCode)
   const [reviewData, providers] = await Promise.all([
     getProductReviews(product.id),
     listCartPaymentMethods(region.id),
@@ -166,12 +171,17 @@ export default async function ProductTemplate({
           initialData={reviewData}
         />
       </div>
-      <ContinuousRelatedProducts
+      <Suspense
         key={`${countryCode}:${product.id}`}
-        productId={product.id}
-        countryCode={countryCode}
-        region={region}
-      />
+        fallback={<div className="min-h-[600px]" aria-busy="true" />}
+      >
+        <RelatedProductsSection
+          productId={product.id}
+          countryCode={countryCode}
+          region={region}
+          products={relatedProducts}
+        />
+      </Suspense>
     </div>
   )
 }

@@ -90,9 +90,14 @@ export default function ProductActions({
     }))
   }, [])
 
+  const hasVariantChoice = (product.variants?.length ?? 0) > 1
+
   // Keep the selected variant in the URL without navigating when unchanged.
+  // A single variant is not a choice: replacing the URL would render the page
+  // again on every visit, and leaving during that render could stop the next
+  // visit to the same product from opening.
   useEffect(() => {
-    if (compact) return
+    if (compact || !hasVariantChoice) return
     const currentVariantId = searchParams.get("v_id")
     const nextVariantId = isValidVariant ? selectedVariant?.id : null
 
@@ -117,6 +122,7 @@ export default function ProductActions({
     router,
     searchParams,
     compact,
+    hasVariantChoice,
   ])
 
   const inStock = useMemo(() => {

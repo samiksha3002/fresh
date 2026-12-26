@@ -19,11 +19,13 @@ const trackingParameters = new Set([
   "mc_eid",
   "_ga",
   "_gl",
+  "srsltid",
 ])
 
 // Segments are decoded Next.js route parameters. Keep query values that may
-// affect content (including pagination, sorting and filters); never strip them
-// merely because the current page does not implement a particular filter.
+// affect content (including later pages and filters); never strip them merely
+// because the current page does not implement a particular filter. Sorting only
+// reorders the same products, and page 1 is the same as no page.
 export function buildCanonicalUrl({
   countryCode,
   segments = [],
@@ -57,7 +59,7 @@ export function buildCanonicalUrl({
       )
         return
       const value = searchParams[key]
-      if (value === undefined) return
+      if (value === undefined || key === "sortBy" || (key === "page" && value === "1")) return
       for (const entry of Array.isArray(value) ? value : [value])
         url.searchParams.append(key, entry)
     })

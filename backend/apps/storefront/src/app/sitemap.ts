@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next"
 import { allPublishedBlogPosts } from "@lib/data/blog"
-import { getRegionalMarkets, listIndexableCategories, listIndexableProducts } from "@lib/data/regional-indexing"
+import { getRegionalMarkets, hasCategoryProducts, listIndexableCategories, listIndexableProducts } from "@lib/data/regional-indexing"
 import { regionalAlternates } from "@lib/util/regional-alternates"
 
 export const dynamic = "force-dynamic"
@@ -28,12 +28,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "shipping-policy", "terms-of-service",
   ]) add([route], countries)
   for (const post of posts) add(["blog", post.slug], countries, post.updated_at)
-  for (const category of categories) add(["categories", ...category.handle.split("/")], countries)
   const products = new Map<string, string[]>()
+  const stocked = new Map<string, string[]>()
   for (const regionId of Array.from(new Set(markets.values()))) {
     const regionCountries = Array.from(markets).filter(([, id]) => id === regionId).map(([country]) => country)
-    for (const product of await listIndexableProducts(regionId)) products.set(product.handle, [...(products.get(product.handle) || []), ...regionCountries])
+    // A failed read throws, so an outage never publishes a sitemap without categories.
+    const regional = await listIndexableProducts(regionId)
+    for (const { handle } of categories) if (hasCategoryProducts(regional, handle)) stocked.set(handle, [...(stocked.get(handle) || []), ...regionCountries])
+    for (const product of regional) products.set(product.handle, [...(products.get(product.handle) || []), ...regionCountries])
   }
+  // Categories without products are noindex and rejoin once products are assigned.
+  for (const [handle, equivalents] of Array.from(stocked)) add(["categories", ...handle.split("/")], equivalents)
   for (const [handle, equivalents] of Array.from(products)) add(["products", handle], equivalents)
   return Array.from(entries.values()).sort((a, b) => a.url.localeCompare(b.url))
 }

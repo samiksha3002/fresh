@@ -138,7 +138,7 @@ export default async function Footer({ countryCode }: { countryCode: string }) {
               </li>
               <li>
                 <LocalizedClientLink
-                  href="/store?concern=aging"
+                  href="/categories/aging"
                   className={footerLinkClass}
                 >
                   Aging
@@ -154,7 +154,7 @@ export default async function Footer({ countryCode }: { countryCode: string }) {
               </li>
               <li>
                 <LocalizedClientLink
-                  href="/store?concern=acne-texture"
+                  href="/categories/acne"
                   className={footerLinkClass}
                 >
                   Acne &amp; Texture

@@ -1,3 +1,4 @@
+import { buildCountries, handleProblem, readForBuild } from "@lib/data/build-catalog"
 import { breadcrumbs } from "@lib/util/structured-data"
 import { regionalAlternates } from "@lib/util/regional-alternates"
 import { getProductSeo } from "@lib/util/product-seo"
@@ -8,7 +9,7 @@ import { Metadata } from "next"
 import { CanonicalSearchParams } from "@lib/util/canonical-url"
 import { notFound } from "next/navigation"
 import { listProducts } from "@lib/data/products"
-import { getRegion, listRegions } from "@lib/data/regions"
+import { getRegion } from "@lib/data/regions"
 import ProductTemplate from "@modules/products/templates"
 import { HttpTypes } from "@medusajs/types"
 import { cache } from "react"
@@ -31,45 +32,25 @@ type Props = {
  * Pre-generate static paths for popular products
  */
 export async function generateStaticParams() {
-  try {
-    const countryCodes = await listRegions().then((regions) =>
-      regions?.map((r) => r.countries?.map((c) => c.iso_2)).flat()
-    )
+  const countries = await buildCountries()
 
-    if (!countryCodes) return []
-
-    // Parallelize product fetches for speed
-    const countryProducts = await Promise.all(
-      countryCodes.map(async (country) => {
-        const { response } = await listProducts({
-          countryCode: country,
-          queryParams: { limit: 100, fields: "handle" },
-        })
-
-        return {
-          country,
-          products: response.products,
-        }
-      })
-    )
-
-    return countryProducts
-      .flatMap((countryData) =>
-        countryData.products.map((product) => ({
-          countryCode: countryData.country,
-          handle: product.handle,
-        }))
+  // Parallelize product fetches for speed
+  const params = await Promise.all(
+    countries.map(async (countryCode) => {
+      const { response } = await readForBuild(
+        `product (${countryCode})`,
+        () => listProducts({ countryCode, queryParams: { limit: 100, fields: "handle" } }),
+        ({ response: { products, count } }) =>
+          handleProblem(products) ||
+          (products.length < Math.min(count, 100)
+            ? `${products.length} of ${Math.min(count, 100)} products`
+            : undefined)
       )
-      .filter((param) => param.handle)
-  } catch (error) {
-    console.error(
-      `Failed to generate static paths for product pages: ${
-        error instanceof Error ? error.message : "Unknown error"
-      }.`
-    )
+      return response.products.map(({ handle }) => ({ countryCode, handle }))
+    })
+  )
 
-    return []
-  }
+  return params.flat()
 }
 
 /**
@@ -135,7 +116,7 @@ export async function generateMetadata(
     equivalentProductVariants: true,
   }, countries)
   const canonical = alternates.canonical
-  const seo = getProductSeo(handle, params.countryCode, product.title)
+  const seo = getProductSeo(handle, params.countryCode, product.title, product.description)
   return {
     title: seo.title,
     description: seo.description,

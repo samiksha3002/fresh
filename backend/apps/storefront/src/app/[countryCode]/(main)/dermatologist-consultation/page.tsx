@@ -1,5 +1,14 @@
 import EnquiryForm from "@modules/support/components/enquiry-form"
 import BusinessContact from "@modules/support/components/business-contact"
+import type { Metadata } from "next"
+
+// Keep out of search until the consultation service is verified. When it is,
+// replace robots with regional alternates and add the route to the sitemap.
+export const metadata: Metadata = {
+  title: "Dermatologist Consultation | Kovea Touch",
+  description: "Share your skincare question with Kovea Touch for personalised guidance.",
+  robots: { index: false, follow: true },
+}
 
 export default function DermatologistConsultationPage() {
   return (
