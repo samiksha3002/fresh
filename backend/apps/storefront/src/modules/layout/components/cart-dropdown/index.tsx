@@ -20,13 +20,17 @@ import { Fragment, useEffect, useRef, useState } from "react"
 
 const CartDropdown = ({
   cart: cartState,
+  initialItems,
+  openOnLoad = false,
 }: {
   cart?: HttpTypes.StoreCart | null
+  initialItems?: number
+  openOnLoad?: boolean
 }) => {
   const [activeTimer, setActiveTimer] = useState<ReturnType<typeof setTimeout> | undefined>(
     undefined
   )
-  const [cartDropdownOpen, setCartDropdownOpen] = useState(false)
+  const [cartDropdownOpen, setCartDropdownOpen] = useState(openOnLoad)
 
   const open = () => setCartDropdownOpen(true)
   const close = () => setCartDropdownOpen(false)
@@ -37,7 +41,7 @@ const CartDropdown = ({
     }, 0) || 0
 
   const subtotal = cartState?.subtotal ?? 0
-  const itemRef = useRef<number>(totalItems || 0)
+  const itemRef = useRef<number>(initialItems ?? totalItems)
 
   const timedOpen = () => {
     open()

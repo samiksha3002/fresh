@@ -3,7 +3,7 @@
 import { Popover, PopoverPanel, Portal, Transition } from "@headlessui/react"
 import { ArrowRightMini, XMark } from "@medusajs/icons"
 import { Text, clx, useToggleState } from "@medusajs/ui"
-import { Fragment } from "react"
+import { Fragment, useEffect, useRef } from "react"
 
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import CountrySelect from "../country-select"
@@ -25,9 +25,17 @@ type SideMenuProps = {
   regions: HttpTypes.StoreRegion[] | null
   locales?: Locale[] | null
   currentLocale?: string | null
+  openOnLoad?: boolean
 }
 
-const SideMenu = ({ regions, locales, currentLocale = null }: SideMenuProps) => {
+const SideMenu = ({ regions, locales, currentLocale = null, openOnLoad = false }: SideMenuProps) => {
+  const menuButton = useRef<HTMLButtonElement>(null)
+
+  // The visitor tapped "Menu" before this code had arrived.
+  useEffect(() => {
+    if (openOnLoad) menuButton.current?.click()
+  }, [openOnLoad])
+
   const countryToggleState = useToggleState()
   const languageToggleState = useToggleState()
 
@@ -39,6 +47,7 @@ const SideMenu = ({ regions, locales, currentLocale = null }: SideMenuProps) => 
             <>
               <div className="relative flex h-full">
                 <Popover.Button
+                  ref={menuButton}
                   data-testid="nav-menu-button"
                   className="relative h-full flex items-center transition-all ease-out duration-200 focus:outline-none hover:text-ui-fg-base"
                 >

@@ -30,7 +30,7 @@ test("floating controls track actual cart-bar height, resizing and transition un
   let resize, observed, disconnected = false
   const Mobile = load("modules/products/components/product-actions/mobile-actions.tsx", {
     react: { useMemo: fn => fn(), useCallback: fn => fn, useRef: () => ({ current: null }) },
-    "@headlessui/react": { Dialog: { Panel: "panel" }, Transition: { Child: "transition-child" } },
+    "next/dynamic": { __esModule: true, default: () => "options-dialog" }, "@headlessui/react": { Dialog: { Panel: "panel" }, Transition: { Child: "transition-child" } },
     "@medusajs/ui": { Button: "button", clx: () => "" },
     "@lib/hooks/use-toggle-state": { __esModule: true, default: () => ({ state: false }) },
     "@lib/util/get-product-price": { getProductPrice: () => ({}) },
