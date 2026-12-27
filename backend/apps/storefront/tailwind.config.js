@@ -8,7 +8,8 @@ module.exports = {
     "./src/pages/**/*.{js,ts,jsx,tsx}",
     "./src/components/**/*.{js,ts,jsx,tsx}",
     "./src/modules/**/*.{js,ts,jsx,tsx}",
-    "./node_modules/@medusajs/ui/dist/**/*.{js,jsx,ts,tsx}",
+    // Only the UI components this site uses; add a folder here when using another.
+    "./node_modules/@medusajs/ui/dist/esm/components/{badge,button,checkbox,container,heading,icon-badge,icon-button,input,label,table,text,toast,toaster}/**/*.js",
   ],
   theme: {
     extend: {

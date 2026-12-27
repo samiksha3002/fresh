@@ -36,8 +36,8 @@ const nextConfig = {
   },
 
   experimental: {
-    // Both packages export everything from one file. Import only what is used.
-    optimizePackageImports: ["@medusajs/ui", "@medusajs/icons"],
+    // These packages export everything from one file. Import only what is used.
+    optimizePackageImports: ["@medusajs/ui", "@medusajs/icons", "radix-ui"],
   },
 
   async headers() {
