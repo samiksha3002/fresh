@@ -15,7 +15,7 @@ export async function POST(req: MedusaRequest, res: MedusaResponse) {
     return res.json(result)
   } catch (error) {
     // Keep customer data and credentials out of delivery diagnostics.
-    const message = error instanceof Error ? error.message : "Unknown quote error"
+    const message = error && typeof error === "object" && "message" in error ? String(error.message) : "Unknown quote error"
     const detail = message.replace(/\b(?:https?|postgres(?:ql)?|rediss?):\/\/\S+/gi, "[redacted-url]").replace(/[^\s@]+@[^\s@]+/g, "[redacted-email]").slice(0, 500)
     req.scope.resolve(ContainerRegistrationKeys.LOGGER).warn("Pay Later quote failed for " + cart_id + ": " + detail)
     return res.status(409).json({ message: "Delivery could not be calculated. Check your address, product availability and regional store, then retry." })
