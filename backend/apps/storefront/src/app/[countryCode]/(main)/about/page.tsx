@@ -3,15 +3,19 @@
 
 import BusinessContact from "@modules/support/components/business-contact"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef } from "react"
+import { optimizedImage } from "@lib/util/image-loader"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 export default function AboutPage() {
   const imageSectionRef = useRef<HTMLDivElement>(null)
-  const [colorProgress, setColorProgress] = useState(0)
+  const imageRef = useRef<HTMLImageElement>(null)
 
   useEffect(() => {
+    let frame = 0
+    // Paint directly, once per frame: re-rendering the page on scroll is slow.
     const updateImageColor = () => {
+      frame = 0
       const section = imageSectionRef.current
       if (!section) return
 
@@ -26,16 +30,22 @@ export default function AboutPage() {
         Math.max(0, (start - rect.top) / (start - end))
       )
 
-      setColorProgress(progress)
+      if (imageRef.current)
+        imageRef.current.style.filter = `grayscale(${1 - progress})`
+    }
+
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateImageColor)
     }
 
     updateImageColor()
-    window.addEventListener("scroll", updateImageColor, { passive: true })
-    window.addEventListener("resize", updateImageColor)
+    window.addEventListener("scroll", schedule, { passive: true })
+    window.addEventListener("resize", schedule)
 
     return () => {
-      window.removeEventListener("scroll", updateImageColor)
-      window.removeEventListener("resize", updateImageColor)
+      window.cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", schedule)
+      window.removeEventListener("resize", schedule)
     }
   }, [])
 
@@ -199,11 +209,15 @@ export default function AboutPage() {
               className="relative mx-auto w-full max-w-[460px] overflow-hidden rounded-sm border border-white/10 bg-[#26241f] shadow-[0_12px_35px_rgba(0,0,0,0.18)]"
             >
               <img
-                src="/about main.jpeg"
+                ref={imageRef}
+                src={optimizedImage("/about main.jpeg", 736)}
                 alt="Kovea Touch beauty and skincare"
+                width={736}
+                height={1050}
+                loading="lazy"
                 className="block h-auto w-full object-contain"
                 style={{
-                  filter: `grayscale(${1 - colorProgress})`,
+                  filter: "grayscale(1)",
                 }}
               />
 

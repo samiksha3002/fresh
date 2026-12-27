@@ -35,6 +35,9 @@ const CSS = `
   100%{box-shadow:0 0 0 34px rgba(0,0,0,0)}
 }
 
+/* Nothing here is visible until the section is on screen, so do not animate it. */
+.dc-root:not(.dc-in) .dc-spin,.dc-root:not(.dc-in) .dc-marquee{animation-play-state:paused}
+
 @media (prefers-reduced-motion: reduce){
   .dc-root .dc-rise,.dc-root .dc-pop,.dc-root .dc-fade{transform:none!important;opacity:1!important;animation:none!important}
   .dc-spin,.dc-marquee,.dc-root .dc-halo{animation:none!important}
