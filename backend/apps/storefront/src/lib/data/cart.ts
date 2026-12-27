@@ -50,10 +50,6 @@
       ...(await getAuthHeaders()),
     }
 
-    const next = {
-      ...(await getCacheOptions("carts")),
-    }
-
     return await sdk.client
       .fetch<HttpTypes.StoreCartResponse>(
         `/store/carts/${id}`,
@@ -63,8 +59,9 @@
             fields,
           },
           headers,
-          next,
-          cache: "force-cache",
+          // Personal data: always read live, never stored. Identical reads
+          // while rendering one page are still sent only once.
+          cache: "no-store",
         }
       )
       .then(
@@ -1066,12 +1063,6 @@
       ...(await getAuthHeaders()),
     }
 
-    const next = {
-      ...(await getCacheOptions(
-        "shippingOptions"
-      )),
-    }
-
     return await sdk.client.fetch<{
       shipping_options:
         HttpTypes.StoreCartShippingOption[]
@@ -1082,11 +1073,9 @@
           cart_id: cartId,
         },
 
-        next,
-
         headers,
 
-        cache: "force-cache",
+        cache: "no-store",
       }
     )
   }

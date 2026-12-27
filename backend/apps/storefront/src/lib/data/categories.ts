@@ -10,6 +10,7 @@ type PublicCategory = HttpTypes.StoreProductCategory & {
 export const listCategories = async (query?: Record<string, any>) => {
   const next = {
     ...(await getCacheOptions("categories")),
+    revalidate: 300,
   }
 
   const limit = query?.limit || 100

@@ -10,7 +10,10 @@ export const listRegions = cache(async () => {
   return sdk.client
     .fetch<{ regions: HttpTypes.StoreRegion[] }>(`/store/regions`, {
       method: "GET",
-      cache: "no-store",
+      // Every page needs these and they almost never change. Kept short so a
+      // replaced region is picked up without a restart.
+      next: { revalidate: 60, tags: ["regions"] },
+      cache: "force-cache",
       signal: AbortSignal.timeout(10000),
     })
     // Preserve SDK failures and Next.js dynamic-render control flow unchanged.
@@ -33,7 +36,7 @@ export const retrieveRegion = async (id: string) => {
 }
 
 export const getRegion = async (countryCode: string) => {
-  // Do not retain region IDs in a process-wide map or turn outages into 404s.
+  // Do not retain region IDs indefinitely or turn outages into 404s.
   const regions = await listRegions()
   const country = (countryCode || "us").toLowerCase()
   return regions.find((region) =>
