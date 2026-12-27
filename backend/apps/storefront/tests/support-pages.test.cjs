@@ -18,6 +18,7 @@ function load(file, mocks = {}) {
   return module.exports
 }
 const canonical = load("lib/util/canonical-url.ts")
+const guestPages = load("lib/util/guest-pages.ts", { "./canonical-url": canonical })
 const contact = load("lib/business-contact.ts")
 const ContactDetails = load("modules/support/components/business-contact/index.tsx", { "@lib/business-contact": contact })
 const alternates = load("lib/util/regional-alternates.ts", { "./canonical-url": canonical })
@@ -71,7 +72,7 @@ test("unprefixed support navigation gets the requested region; existing regional
     static next() { return new Response() }
     static redirect(url, status) { return { status, location: String(url) } }
   }
-  const { middleware } = load("middleware.ts", { "next/server": { NextResponse: Response } })
+  const { middleware } = load("middleware.ts", { "@lib/util/guest-pages": guestPages, "next/server": { NextResponse: Response } })
   for (const country of ["us", "gb", "au"]) for (const route of ["contact", "faq", "track-order"]) {
     const request = pathname => ({ nextUrl: { pathname, clone: () => new URL(`https://www.koveatouch.com${pathname}?keep=1`) }, headers: { get: () => country.toUpperCase() }, cookies: { get: () => "fixture" } })
     const result = await middleware(request(`/${route}`))
@@ -83,6 +84,7 @@ test("unprefixed support navigation gets the requested region; existing regional
 
 test("replaced product redirects are permanent, regional and query-preserving before any catalog read", async () => {
   const { middleware } = load("middleware.ts", {
+    "@lib/util/guest-pages": guestPages,
     "next/server": { NextResponse: { redirect: (url, status) => ({ status, location: String(url) }) } },
   })
   for (const [from, to] of [

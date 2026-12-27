@@ -13,6 +13,7 @@ import ReactCountryFlag from "react-country-flag"
 import { StateType } from "@lib/hooks/use-toggle-state"
 import { useParams, usePathname, useSearchParams } from "next/navigation"
 import { updateRegion } from "@lib/data/cart"
+import { publicPath } from "@lib/util/guest-pages"
 import { countrySwitchPath } from "@lib/util/country-switch-path"
 import { HttpTypes } from "@medusajs/types"
 
@@ -34,7 +35,7 @@ const CountrySelect = ({ toggleState, regions }: CountrySelectProps) => {
   >(undefined)
 
   const { countryCode } = useParams()
-  const pathname = usePathname()
+  const pathname = publicPath(usePathname())
   const searchParams = useSearchParams()
   const currentPath = countrySwitchPath(pathname, searchParams)
 

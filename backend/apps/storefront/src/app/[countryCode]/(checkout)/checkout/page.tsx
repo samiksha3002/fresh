@@ -28,8 +28,10 @@ export default async function Checkout(props: {
     return notFound()
   }
 
-  const customer = await retrieveCustomer()
-  const config = await getCheckoutConfig()
+  const [customer, config] = await Promise.all([
+    retrieveCustomer(),
+    getCheckoutConfig(),
+  ])
   if (config.mode === "pay_later") return <SinglePageCheckout cart={cart} customer={customer} countryCode={countryCode} />
 
   return (

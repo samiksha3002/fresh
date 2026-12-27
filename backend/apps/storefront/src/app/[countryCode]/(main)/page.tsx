@@ -54,17 +54,6 @@ export default async function Home(props: {
 
   const collections = collectionsResult?.collections || []
 
-  // ==================================================
-  // DEBUG
-  // ==================================================
-
-  console.log("KOVEA HOME:", {
-    countryCode,
-    regionId: region?.id,
-    regionName: region?.name,
-    collectionsCount: collections.length,
-  })
-
   return (
     <>
       {/* ==================================================

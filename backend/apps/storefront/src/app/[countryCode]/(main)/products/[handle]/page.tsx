@@ -92,9 +92,10 @@ export async function generateMetadata(
   const searchParams = await props.searchParams
 
   // Parallelize region + product fetch
-  const [region, productResponse] = await Promise.all([
+  const [region, productResponse, countries] = await Promise.all([
     getRegion(params.countryCode),
     getPageProduct(params.countryCode, handle),
+    getProductCountries(handle),
   ])
 
   if (!region) {
@@ -107,7 +108,6 @@ export async function generateMetadata(
     notFound()
   }
 
-  const countries = await getProductCountries(handle)
   if (!countries.includes(params.countryCode)) notFound()
   const alternates = regionalAlternates({
     countryCode: params.countryCode,

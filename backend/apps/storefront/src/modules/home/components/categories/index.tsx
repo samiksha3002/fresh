@@ -57,11 +57,6 @@ const HomeCategories = async () => {
     return match ? [match] : []
   })
 
-  console.log(
-    "[Kovea Touch] Homepage categories:",
-    selectedCategories.map(({ name, handle }) => ({ name, handle }))
-  )
-
   return <HomeCategoriesClient categories={selectedCategories} />
 }
 

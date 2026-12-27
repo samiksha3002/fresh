@@ -1,6 +1,7 @@
 "use client"
 
 import { clx } from "@medusajs/ui"
+import { publicPath } from "@lib/util/guest-pages"
 import Link from "next/link"
 import { usePathname, useSearchParams } from "next/navigation"
 
@@ -13,7 +14,7 @@ export function Pagination({
   totalPages: number
   'data-testid'?: string
 }) {
-  const pathname = usePathname()
+  const pathname = publicPath(usePathname())
   const searchParams = useSearchParams()
 
   // Helper function to generate an array of numbers within a range

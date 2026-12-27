@@ -1,4 +1,5 @@
 import { getLocaleHeader } from "@lib/util/get-locale-header"
+import { GUEST_CACHE_SECONDS, GUEST_CACHE_TAG, isGuestRender } from "@lib/util/guest-render"
 import Medusa, { FetchArgs, FetchInput } from "@medusajs/js-sdk"
 
 // Defaults to standard port for Medusa server
@@ -34,6 +35,11 @@ sdk.client.fetch = async <T>(
   init = {
     ...init,
     headers: newHeaders,
+  }
+  // Guest pages are shared, so their catalogue reads can be too.
+  if (init.cache === "no-store" && isGuestRender() && !("authorization" in newHeaders)) {
+    init.cache = "force-cache"
+    init.next = { revalidate: GUEST_CACHE_SECONDS, tags: [GUEST_CACHE_TAG] }
   }
   return originalFetch(input, init)
 }

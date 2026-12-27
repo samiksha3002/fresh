@@ -10,8 +10,10 @@ import ScrollNav from "./scroll-nav"
 import CurrencySelector from "./currency-selector"
 
 export default async function Nav() {
-  const regions = await listRegions().then((regions) => regions)
-  const customer = await retrieveCustomer().catch(() => null)
+  const [regions, customer] = await Promise.all([
+    listRegions(),
+    retrieveCustomer().catch(() => null),
+  ])
 
   return (
     <>
@@ -276,6 +278,7 @@ export default async function Nav() {
                     alt="Kovea Touch Logo"
                     width={160}
                     height={60}
+                    sizes="190px"
                     priority
                     className="absolute left-1/2 top-1/2 h-auto w-[190px] max-w-none -translate-x-1/2 -translate-y-1/2 object-contain"
                   />

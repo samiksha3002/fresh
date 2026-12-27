@@ -22,6 +22,11 @@ const trackingParameters = new Set([
   "srsltid",
 ])
 
+export function isTrackingParameter(key: string) {
+  const name = key.toLowerCase()
+  return name.startsWith("utm_") || trackingParameters.has(name)
+}
+
 // Segments are decoded Next.js route parameters. Keep query values that may
 // affect content (including later pages and filters); never strip them merely
 // because the current page does not implement a particular filter. Sorting only
@@ -51,10 +56,8 @@ export function buildCanonicalUrl({
   Object.keys(searchParams)
     .sort()
     .forEach((key) => {
-      const normalizedKey = key.toLowerCase()
       if (
-        normalizedKey.startsWith("utm_") ||
-        trackingParameters.has(normalizedKey) ||
+        isTrackingParameter(key) ||
         (equivalentProductVariants && key === "v_id")
       )
         return

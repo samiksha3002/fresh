@@ -20,14 +20,18 @@ function load(file, mocks = {}, globals = {}) {
   return module.exports
 }
 const regions = ["us", "gb", "au"].map(country => ({ id: country + "-current", countries: [{ iso_2: country }] }))
-function gate(reply) {
+const guestPages = load("lib/util/guest-pages.ts", {
+  "./canonical-url": load("lib/util/canonical-url.ts", {}, { URL }),
+})
+// A shopper with a cart is rendered live, so the publication check runs.
+function gate(reply, cookie = "_medusa_cart_id=cart_1") {
   const calls = []
-  const { middleware } = load("middleware.ts", {}, { fetch: async (url, options) => {
+  const { middleware } = load("middleware.ts", { "@lib/util/guest-pages": guestPages }, { fetch: async (url, options) => {
     calls.push({ url: new URL(url), options })
     const value = await reply(new URL(url))
     return value instanceof Response ? value : Response.json(value)
   } })
-  return { calls, get: (path, headers) => middleware(new NextRequest("https://www.koveatouch.com" + path, { headers })) }
+  return { calls, get: (path, headers) => middleware(new NextRequest("https://www.koveatouch.com" + path, { headers: { cookie, ...headers } })) }
 }
 for (const country of ["us", "gb", "au"]) {
   test(`${country}: URL region wins over visitor location and keeps regional lookup`, async () => {
@@ -101,7 +105,16 @@ test("region changes are observed without restarting; errors propagate instead o
   assert.equal(await r.getRegion("zz"), null)
   failed = true
   await assert.rejects(r.getRegion("au"), /backend down/)
-  assert.ok(calls.every(call => call.cache === "no-store"))
+  assert.ok(calls.every(call => call.next.revalidate <= 60 && call.next.tags.includes("regions")))
+})
+test("a replaced region is re-read before a product is reported missing", async () => {
+  let id = "au-old"
+  const g = gate(url => url.pathname === "/store/regions"
+    ? { regions: [{ id, countries: [{ iso_2: "au" }] }] }
+    : url.searchParams.get("region_id") === id ? { products: [{ id: "p" }], count: 1 } : { products: [], count: 0 })
+  assert.equal((await g.get("/au/products/cleanser")).headers.get("x-middleware-next"), "1")
+  id = "au-current"
+  assert.equal((await g.get("/au/products/cleanser")).headers.get("x-middleware-next"), "1")
 })
 test("transactional and static paths retain routing and avoid catalog preflight", async () => {
   const g = gate(() => { throw Error("unexpected API request") })

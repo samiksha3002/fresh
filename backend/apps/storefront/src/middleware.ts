@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
+import { GUEST_PREFIX, isGuestPage } from "@lib/util/guest-pages"
 
 const markets = new Set(["us", "gb", "au"])
 const unprefixedRoutes = new Set([
@@ -29,6 +30,32 @@ async function readCatalog(path: string) {
   )
   if (!response.ok) throw new Error("Store catalog unavailable")
   return response.json()
+}
+
+// Region IDs rarely change; do not ask for them again on every product visit.
+const REGION_TTL = 60 * 1000
+const regionIds = new Map<string, { id: string; expires: number }>()
+
+async function readRegionId(market: string, fresh = false) {
+  const known = regionIds.get(market)
+  if (!fresh && known && known.expires > Date.now()) return known.id
+  const { regions } = await readCatalog("/store/regions")
+  if (!Array.isArray(regions)) return undefined
+  const id = (regions as Region[]).find((entry) =>
+    entry.countries?.some((country) => country.iso_2.toLowerCase() === market)
+  )?.id
+  if (id) regionIds.set(market, { id, expires: Date.now() + REGION_TTL })
+  return id
+}
+
+function setCacheId(request: NextRequest, response: NextResponse) {
+  if (!request.cookies.get("_medusa_cache_id")) {
+    response.cookies.set("_medusa_cache_id", crypto.randomUUID(), {
+      maxAge: 60 * 60 * 24, httpOnly: true, sameSite: "lax",
+      secure: process.env.NODE_ENV === "production", path: "/",
+    })
+  }
+  return response
 }
 
 function unavailable() {
@@ -81,21 +108,33 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(url, 308)
   }
 
+  // Same page for every such visitor: serve the cached copy. It is completed
+  // before it is sent, so a missing product still answers with a real 404.
+  if (isGuestPage(request.method, pathname, request.nextUrl.searchParams, (name) => !!request.cookies.get(name)?.value)) {
+    const url = request.nextUrl.clone()
+    url.pathname = `${GUEST_PREFIX}/${explicitMarket}${pathname.replace(/^\/[^/]+/, "")}`
+    return setCacheId(request, NextResponse.rewrite(url))
+  }
+
   // Check before Next starts streaming. Only an authoritative empty Store API
   // result means missing/unpublished; network, auth and backend errors are 503.
   if (segments[1] === "products" && segments.length === 3) {
     try {
-      const { regions } = await readCatalog("/store/regions")
-      if (!Array.isArray(regions)) return unavailable()
-      const region = (regions as Region[]).find((entry) =>
-        entry.countries?.some((country) => country.iso_2.toLowerCase() === explicitMarket)
-      )
-      if (!region?.id) return unavailable()
-      const query = new URLSearchParams({
-        region_id: region.id, handle: decodeURIComponent(segments[2]),
+      const reused = (regionIds.get(explicitMarket)?.expires ?? 0) > Date.now()
+      const regionId = await readRegionId(explicitMarket)
+      if (!regionId) return unavailable()
+      const find = (region_id: string) => readCatalog(`/store/products?${new URLSearchParams({
+        region_id, handle: decodeURIComponent(segments[2]),
         limit: "1", fields: "id",
-      })
-      const result = await readCatalog(`/store/products?${query}`)
+      })}`)
+      let result = await find(regionId)
+      // Before calling a product missing, rule out a remembered region that has
+      // since been replaced.
+      if (reused && result.count === 0) {
+        const current = await readRegionId(explicitMarket, true)
+        if (!current) return unavailable()
+        if (current !== regionId) result = await find(current)
+      }
       if (!Array.isArray(result.products) || typeof result.count !== "number") return unavailable()
       if (!result.products.length && result.count === 0) return missing()
       if (!result.products.length) return unavailable()
@@ -104,14 +143,7 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  const response = NextResponse.next()
-  if (!request.cookies.get("_medusa_cache_id")) {
-    response.cookies.set("_medusa_cache_id", crypto.randomUUID(), {
-      maxAge: 60 * 60 * 24, httpOnly: true, sameSite: "lax",
-      secure: process.env.NODE_ENV === "production", path: "/",
-    })
-  }
-  return response
+  return setCacheId(request, NextResponse.next())
 }
 
 export const config = {

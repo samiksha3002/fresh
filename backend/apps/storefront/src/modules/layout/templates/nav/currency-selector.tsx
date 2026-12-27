@@ -3,6 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useState, useTransition } from "react"
 import { updateRegion } from "@lib/data/cart"
+import { publicPath } from "@lib/util/guest-pages"
 import { countrySwitchPath } from "@lib/util/country-switch-path"
 
 type Region = {
@@ -49,7 +50,7 @@ const allowedCountries = ["us", "au", "gb"]
 export default function CurrencySelector({
   regions,
 }: CurrencySelectorProps) {
-  const pathname = usePathname()
+  const pathname = publicPath(usePathname())
   const searchParams = useSearchParams()
   const router = useRouter()
 

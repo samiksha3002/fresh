@@ -18,9 +18,11 @@ export default async function PageLayout(props: {
   children: React.ReactNode
   params: Promise<{ countryCode: string }>
 }) {
-  const { countryCode } = await props.params
-  const customer = await retrieveCustomer()
-  const cart = await retrieveCart()
+  const [{ countryCode }, customer, cart] = await Promise.all([
+    props.params,
+    retrieveCustomer(),
+    retrieveCart(),
+  ])
 
   return (
     <>

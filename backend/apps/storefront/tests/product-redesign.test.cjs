@@ -111,7 +111,7 @@ test('only a real variant choice changes the product URL', () => {
 })
 test('multi-image gallery switches images and persists/removes wishlist without catalog writes', () => {
   const store = new Map()
-  const h = harness('modules/products/components/product-gallery/index.tsx', {}, {
+  const h = harness('modules/products/components/product-gallery/index.tsx', { '@lib/util/image-loader': { optimizedImage: src => src }, 'next/image': { __esModule: true, default: 'img' } }, {
     localStorage: { getItem: key => store.get(key), setItem: (key, value) => store.set(key, value) }, location: { pathname: '/us/products/fixture' },
   })
   const props = { productId: 'prod_fixture', title: 'A very long product title '.repeat(8), images: [{ url: '/one.png' }, { url: '/two.png' }] }

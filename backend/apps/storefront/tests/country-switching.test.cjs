@@ -15,6 +15,7 @@ vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(__dirname, "../s
   compilerOptions: { module: ts.ModuleKind.CommonJS },
 }).outputText, { module: helperModule, exports: helperModule.exports, URLSearchParams })
 const { countrySwitchPath } = helperModule.exports
+const guestPages = { publicPath: value => value.replace(/^\/guest(?=\/)/, "") }
 
 function render(pathname, query = "") {
   const calls = []
@@ -28,6 +29,7 @@ function render(pathname, query = "") {
       if (name === "next/navigation") return { usePathname: () => pathname, useSearchParams: () => new URLSearchParams(query), useRouter: () => ({ refresh() {} }) }
       if (name === "@lib/data/cart") return { updateRegion: (...args) => { calls.push(args) } }
       if (name === "@lib/util/country-switch-path") return { countrySwitchPath }
+      if (name === "@lib/util/guest-pages") return guestPages
       throw new Error(name)
     },
   })
@@ -54,6 +56,7 @@ function mobile(pathname, query) {
       if (name === "next/navigation") return { useParams: () => ({ countryCode: pathname.split("/")[1] }), usePathname: () => pathname, useSearchParams: () => new URLSearchParams(query) }
       if (name === "@lib/data/cart") return { updateRegion: (...args) => calls.push(args) }
       if (name === "@lib/util/country-switch-path") return { countrySwitchPath }
+      if (name === "@lib/util/guest-pages") return guestPages
       if (name === "@headlessui/react") return { Listbox: "listbox" }
       if (name === "react-country-flag") return { default: "flag" }
       throw Error(name)
