@@ -2,6 +2,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { optimizedImage } from "@lib/util/image-loader"
 
 type Testimonial = {
   id: string
@@ -326,8 +327,10 @@ export default function TestimonialsSection() {
                       <div className="mt-7 flex items-center gap-3 border-t border-[var(--kt-border)] pt-4">
                         {testimonial.avatar ? (
                           <img
-                            src={testimonial.avatar}
+                            src={optimizedImage(testimonial.avatar, 160)}
                             alt=""
+                            width={36}
+                            height={36}
                             loading="lazy"
                             className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-[var(--kt-border)]"
                           />

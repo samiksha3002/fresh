@@ -1,6 +1,8 @@
 "use client"
 
+import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
+import { optimizedImage } from "@lib/util/image-loader"
 
 type Props = {
   productId: string
@@ -101,8 +103,10 @@ export default function ProductGallery({ productId, title, images }: Props) {
                 }`}
               >
                 <img
-                  src={image.url}
+                  src={optimizedImage(image.url, 160)}
                   alt={`${title}, view ${index + 1}`}
+                  width={56}
+                  height={56}
                   className="h-full w-full object-contain"
                   loading="lazy"
                 />
@@ -158,12 +162,14 @@ export default function ProductGallery({ productId, title, images }: Props) {
             className="flex h-[360px] w-full items-center justify-center p-4 sm:h-[480px] xl:h-[580px]"
           >
             {current ? (
-              <img
+              <Image
                 src={current.url}
                 alt={title}
+                width={600}
+                height={600}
+                sizes="(max-width: 767px) 92vw, (max-width: 1279px) 48vw, 580px"
                 className="h-full w-full object-contain"
-                loading="eager"
-                fetchPriority="high"
+                priority
               />
             ) : (
               <span className="text-sm text-[#8a7e73]">
@@ -223,9 +229,11 @@ export default function ProductGallery({ productId, title, images }: Props) {
         </div>
         <div className="h-[calc(100%-110px)] overflow-auto">
           {current && (
+            // Lazy: the larger copy downloads only once this dialog is open.
             <img
-              src={current.url}
+              src={optimizedImage(current.url, 2048)}
               alt={title}
+              loading="lazy"
               className={
                 zoom
                   ? "h-[200%] w-[200%] max-w-none object-contain"

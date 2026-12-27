@@ -1,6 +1,7 @@
 
 "use client"
 
+import Image from "next/image"
 import { useEffect, useState } from "react"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
@@ -89,10 +90,12 @@ export default function BestSellersClient({ products }: Props) {
                     >
                       <div className="relative flex aspect-[4/3.8] items-center justify-center overflow-hidden">
                         {product.thumbnail ? (
-                          <img
+                          <Image
                             src={product.thumbnail}
                             alt={product.title}
-                            loading="lazy"
+                            width={400}
+                            height={380}
+                            sizes="(max-width: 1023px) 48vw, 340px"
                             className="h-full w-full object-contain p-0 transition-transform duration-700 ease-out group-hover:scale-[1.06] motion-reduce:transform-none"
                           />
                         ) : (
@@ -189,9 +192,12 @@ export default function BestSellersClient({ products }: Props) {
             {/* MODAL IMAGE */}
             <div className="flex min-h-[220px] items-center justify-center bg-white p-6 sm:min-h-[380px] sm:p-8">
               {selectedProduct.thumbnail ? (
-                <img
+                <Image
                   src={selectedProduct.thumbnail}
                   alt={selectedProduct.title}
+                  width={420}
+                  height={420}
+                  sizes="(max-width: 639px) 90vw, 384px"
                   className="max-h-[320px] w-full object-contain sm:max-h-[420px]"
                 />
               ) : (

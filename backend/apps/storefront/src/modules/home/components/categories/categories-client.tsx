@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { useRef } from "react"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { HttpTypes } from "@medusajs/types"
@@ -118,10 +119,12 @@ function getCategoryImage(category: HttpTypes.StoreProductCategory) {
                 {/* Image */}
                 <div className="relative aspect-[1.32/1] w-full overflow-hidden bg-[#f4f1ed]">
                   {image ? (
-                    <img
+                    <Image
                       src={image}
                       alt={category.name}
-                      loading="lazy"
+                      width={396}
+                      height={300}
+                      sizes="(max-width: 639px) 82vw, (max-width: 767px) 47vw, 380px"
                       className="
                         h-full
                         w-full

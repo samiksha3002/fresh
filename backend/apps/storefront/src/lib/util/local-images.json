@@ -1,0 +1,156 @@
+{
+  "/full face.png": {
+    "base": "full-face-b69bada9",
+    "width": 2069,
+    "height": 760,
+    "widths": [
+      480,
+      768,
+      1080,
+      1600,
+      2069
+    ]
+  },
+  "/hero Final 2.jpg": {
+    "base": "hero-final-2-b7d0e0a6",
+    "width": 2108,
+    "height": 3162,
+    "widths": [
+      480,
+      768,
+      1080,
+      1600,
+      2069
+    ]
+  },
+  "/Hero Final 1.png": {
+    "base": "hero-final-1-3ac383b5",
+    "width": 1024,
+    "height": 1536,
+    "widths": [
+      480,
+      768,
+      1024
+    ]
+  },
+  "/Hero Final 4.jpg": {
+    "base": "hero-final-4-17c40fc3",
+    "width": 1080,
+    "height": 1080,
+    "widths": [
+      480,
+      768,
+      1080
+    ]
+  },
+  "/Hero final 3.png": {
+    "base": "hero-final-3-6585a832",
+    "width": 1254,
+    "height": 1254,
+    "widths": [
+      480,
+      768,
+      1080,
+      1254
+    ]
+  },
+  "/about main.jpeg": {
+    "base": "about-main-3429befd",
+    "width": 736,
+    "height": 1050,
+    "widths": [
+      480,
+      736
+    ]
+  },
+  "/acne.jpg": {
+    "base": "acne-47dcb791",
+    "width": 500,
+    "height": 500,
+    "widths": [
+      256,
+      384,
+      500
+    ]
+  },
+  "/aging.jpg": {
+    "base": "aging-5194b006",
+    "width": 500,
+    "height": 500,
+    "widths": [
+      256,
+      384,
+      500
+    ]
+  },
+  "/oily sceen.jpg": {
+    "base": "oily-sceen-eb283655",
+    "width": 500,
+    "height": 500,
+    "widths": [
+      256,
+      384,
+      500
+    ]
+  },
+  "/pigmentation.jpg": {
+    "base": "pigmentation-4e895034",
+    "width": 500,
+    "height": 500,
+    "widths": [
+      256,
+      384,
+      500
+    ]
+  },
+  "/largepore.jpeg": {
+    "base": "largepore-fcf441f9",
+    "width": 730,
+    "height": 730,
+    "widths": [
+      256,
+      384,
+      640
+    ]
+  },
+  "/hairloss.jpg": {
+    "base": "hairloss-2b060892",
+    "width": 1200,
+    "height": 1371,
+    "widths": [
+      256,
+      384,
+      640
+    ]
+  },
+  "/freezy.png": {
+    "base": "freezy-c13b6ade",
+    "width": 500,
+    "height": 500,
+    "widths": [
+      256,
+      384,
+      500
+    ]
+  },
+  "/dandruff.webp": {
+    "base": "dandruff-61d58b57",
+    "width": 1625,
+    "height": 1625,
+    "widths": [
+      256,
+      384,
+      640
+    ]
+  },
+  "/brownlogo.png": {
+    "base": "brownlogo-e8d986f3",
+    "width": 1000,
+    "height": 1000,
+    "widths": [
+      256,
+      384,
+      640
+    ]
+  }
+}

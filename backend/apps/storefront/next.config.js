@@ -14,6 +14,9 @@ const S3_PATHNAME = process.env.MEDUSA_CLOUD_S3_PATHNAME
 const nextConfig = {
   reactStrictMode: true,
 
+  // A shared page older than one day is rebuilt before it is shown again.
+  expireTime: 86400,
+
   // Next 15 streamed metadata can retain the previous route's hoisted links
   // during client navigation. Resolve a single head before streaming the UI.
   htmlLimitedBots: /.*/,
@@ -32,8 +35,33 @@ const nextConfig = {
     ignoreBuildErrors: false,
   },
 
+  experimental: {
+    // Both packages export everything from one file. Import only what is used.
+    optimizePackageImports: ["@medusajs/ui", "@medusajs/icons"],
+  },
+
+  async headers() {
+    const cacheFor = (value) => [{ key: "Cache-Control", value }]
+    return [
+      {
+        source: "/:path((?!_next/).*\\.(?:avif|gif|ico|jpe?g|png|svg|webp))",
+        headers: cacheFor("public, max-age=86400, stale-while-revalidate=604800"),
+      },
+      {
+        // These names contain a content hash, so a changed image gets a new URL.
+        source: "/images/opt/:path*",
+        headers: cacheFor("public, max-age=31536000, immutable"),
+      },
+    ]
+  },
+
   images: {
-     unoptimized: true,
+    // Cloudinary resizes product photos; site images use pre-built copies.
+    // Neither goes through (or is billed by) Vercel image optimization.
+    loader: "custom",
+    loaderFile: "./src/lib/util/image-loader.ts",
+    deviceSizes: [480, 640, 828, 1080, 1280, 1600, 2048],
+    imageSizes: [160, 256, 384],
     remotePatterns: [
       {
         protocol: "http",

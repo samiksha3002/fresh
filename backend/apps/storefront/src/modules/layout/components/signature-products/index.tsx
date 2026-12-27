@@ -1,6 +1,6 @@
 "use client"
 
-import Image from "next/image"
+import ResponsiveHeroImage from "@modules/home/components/hero/responsive-image"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 export default function SignatureProducts() {
@@ -14,12 +14,12 @@ export default function SignatureProducts() {
           className="group relative block min-h-[360px] w-full overflow-hidden md:min-h-[460px] lg:min-h-[560px]"
           aria-label="Shop signature skincare products"
         >
-          <Image
+          {/* The picture is wider than narrow screens, where height sets its size. */}
+          <ResponsiveHeroImage
             src="/full face.png"
             alt="Kovea Touch signature skincare collection"
-            fill
             priority
-            sizes="100vw"
+            sizes="(max-width: 767px) 150vw, 100vw"
             className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
           />
         </LocalizedClientLink>
