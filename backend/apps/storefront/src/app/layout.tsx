@@ -23,8 +23,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout(props: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-mode="light">
-      <body className={notoSans.variable}>
+    <html lang="en" data-mode="light" className={notoSans.variable}>
+      <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeProductJsonLd({ "@context": "https://schema.org", ...organization }) }} />
         <main className="relative">
           {props.children}
