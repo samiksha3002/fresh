@@ -6,7 +6,7 @@ import BlogCover from "./cover"
 export default function ArticleCard({ post, countryCode, featured = false }: { post: BlogPost; countryCode: string; featured?: boolean }) {
   return <article className={featured ? "group grid overflow-hidden border border-[var(--kt-border)] bg-white md:grid-cols-[1.2fr_1fr]" : "group flex h-full flex-col"}>
     <Link href={`/${countryCode}/blog/${post.slug}`} aria-label={`Read ${post.title}`} className={`block overflow-hidden ${featured ? "aspect-[4/3] md:aspect-auto md:min-h-[420px]" : "aspect-[4/3]"}`}>
-      <BlogCover key={post.cover_image_url} src={post.cover_image_url} alt={post.cover_image_alt || post.title} priority={featured} />
+      <BlogCover key={post.cover_image_url} src={post.cover_image_url} alt={post.cover_image_alt || post.title} priority={featured} sizes={featured ? "(max-width: 767px) 100vw, 760px" : undefined} />
     </Link>
     <div className={featured ? "flex flex-col justify-center px-6 py-10 sm:px-10 lg:px-14" : "flex flex-1 flex-col pt-6"}>
       <p className="text-[10px] font-medium uppercase tracking-[0.22em] text-[var(--kt-accent)]">{post.category || "Skin & ritual"}</p>

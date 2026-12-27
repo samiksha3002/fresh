@@ -3,6 +3,7 @@ import Image from "next/image"
 import { unstable_rethrow } from "next/navigation"
 import { listProducts } from "@lib/data/products"
 import { safeBlogImage } from "@lib/util/blog"
+import { optimizedImage } from "@lib/util/image-loader"
 
 export default async function RelatedProducts({ handles, countryCode }: { handles: string[]; countryCode: string }) {
   if (!handles.length) return null
@@ -16,7 +17,7 @@ export default async function RelatedProducts({ handles, countryCode }: { handle
       <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">{products.map((product) => {
         const image = safeBlogImage(product.thumbnail)
         return <Link key={product.id} href={`/${countryCode}/products/${encodeURIComponent(product.handle!)}`} className="group border border-[var(--kt-border)] bg-white p-4">
-          {image && <Image src={image} alt={product.title || "Skincare product"} width={300} height={300} unoptimized className="aspect-square w-full object-contain" />}
+          {image && <Image src={image} alt={product.title || "Skincare product"} width={300} height={300} sizes="(max-width: 639px) 90vw, (max-width: 1023px) 45vw, 260px" unoptimized={optimizedImage(image, 640) === image} className="aspect-square w-full object-contain" />}
           <h3 className="mt-4 text-sm leading-6">{product.title}</h3><span className="mt-3 inline-block text-[10px] uppercase tracking-[0.16em] text-[var(--kt-accent)]">Explore product ↗</span>
         </Link>
       })}</div>

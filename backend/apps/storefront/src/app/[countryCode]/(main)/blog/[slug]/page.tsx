@@ -37,7 +37,7 @@ export default async function BlogArticlePage({ params }: Props) {
         {post.excerpt && <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-[var(--kt-secondary)]">{post.excerpt}</p>}
         <div className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs text-[var(--kt-secondary)]"><span>By {post.author}</span><span aria-hidden="true">·</span><time dateTime={post.published_at}>{blogDate(post.published_at)}</time><span aria-hidden="true">·</span><span>{readingMinutes(post.content)} min read</span></div>
       </div>
-      <div className="aspect-[4/3] overflow-hidden sm:aspect-[16/8]"><BlogCover key={post.cover_image_url} src={post.cover_image_url} alt={post.cover_image_alt || post.title} priority /></div>
+      <div className="aspect-[4/3] overflow-hidden sm:aspect-[16/8]"><BlogCover key={post.cover_image_url} src={post.cover_image_url} alt={post.cover_image_alt || post.title} priority sizes="(max-width: 1279px) 100vw, 1200px" /></div>
     </header>
     <div className="content-container">
       <div className="mx-auto max-w-[760px] pt-12 sm:pt-16">

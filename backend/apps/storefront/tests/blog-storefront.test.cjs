@@ -39,6 +39,7 @@ function fixture({ fetcher, products, overrides = {} } = {}) {
       if (fs.existsSync(filename) && fs.statSync(filename).isDirectory()) filename = path.join(filename, "index.tsx")
       else filename += fs.existsSync(filename + ".ts") ? ".ts" : ".tsx"
     }
+    if (filename.endsWith(".json")) return JSON.parse(fs.readFileSync(filename, "utf8"))
     if (cache.has(filename)) return cache.get(filename).exports
     const module = { exports: {} }
     cache.set(filename, module)
