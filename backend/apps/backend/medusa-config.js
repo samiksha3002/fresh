@@ -226,6 +226,19 @@ module.exports = defineConfig({
 
     ...redisModules,
     ...emailModules,
+    {
+      resolve: path.resolve(process.cwd(), "src/modules/checkout"),
+    },
+    {
+      resolve: "@medusajs/medusa/payment",
+      options: {
+        providers: [{
+          resolve: path.resolve(process.cwd(), "src/modules/pay-later"),
+          id: "manual",
+          options: {},
+        }],
+      },
+    },
 
     // -----------------------------------------------------
     // S3 File Storage

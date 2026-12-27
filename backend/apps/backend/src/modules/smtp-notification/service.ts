@@ -32,11 +32,13 @@ class SmtpNotificationProviderService extends AbstractNotificationProviderServic
       throw new MedusaError(MedusaError.Types.INVALID_DATA, "Email content is required")
     }
     const replyTo = providerData?.reply_to
+    const deliveryKey = (notification as NotificationTypes.ProviderSendNotificationDTO & { idempotency_key?: string }).idempotency_key
     try {
       const result = await this.transporter.sendMail({
         from: notification.from?.trim() || this.from,
         to: notification.to,
         replyTo: typeof replyTo === "string" ? { name: "", address: replyTo } : undefined,
+        messageId: deliveryKey?.startsWith("pay-later:") ? "<" + deliveryKey.replace(/[^a-zA-Z0-9:-]/g, "") + "@koveatouch.com>" : undefined,
         subject: content.subject,
         text: content.text,
         html: content.html,
@@ -45,7 +47,7 @@ class SmtpNotificationProviderService extends AbstractNotificationProviderServic
     } catch (error) {
       // The code identifies the cause without exposing credentials or message content.
       const code = (error as { code?: string }).code ?? "UNKNOWN"
-      throw new MedusaError(MedusaError.Types.UNEXPECTED_STATE, `SMTP delivery failed: ${code}`)
+      throw new MedusaError(MedusaError.Types.UNEXPECTED_STATE,  "SMTP delivery failed: " + code + ":" + String((error as { command?: string }).command || "").replace(/[^A-Z]/g, "") + ":" + Number((error as { responseCode?: number }).responseCode || 0))
     }
   }
 }

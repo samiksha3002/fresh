@@ -1,3 +1,4 @@
+import { checkoutRateLimit, checkoutCompletionLimit, enforcePaymentMode, requireVerifiedPayment } from "./pay-later-guards"
 import { authenticate, defineMiddlewares, validateAndTransformBody, validateAndTransformQuery } from "@medusajs/framework/http"
 import { AdminBlogQuery, CreateBlogPost, EmptyBlogAction, PublicBlogQuery, UpdateBlogPost } from "./blog/validators"
 import { businessEnquiryLimit } from "./business-enquiry-limit"
@@ -6,6 +7,12 @@ import { CreateN8nBlogDraft, N8nBlogDraftQuery } from "./integrations/n8n/blog-d
 
 export default defineMiddlewares({
   routes: [
+    { matcher: "/store/pay-later/*", method: "POST", bodyParser: { sizeLimit: "16kb" }, middlewares: [checkoutRateLimit] },
+    { matcher: "/store/pay-later/complete", method: "POST", middlewares: [checkoutCompletionLimit] },
+    { matcher: "/store/carts/:id/complete", method: "POST", middlewares: [enforcePaymentMode] },
+    { matcher: "/store/payment-collections/:id/payment-sessions", method: "POST", middlewares: [enforcePaymentMode] },
+    { matcher: "/admin/pay-later/*", middlewares: [authenticate("user", ["session", "bearer"])] },
+    { matcher: "/admin/orders/:id/fulfillments", method: "POST", middlewares: [requireVerifiedPayment] },
     {
       matcher: "/store/business-enquiries",
       method: "POST",
