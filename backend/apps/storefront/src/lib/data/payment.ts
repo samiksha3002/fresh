@@ -25,7 +25,9 @@ export const listCartPaymentMethods = async (regionId: string) => {
       }
     )
     .then(({ payment_providers }) =>
-      payment_providers.sort((a, b) => {
+      // The dormant manual provider stays hidden while the backend is in online mode.
+      // Pay Later checkout renders its payment section from checkout-config instead.
+      payment_providers.filter(provider => provider.id !== "pp_kovea-pay-later_manual").sort((a, b) => {
         return a.id > b.id ? 1 : -1
       })
     )

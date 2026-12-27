@@ -1,3 +1,5 @@
+import { getCheckoutConfig } from "@lib/data/checkout"
+import SinglePageCheckout from "@modules/checkout/components/single-page"
 import { retrieveCart } from "@lib/data/cart"
 import { retrieveCustomer } from "@lib/data/customer"
 import { cartEcommerceData } from "@lib/util/ecommerce"
@@ -27,6 +29,8 @@ export default async function Checkout(props: {
   }
 
   const customer = await retrieveCustomer()
+  const config = await getCheckoutConfig()
+  if (config.mode === "pay_later") return <SinglePageCheckout cart={cart} customer={customer} countryCode={countryCode} />
 
   return (
     <div className="grid grid-cols-1 small:grid-cols-[1fr_416px] content-container gap-x-40 py-12">
