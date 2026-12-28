@@ -243,7 +243,8 @@ function cardFixture(country, overrides = {}, fail = false) {
       default: "a",
     },
     "@lib/util/catalog-discovery": util,
-    "@lib/data/cart": {
+    "@lib/util/add-to-cart": {
+      recentlyAdded: () => false,
       addToCart: async (input) => {
         calls.push(input)
         if (fail) throw Error("stock changed")

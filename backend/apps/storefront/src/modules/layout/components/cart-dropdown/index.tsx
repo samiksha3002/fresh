@@ -20,10 +20,12 @@ import { Fragment, useEffect, useRef, useState } from "react"
 
 const CartDropdown = ({
   cart: cartState,
+  shownItems,
   initialItems,
   openOnLoad = false,
 }: {
   cart?: HttpTypes.StoreCart | null
+  shownItems?: number
   initialItems?: number
   openOnLoad?: boolean
 }) => {
@@ -90,7 +92,7 @@ const CartDropdown = ({
             className="hover:text-ui-fg-base"
             href="/cart"
             data-testid="nav-cart-link"
-          >{`Cart (${totalItems})`}</LocalizedClientLink>
+          >{`Cart (${shownItems ?? totalItems})`}</LocalizedClientLink>
         </PopoverButton>
         <Transition
           show={cartDropdownOpen}
@@ -207,6 +209,10 @@ const CartDropdown = ({
                   </LocalizedClientLink>
                 </div>
               </>
+            ) : shownItems ? (
+              <p role="status" className="py-16 text-center">
+                Adding your item to the cart…
+              </p>
             ) : (
               <div>
                 <div className="flex py-16 flex-col gap-y-4 items-center justify-center">

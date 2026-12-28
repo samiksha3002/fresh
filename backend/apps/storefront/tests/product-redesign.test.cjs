@@ -45,7 +45,7 @@ for (const countryCode of ['us', 'gb', 'au']) {
     const h = harness('modules/products/components/product-actions/index.tsx', {
       'next/navigation': { useParams: () => ({ countryCode }), usePathname: () => `/${countryCode}/products/fixture`, useSearchParams: () => new URLSearchParams('v_id=variant_1'), useRouter: () => ({ push: url => navigation.push(url) }) },
       '@lib/hooks/use-in-view': { useIntersection: () => true },
-      '@lib/data/cart': { addToCart: async input => { calls.push(JSON.parse(JSON.stringify(input))); return { id: 'cart_in_memory' } } },
+      '@lib/util/add-to-cart': { recentlyAdded: () => false, addToCart: async input => { calls.push(JSON.parse(JSON.stringify(input))); return { id: 'cart_in_memory' } } },
       '@lib/util/ecommerce': { productViewData: () => ({}), cartEcommerceData: () => ({}), trackEcommerce() {} },
     })
     let tree = h.render({ product })
@@ -70,7 +70,7 @@ for (const countryCode of ['us', 'gb', 'au']) {
     const h = harness('modules/products/components/product-actions/index.tsx', {
       'next/navigation': { useParams: () => ({ countryCode }), usePathname: () => '/', useSearchParams: () => new URLSearchParams(), useRouter: () => ({}) },
       '@lib/hooks/use-in-view': { useIntersection: () => false },
-      '@lib/data/cart': { addToCart: async () => { writes++ } },
+      '@lib/util/add-to-cart': { recentlyAdded: () => false, addToCart: async () => { writes++ } },
       '@lib/util/ecommerce': { productViewData: () => ({}) },
     })
     const tree = h.render({ product: { id: 'prod_fixture', variants: [variant] } })
@@ -89,7 +89,7 @@ test('only a real variant choice changes the product URL', () => {
     const h = harness('modules/products/components/product-actions/index.tsx', {
       'next/navigation': { useParams: () => ({ countryCode: 'us' }), usePathname: () => '/us/products/fixture', useSearchParams: () => new URLSearchParams(query), useRouter: () => ({ replace: url => replaced.push(url) }) },
       '@lib/hooks/use-in-view': { useIntersection: () => true },
-      '@lib/data/cart': { addToCart() {} },
+      '@lib/util/add-to-cart': { recentlyAdded: () => false, addToCart() {} },
       '@lib/util/ecommerce': { productViewData: () => ({}) },
     })
     const props = { product: { id: 'prod_fixture', variants, options: [{ id: 'size', title: 'Size' }] } }

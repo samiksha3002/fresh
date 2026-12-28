@@ -2,6 +2,8 @@ import styles from "./styles.module.css"
 import ItemsTemplate from "./items"
 import Summary from "./summary"
 import EmptyCartMessage from "../components/empty-cart-message"
+import AddingToCart from "../components/adding-to-cart"
+import { AddingState, countItems } from "@lib/util/adding-marker"
 import SignInPrompt from "../components/sign-in-prompt"
 import Divider from "@modules/common/components/divider"
 import { HttpTypes } from "@medusajs/types"
@@ -9,13 +11,16 @@ import { HttpTypes } from "@medusajs/types"
 const CartTemplate = ({
   cart,
   customer,
+  adding = null,
 }: {
   cart: HttpTypes.StoreCart | null
   customer: HttpTypes.StoreCustomer | null
+  adding?: AddingState
 }) => {
   return (
     <div className={styles.cart}>
       <div className={styles.container} data-testid="cart-container">
+        {adding && <AddingToCart state={adding} count={countItems(cart)} />}
         {cart?.items?.length ? (
           <div className={styles.columns}>
             <div className={styles.items}>
@@ -41,7 +46,7 @@ const CartTemplate = ({
           </div>
         ) : (
           <div>
-            <EmptyCartMessage />
+            {adding !== "adding" && <EmptyCartMessage />}
           </div>
         )}
       </div>

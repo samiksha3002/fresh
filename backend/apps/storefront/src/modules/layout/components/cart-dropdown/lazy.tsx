@@ -3,6 +3,13 @@
 import { ComponentProps, ComponentType, useEffect, useRef, useState } from "react"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { useFirstInteraction } from "@lib/hooks/use-first-interaction"
+import {
+  readCartCount,
+  setRenderedCount,
+  setSavedCount,
+  useCartActivity,
+} from "@lib/util/add-to-cart"
+import { useRouter } from "next/navigation"
 import type CartDropdown from "./index"
 
 type Props = ComponentProps<typeof CartDropdown>
@@ -15,6 +22,36 @@ export default function LazyCartDropdown({ cart }: Props) {
   const [Dropdown, setDropdown] = useState<ComponentType<Props> | null>(null)
   const totalItems =
     cart?.items?.reduce((count, item) => count + item.quantity, 0) || 0
+  const router = useRouter()
+  const { pending, saved } = useCartActivity()
+  const shownItems = (saved ?? totalItems) + pending
+
+  // Update the rest of the page, and drop copies made before the item was added.
+  useEffect(() => {
+    if (saved !== null) router.refresh()
+  }, [saved, router])
+
+  // The page caught up, or changed the cart itself: show its number again. If
+  // they differ, the page may have been rendered too early, so ask the store.
+  const latest = useRef(cart)
+  useEffect(() => {
+    setRenderedCount(totalItems)
+    const changed = latest.current !== cart
+    latest.current = cart
+    if (saved === null) return
+    if (saved === totalItems) return setSavedCount(null)
+    if (!changed && totalItems) return
+    let active = true
+    readCartCount().then((current) => {
+      if (!active || !current) return
+      if (current.count === totalItems) setSavedCount(null)
+      else if (current.count !== saved) setSavedCount(current.count)
+    })
+    return () => {
+      active = false
+    }
+  }, [cart, totalItems, saved])
+
   // Lets the panel notice an item that was added while it was downloading.
   const initialItems = useRef(totalItems)
   const show = () =>
@@ -32,7 +69,7 @@ export default function LazyCartDropdown({ cart }: Props) {
   }, [totalItems])
 
   if (Dropdown)
-    return <Dropdown cart={cart} initialItems={initialItems.current} openOnLoad={hovering.current} />
+    return <Dropdown cart={cart} shownItems={shownItems} initialItems={initialItems.current} openOnLoad={hovering.current} />
 
   return (
     <div
@@ -53,7 +90,7 @@ export default function LazyCartDropdown({ cart }: Props) {
             className="hover:text-ui-fg-base"
             href="/cart"
             data-testid="nav-cart-link"
-          >{`Cart (${totalItems})`}</LocalizedClientLink>
+          >{`Cart (${shownItems})`}</LocalizedClientLink>
         </button>
       </div>
     </div>

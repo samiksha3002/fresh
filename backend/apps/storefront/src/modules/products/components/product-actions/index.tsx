@@ -1,6 +1,6 @@
 "use client"
 
-import { addToCart } from "@lib/data/cart"
+import { addToCart, recentlyAdded } from "@lib/util/add-to-cart"
 import {
   cartEcommerceData,
   productViewData,
@@ -67,7 +67,9 @@ export default function ProductActions({
   const [isAdding, setIsAdding] = useState(false)
   const [quantity, setQuantity] = useState(1)
   const [cartError, setCartError] = useState("")
-  const [optimisticAdded, setOptimisticAdded] = useState(false)
+  const [optimisticAdded, setOptimisticAdded] = useState(() =>
+    recentlyAdded(product.variants?.map((variant) => variant.id) ?? [])
+  )
 
   const selectedVariant = useMemo(() => {
     if (!product.variants?.length) return undefined
@@ -170,6 +172,7 @@ export default function ProductActions({
       }
 
       setIsAdding(true)
+      setOptimisticAdded(false)
       setCartError("")
 
       try {
@@ -214,7 +217,7 @@ export default function ProductActions({
 
     const timeoutId = setTimeout(() => {
       setOptimisticAdded(false)
-    }, 1500)
+    }, 2500)
 
     return () => clearTimeout(timeoutId)
   }, [optimisticAdded])
@@ -358,6 +361,11 @@ export default function ProductActions({
       {cartError && (
         <p role="alert" className="text-sm text-red-700">
           {cartError}
+        </p>
+      )}
+      {isAdding && (
+        <p role="status" className="text-xs text-[#6f513b]">
+          Adding to your cart…
         </p>
       )}
       {optimisticAdded && (

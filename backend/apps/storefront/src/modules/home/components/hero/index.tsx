@@ -137,7 +137,11 @@ const Hero = () => {
             <div className="absolute inset-0 bg-[var(--kt-sand,#f2ece5)]">
               <ResponsiveHeroImage
                 src={activeSlide.after}
-                alt={`Skin after ${activeSlide.duration} of Kovea Touch`}
+                alt={
+                  activeSlide.duration
+                    ? `Skin after ${activeSlide.duration} of Kovea Touch`
+                    : "Skin after using Kovea Touch"
+                }
                 priority={currentSlide === 0}
                 sizes="(min-width: 1024px) 54vw, 100vw"
                 onError={hideBroken}
@@ -154,7 +158,11 @@ const Hero = () => {
             >
               <ResponsiveHeroImage
                 src={activeSlide.before}
-                alt={`Skin before Kovea Touch, ${activeSlide.concern}`}
+                alt={
+                  activeSlide.concern
+                    ? `Skin before Kovea Touch, ${activeSlide.concern}`
+                    : "Skin before using Kovea Touch"
+                }
                 priority={currentSlide === 0}
                 sizes="(min-width: 1024px) 54vw, 100vw"
                 onError={hideBroken}
