@@ -5,7 +5,6 @@ const render = cache(() => ({ guest: false }))
 
 export const GUEST_CACHE_TAG = "guest-catalog"
 export const GUEST_CACHE_SECONDS = 60
-export const GUEST_REVIEW_SECONDS = 3600
 
 // Wraps the entry points in app/guest so that catalogue reads made while
 // building a shared page may be reused. Shoppers' pages keep reading live data.
