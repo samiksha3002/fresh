@@ -1,6 +1,7 @@
 "use client"
 
 import Image from "next/image"
+import styles from "@modules/products/components/product-preview/styles.module.css"
 import { useState } from "react"
 import { useParams } from "next/navigation"
 import { addToCart } from "@lib/data/cart"
@@ -53,9 +54,9 @@ export default function HairProductCard({
   return (
     <article
       data-testid="hair-product-card"
-      className="flex h-full flex-col border border-[#ded8cf] bg-white"
+      className={styles.card}
     >
-      <div className="relative aspect-[4/5] bg-[#faf9f6]">
+      <div className={styles.media}>
         <LocalizedClientLink
           href={`/products/${product.handle}`}
           className="absolute inset-0"
@@ -123,18 +124,18 @@ export default function HairProductCard({
           </>
         )}
       </div>
-      <div className="flex flex-1 flex-col p-4">
+      <div className={styles.details}>
         <LocalizedClientLink
           href={`/products/${product.handle}`}
-          className="min-h-12 text-sm font-medium leading-6 text-[#302b27] hover:underline"
+          className={styles.title}
         >
           {product.title}
         </LocalizedClientLink>
-        <p className="mt-2 line-clamp-2 min-h-10 text-xs leading-5 text-[#766d62]">
+        <p className={styles.description}>
           {conciseDescription(product.description)}
         </p>
-        <div className="mt-4 flex-1">
-          <label className="block text-[10px] uppercase tracking-[0.14em] text-[#766d62]">
+        <div className={styles.options}>
+          <label className={styles.optionLabel}>
             Available size / option
             <select
               aria-label={`Size for ${product.title}`}
@@ -144,7 +145,7 @@ export default function HairProductCard({
                 setMessage("")
               }}
               disabled={adding || !variants.length}
-              className="mt-2 w-full border border-[#ded8cf] bg-white p-2 text-xs normal-case tracking-normal text-[#302b27]"
+              className={styles.select}
             >
               {!variants.length && <option value="">Unavailable</option>}
               {variants.map((item) => (
@@ -162,7 +163,7 @@ export default function HairProductCard({
             </select>
           </label>
         </div>
-        <p className="my-4 text-sm font-medium" data-testid="hair-price">
+        <p className={styles.hairPrice} data-testid="hair-price">
           {typeof price?.calculated_amount === "number" && price.currency_code
             ? new Intl.NumberFormat(
                 countryCode === "gb"
@@ -179,13 +180,13 @@ export default function HairProductCard({
           onClick={add}
           disabled={!available || adding}
           data-testid="hair-add-to-cart"
-          className="min-h-11 w-full border border-[#302b27] bg-[#302b27] px-3 py-3 text-xs uppercase tracking-[0.14em] text-white transition-colors hover:bg-[#67513f] disabled:cursor-not-allowed disabled:opacity-50"
+          className={styles.purchase}
         >
           {adding ? "Adding…" : available ? "Add to cart" : "Out of stock"}
         </button>
         <p
           role="status"
-          className="mt-2 min-h-5 text-xs leading-5 text-[#67513f]"
+          className={styles.status}
         >
           {message}
         </p>
