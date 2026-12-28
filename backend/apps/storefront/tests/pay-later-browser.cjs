@@ -91,7 +91,8 @@ async function main() {
       await page.goto(origin + "/" + country + "/checkout")
       await page.getByRole("heading", { name: "A thoughtful start to your routine" }).waitFor()
       const rejectAnalytics = page.getByRole("button", { name: "Reject analytics", exact: true })
-      if (await rejectAnalytics.isVisible()) await rejectAnalytics.click()
+      // The banner appears just after load and covers Place Order on mobile.
+      await rejectAnalytics.waitFor({ timeout: 10000 }); await rejectAnalytics.click()
       assert.equal(await page.locator('iframe[src*="stripe"],iframe[src*="paypal"],input[autocomplete="cc-number"]').count(), 0)
       assert.equal(await page.getByRole("button", { name: /^(Next|Continue)$/ }).count(), 0)
       await fill(page, country)
