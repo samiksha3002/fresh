@@ -64,6 +64,7 @@ const fixture = [
 ]
 function data(rows = fixture, error) {
   const calls = []
+  const details = []
   const productApi = {
     listProducts: async (input) => {
       calls.push(input)
@@ -82,6 +83,20 @@ function data(rows = fixture, error) {
     "server-only": {},
     react: { cache: (fn) => fn },
     "./products": productApi,
+    "@lib/util/guest-render": { GUEST_CACHE_TAG: "guest-catalog" },
+    "@lib/config": {
+      sdk: {
+        client: {
+          fetch: async (_url, { query }) => {
+            details.push(query)
+            return {
+              products: rows.slice(query.offset, query.offset + query.limit),
+              count: rows.length,
+            }
+          },
+        },
+      },
+    },
   })
   const api = load("lib/data/store-filters.ts", {
     "./discovery": discovery,
@@ -116,7 +131,7 @@ function data(rows = fixture, error) {
       },
     },
   })
-  return { ...api, calls }
+  return { ...api, calls, details }
 }
 test("target filters use explicit titles and catalog membership without broad ingredient guesses", () => {
   for (const [value, expected] of [
@@ -211,8 +226,12 @@ for (const country of ["us", "gb", "au"]) {
       api.calls.every(
         (call) =>
           call.countryCode === country &&
-          call.queryParams.fields.includes("*categories")
+          call.queryParams.fields.includes("*variants.calculated_price")
       )
+    )
+    assert.ok(
+      api.details.length &&
+        api.details.every((query) => query.fields.includes("*categories"))
     )
   })
 }

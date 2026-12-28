@@ -71,6 +71,17 @@ test("discovery traverses beyond 100, enforces publication, rejects duplicate/st
       "server-only": {},
       react: { cache: (fn) => fn },
       "./products": { listProducts },
+      "@lib/util/guest-render": { GUEST_CACHE_TAG: "guest-catalog" },
+      "@lib/config": {
+        sdk: {
+          client: {
+            fetch: async (_url, { query }) => ({
+              products: rows.slice(query.offset, query.offset + query.limit),
+              count: rows.length,
+            }),
+          },
+        },
+      },
     }).getDiscoveryCatalog
   const all = await api(async (input) => {
     calls.push(input)
