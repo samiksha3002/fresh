@@ -48,6 +48,7 @@ function fixture({ fetcher, products, overrides = {} } = {}) {
       module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true,
     } }).outputText
     vm.runInNewContext(code, { module, exports: module.exports, URL, URLSearchParams, AbortSignal, console, process: { env: {} }, require(name) {
+      if (name.endsWith(".module.css")) return { __esModule: true, default: {} }
       if (Object.hasOwn(dependencies, name)) return dependencies[name]
       if (name.startsWith("@lib/")) return load("lib/" + name.slice(5))
       if (name.startsWith("@modules/")) return load("modules/" + name.slice(9))

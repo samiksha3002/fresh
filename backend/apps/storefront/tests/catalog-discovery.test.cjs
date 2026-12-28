@@ -24,7 +24,11 @@ function load(file, mocks = {}) {
       Intl,
       console,
       require: (key) =>
-        Object.hasOwn(mocks, key) ? mocks[key] : createRequire(filename)(key),
+        Object.hasOwn(mocks, key)
+          ? mocks[key]
+          : key.endsWith(".module.css")
+            ? { __esModule: true, default: {} }
+            : createRequire(filename)(key),
     }
   )
   return module.exports
