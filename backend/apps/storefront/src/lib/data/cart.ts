@@ -330,6 +330,60 @@
       .catch(medusaError)
   }
 
+async function createCartWithItem({
+  variantId,
+  quantity,
+  countryCode,
+}: {
+  variantId: string
+  quantity: number
+  countryCode: string
+}) {
+  const [region, headers, locale] = await Promise.all([
+    getRegion(countryCode),
+    getAuthHeaders(),
+    getLocale(),
+  ])
+
+  if (!region) {
+    throw new Error(`Region not found for country code: ${countryCode}`)
+  }
+
+  const start = Date.now()
+
+  // Medusa checks publication and stock here just as it does for an added item.
+  const { cart } = await sdk.store.cart.create(
+    {
+      region_id: region.id,
+      locale: locale || undefined,
+      items: [{ variant_id: variantId, quantity }],
+    },
+    // Analytics uses verified, tax-exclusive line totals from the backend.
+    { fields: "+items.total,+items.tax_total" },
+    { ...headers }
+  )
+
+  console.log(`[CART] create cart with item: ${Date.now() - start}ms`)
+
+  // Adding to an existing cart refuses an item without a price in this country.
+  // Creating a cart has no such check, so never hand over a cart like that.
+  const item = cart?.items?.find((line) => line.variant_id === variantId)
+  if (
+    !item ||
+    typeof item.unit_price !== "number" ||
+    !Number.isFinite(item.unit_price) ||
+    cart.region_id !== region.id ||
+    cart.currency_code !== region.currency_code
+  ) {
+    throw new Error("This item is not available in this country")
+  }
+
+  await setCartId(cart.id)
+  revalidateTag(await getCacheTag("carts"))
+
+  return cart
+}
+
   /**
    * ============================================================
    * ADD TO CART
@@ -385,25 +439,23 @@
     )
 
     // --------------------------------------------------------
-    // Step 2: Create cart ONLY if there is no cart
+    // Step 2: The first item creates the cart, in a single request
     // --------------------------------------------------------
 
     if (!cartId) {
-      const createCartStart = Date.now()
-
-      const cart = await getOrSetCart(countryCode)
+      const cart = await createCartWithItem({
+        variantId,
+        quantity,
+        countryCode,
+      })
 
       console.log(
-        `[CART] create/get cart: ${
-          Date.now() - createCartStart
+        `[CART] TOTAL ADD TO CART: ${
+          Date.now() - totalStart
         }ms`
       )
 
-      if (!cart) {
-        throw new Error("Unable to create cart")
-      }
-
-      cartId = cart.id
+      return cart
     }
 
     // --------------------------------------------------------
