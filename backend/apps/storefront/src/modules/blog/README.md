@@ -27,7 +27,9 @@ browser history are not a live subscription to publication changes.
 
 The sitemap reads every published article in batches of 100 and adds its URL
 and modification date for supported countries intersected with actual regions.
-It preserves existing commerce URLs. A blog API outage omits article entries while retaining the existing commerce sitemap.
+It preserves existing commerce URLs. The sitemap is saved and
+refreshed in the background at most every five minutes; if a refresh fails, the
+last complete sitemap stays in place.
 
 ## Markdown and product links
 

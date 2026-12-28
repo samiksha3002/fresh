@@ -2,6 +2,7 @@ import { regionalAlternates } from "@lib/util/regional-alternates"
 import { getRegionalCountries } from "@lib/data/regional-indexing"
 import { Metadata } from "next"
 import { CanonicalSearchParams } from "@lib/util/canonical-url"
+import { getHomeSeo } from "@lib/util/home-seo"
 
 import FeaturedProducts from "@modules/home/components/featured-products"
 import HomeDiscovery from "@modules/home/components/discovery"
@@ -26,9 +27,7 @@ export async function generateMetadata(props: {
     props.searchParams,
   ])
   return {
-    title: "Kovea Touch | Skincare E-Commerce",
-    description:
-      "Discover our exclusive collections designed for modern skincare routine.",
+    ...getHomeSeo(countryCode),
     alternates: regionalAlternates(
       { countryCode, searchParams },
       await getRegionalCountries()

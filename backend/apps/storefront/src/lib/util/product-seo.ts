@@ -45,10 +45,18 @@ function unsuitable(text: string, title: string) {
   return medicalClaim.test(claims) || brands.some(brand => brand.test(copy) && !brand.test(name))
 }
 
+// Keeps the neutral line different in each market, like the prices it refers to.
+const marketDetails: Readonly<Record<string, string>> = {
+  us: " See available sizes, current USD price and US delivery information.",
+  gb: " See available sizes, current GBP price and UK delivery information.",
+  au: " See available sizes, current AUD price and Australian delivery information.",
+}
+
 // Reuse only text already shown on the product page; never generate claims.
-export function productMetaDescription(title: string, description?: string | null) {
+export function productMetaDescription(title: string, description?: string | null, countryCode?: string) {
   const shop = `Shop ${title.replace(/[\s.:…]+$/, "")} at Kovea Touch.`
-  const details = " See available sizes, current price and delivery information."
+  const details = countryCode && Object.prototype.hasOwnProperty.call(marketDetails, countryCode)
+    ? marketDetails[countryCode] : " See available sizes, current price and delivery information."
   const fallback = shop.length + details.length <= MAX_DESCRIPTION ? shop + details : shop
   const sentences: string[] = []
   let skipping = false
@@ -87,6 +95,6 @@ export function getProductSeo(handle: string, countryCode: string, productTitle:
 
   return approved || {
     title: `${productTitle} | Kovea Touch`,
-    description: productMetaDescription(productTitle, productDescription),
+    description: productMetaDescription(productTitle, productDescription, countryCode),
   }
 }

@@ -1,12 +1,21 @@
 import type { MetadataRoute } from "next"
+import { readForBuild } from "@lib/data/build-catalog"
 import { allPublishedBlogPosts } from "@lib/data/blog"
 import { getRegionalMarkets, hasCategoryProducts, listIndexableCategories, listIndexableProducts } from "@lib/data/regional-indexing"
 import { regionalAlternates } from "@lib/util/regional-alternates"
 
-export const dynamic = "force-dynamic"
-export const revalidate = 0
+// Reading the whole catalogue takes many backend calls, so crawlers get a saved
+// copy that is refreshed in the background. When a refresh fails because the
+// backend is slow or down, the last complete copy stays in place.
+export const dynamic = "force-static"
+export const revalidate = 300
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if (process.env.NEXT_PHASE !== "phase-production-build") return readSitemap()
+  return readForBuild("sitemap", readSitemap, (entries) => entries.length ? undefined : "empty sitemap")
+}
+
+async function readSitemap(): Promise<MetadataRoute.Sitemap> {
   const markets = await getRegionalMarkets()
   const countries = Array.from(markets.keys())
   const [categories, posts] = await Promise.all([listIndexableCategories(), allPublishedBlogPosts()])
@@ -30,10 +39,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   for (const post of posts) add(["blog", post.slug], countries, post.updated_at)
   const products = new Map<string, string[]>()
   const stocked = new Map<string, string[]>()
-  for (const regionId of Array.from(new Set(markets.values()))) {
+  const regionIds = Array.from(new Set(markets.values()))
+  // A failed read throws, so an outage never publishes a sitemap without categories.
+  const catalogs = await Promise.all(regionIds.map((regionId) => listIndexableProducts(regionId)))
+  for (const [index, regionId] of Array.from(regionIds.entries())) {
     const regionCountries = Array.from(markets).filter(([, id]) => id === regionId).map(([country]) => country)
-    // A failed read throws, so an outage never publishes a sitemap without categories.
-    const regional = await listIndexableProducts(regionId)
+    const regional = catalogs[index]
     for (const { handle } of categories) if (hasCategoryProducts(regional, handle)) stocked.set(handle, [...(stocked.get(handle) || []), ...regionCountries])
     for (const product of regional) products.set(product.handle, [...(products.get(product.handle) || []), ...regionCountries])
   }

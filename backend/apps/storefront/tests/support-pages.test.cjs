@@ -89,6 +89,7 @@ test("replaced product redirects are permanent, regional and query-preserving be
     "next/server": { NextResponse: { redirect: (url, status) => ({ status, location: String(url) }) } },
   })
   for (const [from, to] of [
+    ["benzac-ac-5-gel", "benzoyl-peroxide-acne-treatment-benzac-ac-5-gel"],
     ["cosrx-salicylic-acid-daily-gentle-cleanser", "salicylic-acid-cleanser-cosrx"],
     ["panoxyl-4-benzoyl-peroxide-acne-creamy-wash-gentle-ph-balanced", "panoxyl-acne-creamy-wash-6-oz-30316022706"],
   ]) for (const country of ["us", "gb", "au"]) {

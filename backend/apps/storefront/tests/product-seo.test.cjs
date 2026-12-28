@@ -112,3 +112,21 @@ test("medical claims and other brands' copy use the neutral description", () => 
   assert.equal(productMetaDescription("L'Oreal Paris Bright Kit", loreal), loreal)
   assert.match(productMetaDescription("Brand Gel", loreal), neutral)
 })
+
+test("the neutral description names each market's currency and fits the snippet length", () => {
+  const lines = ["us", "gb", "au"].map(country => getProductSeo("unrelated-product", country, "Original Product").description)
+  assert.equal(new Set(lines).size, 3)
+  for (const [index, currency] of ["USD", "GBP", "AUD"].entries()) {
+    assert.ok(lines[index].includes(currency))
+    assert.ok(lines[index].length <= 155)
+  }
+  assert.equal(getProductSeo("unrelated-product", "gb", "Long ".repeat(20) + "Name").description, "Shop " + "Long ".repeat(20) + "Name at Kovea Touch.")
+})
+
+test("each homepage has its own title and description within search result lengths", () => {
+  const { getHomeSeo } = load("lib/util/home-seo.ts", {})
+  const pages = ["us", "gb", "au"].map(getHomeSeo)
+  for (const key of ["title", "description"]) assert.equal(new Set(pages.map(page => page[key])).size, 3)
+  for (const page of pages) assert.ok(page.title.length <= 60 && page.description.length <= 155, page.title)
+  assert.equal(getHomeSeo("constructor"), getHomeSeo("us"))
+})

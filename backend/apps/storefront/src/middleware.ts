@@ -12,6 +12,7 @@ const unprefixedRoutes = new Set([
 
 // Retired product handles and the listing that replaced each one.
 const replacedProducts = new Map([
+  ["benzac-ac-5-gel", "benzoyl-peroxide-acne-treatment-benzac-ac-5-gel"],
   ["cosrx-salicylic-acid-daily-gentle-cleanser", "salicylic-acid-cleanser-cosrx"],
   ["panoxyl-4-benzoyl-peroxide-acne-creamy-wash-gentle-ph-balanced", "panoxyl-acne-creamy-wash-6-oz-30316022706"],
 ])
