@@ -74,7 +74,7 @@ export default async function PaginatedProducts({
   return (
     <>
       <ul
-        className="grid grid-cols-2 w-full md:grid-cols-3 gap-x-3 gap-y-5 md:gap-x-6 md:gap-y-8"
+        className="grid grid-cols-2 w-full md:grid-cols-3 gap-3 md:gap-4"
         data-testid="products-list"
       >
         {products.map((p) => {

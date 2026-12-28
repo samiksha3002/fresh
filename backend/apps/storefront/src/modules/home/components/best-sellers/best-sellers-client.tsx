@@ -2,6 +2,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import styles from "@modules/products/components/product-preview/styles.module.css"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 type BestSellerProduct = {
@@ -74,11 +75,11 @@ export default function BestSellersClient({ products }: Props) {
 
           {/* PRODUCT GRID */}
           <div className="border-t border-[var(--kt-border)] pb-12 pt-7 sm:pb-14 sm:pt-9 md:pb-16">
-            <div className="grid grid-cols-2 gap-x-3 gap-y-9 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-10">
+            <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
               {products.map((product) => (
                 <article
                   key={product.id}
-                  className="group min-w-0"
+                  className={`group ${styles.card}`}
                 >
                   {/* PRODUCT IMAGE */}
                   <div className="relative overflow-hidden bg-[var(--kt-white)]">
@@ -87,7 +88,7 @@ export default function BestSellersClient({ products }: Props) {
                       className="block"
                       aria-label={`View ${product.title}`}
                     >
-                      <div className="relative flex aspect-[4/3.8] items-center justify-center overflow-hidden">
+                      <div className={styles.media}>
                         {product.thumbnail ? (
                           <img
                             src={product.thumbnail}
@@ -110,34 +111,23 @@ export default function BestSellersClient({ products }: Props) {
                       Bestseller
                     </span>
 
-                    {/* QUICK VIEW: HOVER ON DESKTOP, VISIBLE ON TOUCH */}
-                    <div className="absolute inset-x-0 bottom-0 p-2 sm:p-3">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedProduct(product)}
-                        aria-label={`Quick view ${product.title}`}
-                        className="flex w-full translate-y-0 items-center justify-center gap-2 bg-[var(--kt-primary)] px-3 py-3 text-[9px] font-medium uppercase tracking-[0.16em] text-white opacity-100 transition-all duration-300 hover:bg-[var(--kt-accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--kt-accent)] sm:translate-y-3 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100 sm:group-focus-within:translate-y-0 sm:group-focus-within:opacity-100"
-                      >
-                        Quick View
-                        <span aria-hidden="true">↗</span>
-                      </button>
-                    </div>
+
                   </div>
 
                   {/* PRODUCT DETAILS */}
-                  <div className="pt-3 sm:pt-4">
+                  <div className={styles.details}>
                     <LocalizedClientLink
                       href={`/products/${product.handle}`}
                       className="block"
                     >
-                      <h3 className="line-clamp-2 min-h-[2.7em] text-[13px] font-medium leading-[1.4] text-[var(--kt-primary)] transition-colors duration-300 group-hover:text-[var(--kt-accent)] sm:text-[15px]">
+                      <h3 className={styles.title}>
                         {product.title}
                       </h3>
                     </LocalizedClientLink>
 
-                    <div className="mt-2 flex items-center justify-between gap-2">
+                    <div className="mt-auto flex items-center justify-between gap-2 pt-2">
                       {product.price && (
-                        <p className="text-[13px] font-semibold text-[var(--kt-primary)] sm:text-[14px]">
+                        <p className={styles.price}>
                           {product.price}
                         </p>
                       )}
@@ -151,6 +141,18 @@ export default function BestSellersClient({ products }: Props) {
                       </LocalizedClientLink>
                     </div>
                   </div>
+                    {/* QUICK VIEW: HOVER ON DESKTOP, VISIBLE ON TOUCH */}
+                    <div className="px-3 pb-3">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProduct(product)}
+                        aria-label={`Quick view ${product.title}`}
+                        className={styles.purchase}
+                      >
+                        Quick View
+                        <span aria-hidden="true">↗</span>
+                      </button>
+                    </div>
                 </article>
               ))}
             </div>

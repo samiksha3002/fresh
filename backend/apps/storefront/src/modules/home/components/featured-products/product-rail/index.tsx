@@ -74,14 +74,14 @@ export default async function ProductRail({
         ===================================================== */}
         <div className="border-t border-[#25231f]/8 px-5 py-10 sm:px-8 sm:py-12 lg:px-0 lg:py-14">
 
-          <ul className="grid grid-cols-2 gap-x-5 gap-y-14 sm:gap-x-8 sm:gap-y-16 lg:grid-cols-4 lg:gap-x-10 lg:gap-y-20">
+          <ul className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
 
             {pricedProducts.map((product) => (
               <li
                 key={product.id}
                 className="group min-w-0"
               >
-                <div className="transition-transform duration-500 group-hover:-translate-y-1">
+                <div className="h-full transition-transform duration-500 group-hover:-translate-y-1">
 
                   <ProductPreview
                     product={product}

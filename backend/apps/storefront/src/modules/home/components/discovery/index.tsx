@@ -125,7 +125,7 @@ export default async function HomeDiscovery({
               Explore the store →
             </LocalizedClientLink>
           </div>
-          <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
+          <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
             {featured.map((product) => (
               <li key={product.id}>
                 <ProductPreview product={product} region={region} spacious />
@@ -233,7 +233,7 @@ export default async function HomeDiscovery({
               </LocalizedClientLink>
             </div>
           </div>
-          <ul className="grid grid-cols-2 gap-3 md:order-1 md:gap-5">
+          <ul className="grid grid-cols-2 gap-3 md:order-1 md:gap-4">
             {korean.map((product) => (
               <li key={product.id}>
                 <ProductPreview product={product} region={region} spacious />

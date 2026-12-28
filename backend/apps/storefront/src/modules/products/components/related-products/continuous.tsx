@@ -45,7 +45,7 @@ export default function ContinuousRelatedProducts({ productId, countryCode, regi
       <h2 className="text-2xl-regular text-ui-fg-base">Related products</h2>
       <p className="mt-3 text-gray-600">You might also want to check out these products.</p>
     </div>
-    <ul className="grid grid-cols-2 small:grid-cols-3 medium:grid-cols-4 gap-x-6 gap-y-8">
+    <ul className="grid grid-cols-2 small:grid-cols-3 medium:grid-cols-4 gap-3 md:gap-4">
       {items.map(item => <li key={item.id} data-related-product-id={item.id} style={{ contentVisibility: "auto", containIntrinsicSize: "auto 450px" }}><ProductPreview product={item} region={region} /></li>)}
     </ul>
     <div ref={sentinel} className="mt-8 text-center" aria-live="polite" aria-busy={loading}>

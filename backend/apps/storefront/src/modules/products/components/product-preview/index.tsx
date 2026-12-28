@@ -9,6 +9,7 @@ import { getProductPrice } from "@lib/util/get-product-price"
 import Thumbnail from "../thumbnail"
 import PreviewPrice from "./price"
 import Image from "next/image"
+import styles from "./styles.module.css"
 
 export default function ProductPreview({
   product,
@@ -38,19 +39,15 @@ export default function ProductPreview({
       <ProductCardEvents data={productViewData(product)} />
       <article
         data-testid="product-wrapper"
-        className="flex h-full flex-col overflow-hidden rounded-sm border border-[#e9e3dc] bg-white transition-all duration-300 hover:border-[#c9b49d] hover:shadow-[0_8px_30px_rgba(64,45,28,0.07)]"
+        className={styles.card}
       >
         {/* Product image */}
         <div
-          className={
-            spacious
-              ? "relative bg-white p-0.5"
-              : "relative bg-[#f8f6f2] p-3 sm:p-4"
-          }
+          className={styles.media}
         >
-          <div className="aspect-[4/5] overflow-hidden bg-white">
+          <div className={styles.imageFrame}>
             {spacious && (product.thumbnail || product.images?.[0]?.url) ? (
-              <div className="relative h-full w-full aspect-[4/5]">
+              <div className={styles.imageFrame}>
                 <Image
                   src={(product.thumbnail || product.images![0].url)!}
                   alt={product.title}
@@ -71,25 +68,25 @@ export default function ProductPreview({
         </div>
 
         {/* Product information */}
-        <div className="flex flex-1 flex-col px-3 pb-4 pt-4 sm:px-4 sm:pb-5">
+        <div className={styles.details}>
           {brand && (
-            <Text className="mb-1.5 text-[10px] font-medium uppercase tracking-[0.16em] text-[#8b7865]">
+            <Text className={styles.brand}>
               {brand}
             </Text>
           )}
 
           <Text
-            className="line-clamp-2 min-h-[2.8rem] text-sm leading-5 text-[#302b27] transition-colors group-hover:text-[#967354]"
+            className={styles.title}
             data-testid="product-title"
           >
             {product.title}
           </Text>
 
-          <div className="mt-3">
+          <div className={styles.priceRow}>
             {cheapestPrice && <PreviewPrice price={cheapestPrice} />}
           </div>
 
-          <div className="mt-4 flex min-h-10 items-center justify-center border border-[#b8a38e] px-3 py-2 text-center text-xs font-medium uppercase tracking-[0.12em] text-[#3b342e] transition-colors duration-200 group-hover:bg-[#3b342e] group-hover:text-white">
+          <div className={styles.action}>
             View Product
           </div>
         </div>

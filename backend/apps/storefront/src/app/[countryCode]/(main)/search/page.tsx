@@ -45,7 +45,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
         <>
           <p role="status" className="mb-6">{result!.response.count} results for “{term}”</p>
           {result!.response.count === 0 && <p>No products found. Try another search.</p>}
-          <ul className="grid grid-cols-2 small:grid-cols-3 medium:grid-cols-4 gap-x-6 gap-y-10" data-testid="search-results">
+          <ul className="grid grid-cols-2 small:grid-cols-3 medium:grid-cols-4 gap-3 md:gap-4" data-testid="search-results">
             {result!.response.products.map(product => (
               <li key={product.id}><ProductPreview product={product} region={region} /></li>
             ))}

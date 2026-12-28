@@ -1,5 +1,6 @@
-import { Text, clx } from "@medusajs/ui"
+import { Text } from "@medusajs/ui"
 import { VariantPrice } from "types/global"
+import styles from "./styles.module.css"
 
 export default function PreviewPrice({ price }: { price: VariantPrice }) {
   if (!price) {
@@ -10,16 +11,14 @@ export default function PreviewPrice({ price }: { price: VariantPrice }) {
     <>
       {price.price_type === "sale" && (
         <Text
-          className="line-through text-ui-fg-muted"
+          className={styles.originalPrice}
           data-testid="original-price"
         >
           {price.original_price}
         </Text>
       )}
       <Text
-        className={clx("text-ui-fg-muted", {
-          "text-ui-fg-interactive": price.price_type === "sale",
-        })}
+        className={styles.price}
         data-testid="price"
       >
         {price.calculated_price}
