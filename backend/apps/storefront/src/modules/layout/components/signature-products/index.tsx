@@ -18,7 +18,7 @@ export default function SignatureProducts() {
           <ResponsiveHeroImage
             src="/full face.png"
             alt="Kovea Touch signature skincare collection"
-            priority
+            priority={false}
             sizes="(max-width: 767px) 150vw, 100vw"
             className="object-cover transition-transform duration-700 group-hover:scale-[1.02]"
           />
