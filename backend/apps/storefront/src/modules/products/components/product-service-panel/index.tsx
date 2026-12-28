@@ -4,6 +4,7 @@ import { businessContact } from "@lib/business-contact"
 import { useState, useTransition } from "react"
 import { updateRegion } from "@lib/data/cart"
 import Link from "next/link"
+import styles from "./styles.module.css"
 
 const markets = { us: "United States", gb: "United Kingdom", au: "Australia" }
 
@@ -57,7 +58,7 @@ export default function ProductServicePanel({
   return (
     <aside
       aria-label="Delivery and customer care"
-      className="space-y-3 md:col-start-2 xl:col-auto"
+      className={`space-y-3 md:col-start-2 xl:col-auto ${styles.panel}`}
     >
       <div className="border border-[#ded6cd] bg-[#f8f5f0] p-5">
         <p className="text-[10px] uppercase tracking-[0.2em] text-[#96745c]">
