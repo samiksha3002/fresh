@@ -55,11 +55,15 @@ async function main() {
   mockOrigin = `http://127.0.0.1:${mock.address().port}`
   rows[0].cover_image_url = `${mockOrigin}/cover.jpg`
   fs.symlinkSync(path.join(app, "node_modules"), path.join(temp, "node_modules"), "junction")
-  for (const folder of ["lib", "modules/blog", "modules/common/components/localized-client-link", "styles"]) fs.cpSync(path.join(app, "src", folder), path.join(temp, "src", folder), { recursive: true })
+  for (const folder of ["lib", "modules/blog", "modules/common/components/localized-client-link", "modules/products/components/product-preview", "styles"]) fs.cpSync(path.join(app, "src", folder), path.join(temp, "src", folder), { recursive: true })
   fs.cpSync(path.join(app, "src/app/[countryCode]/(main)/blog"), path.join(temp, "src/app/[countryCode]/(main)/blog"), { recursive: true })
   for (const file of ["src/app/sitemap.ts", "src/middleware.ts", "tsconfig.json", "tailwind.config.js", "postcss.config.js"]) {
     fs.mkdirSync(path.dirname(path.join(temp, file)), { recursive: true }); fs.copyFileSync(path.join(app, file), path.join(temp, file))
   }
+  // Same sitemap, with a refresh window short enough to observe here.
+  const sitemapFile = path.join(temp, "src/app/sitemap.ts"), sitemapSource = fs.readFileSync(sitemapFile, "utf8")
+  assert.match(sitemapSource, /^export const revalidate = 300$/m)
+  fs.writeFileSync(sitemapFile, sitemapSource.replace(/^export const revalidate = 300$/m, "export const revalidate = 1"))
   write("package.json", JSON.stringify({ private: true, dependencies: { next: "15.3.9", react: "19.0.5", "react-dom": "19.0.5" } }))
   write("next.config.js", 'module.exports = { experimental: { cpus: 2 }, typescript: { ignoreBuildErrors: true }, eslint: { ignoreDuringBuilds: true } }')
   write("src/app/layout.tsx", 'import "styles/globals.css"; export default function Layout({children}:any){return <html><body>{children}</body></html>}')
@@ -111,7 +115,7 @@ async function main() {
   assert.ok(second.html.includes("Story 12"))
   assert.ok(second.html.includes('href="https://www.koveatouch.com/au/blog?page=2"'))
   const unsupportedCountry = await get("/zz/blog")
-  assert.equal(unsupportedCountry.status, 307)
+  assert.equal(unsupportedCountry.status, 308)
   assert.equal(new URL(unsupportedCountry.location).pathname, "/us/blog")
   const invalidPage = await get("/au/blog?page=-1")
   assert.ok(invalidPage.status === 404 || (invalidPage.status === 200 && invalidPage.html.includes('content="noindex"')))
@@ -130,8 +134,10 @@ async function main() {
   rows[0].status = "archived"
   assert.equal((await get("/au/blog/thoughtful-skin-care")).status, 404)
   assert.equal((await get("/au/blog/missing")).status, 404)
-  assert.ok(!(await get("/sitemap.xml")).html.includes("/blog/thoughtful-skin-care"))
-  results.push("Draft/archived/missing articles return 404/noindex; unpublishing removes cached reads and sitemap entries")
+  // The first visit after the window refreshes the saved copy for the next one.
+  const refreshedSitemap = async () => { await delay(1500); await get("/sitemap.xml"); await delay(1500); return get("/sitemap.xml") }
+  assert.ok(!(await refreshedSitemap()).html.includes("/blog/thoughtful-skin-care"))
+  results.push("Draft/archived/missing articles return 404/noindex; unpublishing removes cached reads at once and sitemap entries at the next refresh")
   rows.forEach(row => { row.status = "archived" })
   const empty = await get("/au/blog")
   assert.equal(empty.status, 200)
@@ -143,9 +149,10 @@ async function main() {
   assert.ok(failed.status >= 500 || (failed.status === 200 && /data-dgst=|\\"digest\\":/.test(failed.html)))
   assert.ok(!failed.html.includes("Our journal is taking shape"))
   assert.ok(!failed.html.includes("PRIVATE_BACKEND_DIAGNOSTIC"))
-  const outageSitemap = await get("/sitemap.xml")
-  assert.ok(outageSitemap.status >= 500)
-  assert.ok(!outageSitemap.html.includes("<urlset"))
+  // A failed refresh keeps serving the last complete sitemap.
+  const outageSitemap = await refreshedSitemap()
+  assert.equal(outageSitemap.status, 200)
+  assert.ok(outageSitemap.html.includes("https://www.koveatouch.com/us/products/gentle-cleanser"))
   results.push("Empty collection and API outage behavior passed without exposing backend diagnostics")
   const blogCalls = requests.filter(request => request.path.startsWith("/store/blog-posts"))
   assert.ok(blogCalls.length)

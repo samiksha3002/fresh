@@ -19,5 +19,6 @@ export async function POST(request: Request) {
   revalidateTag("regions")
   revalidateTag(GUEST_CACHE_TAG)
   revalidatePath("/guest/[countryCode]", "layout")
+  revalidatePath("/sitemap.xml")
   return reply(200, { revalidated: true })
 }
