@@ -9,7 +9,7 @@ export default function ScrollNav({
   children: ReactNode
 }) {
   const [visible, setVisible] = useState(true)
-  const [headerSpace, setHeaderSpace] = useState(148)
+  const [headerSpace, setHeaderSpace] = useState<number>()
   const headerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -106,6 +106,6 @@ export default function ScrollNav({
     >
       {children}
     </div>
-    <div className="w-full" style={{ height: headerSpace }} aria-hidden="true" />
+    <div className="h-[200px] w-full sm:h-[170px] xl:h-[148px]" style={{ height: headerSpace }} aria-hidden="true" />
   </>)
 }
