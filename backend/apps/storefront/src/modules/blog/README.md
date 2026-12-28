@@ -19,8 +19,12 @@ added. Responses are validated and nonpublished articles are never rendered.
 404 means missing/unpublished; malformed responses and upstream failures use the
 retry error boundary rather than a successful empty state.
 
-Blog API fetches use `cache: "no-store"` with a 10 second abort signal so a new
-request reflects unpublishing immediately. React `cache` deduplicates metadata
+The first listing page and articles are shared, like the other public pages: they
+are saved and refreshed in the background at most every 60 seconds, so an
+unpublished article disappears within about a minute of the next visit, or at
+once through `/api/revalidate`. If a refresh fails, the last complete page stays.
+Later listing pages, and shoppers with a cart or login, still read live data with
+a 10 second abort signal. React `cache` deduplicates metadata
 and content reads within a render. Existing region/product cache conventions
 are preserved. Next's framework control-flow errors are rethrown. Open pages and
 browser history are not a live subscription to publication changes.

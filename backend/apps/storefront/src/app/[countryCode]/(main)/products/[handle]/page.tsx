@@ -169,7 +169,7 @@ export default async function ProductPage(
 
   return (
     <>
-    {structuredData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeProductJsonLd(structuredData) }} />}
+    {structuredData && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeProductJsonLd({ ...structuredData, description: getProductSeo(params.handle, params.countryCode, pricedProduct.title, pricedProduct.description).description }) }} />}
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeProductJsonLd(breadcrumbs(params.countryCode, [{ name: "Store", segments: ["store"] }, { name: pricedProduct.title, segments: ["products", params.handle] }])) }} />
     <ProductTemplate
       product={pricedProduct}

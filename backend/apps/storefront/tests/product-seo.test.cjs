@@ -18,7 +18,7 @@ function load(file, mocks) {
   } })
   return module.exports
 }
-const { getProductSeo, productMetaDescription } = load("lib/util/product-seo.ts", { "./regional-product-seo.json": approved })
+const { getProductSeo, productMetaDescription } = load("lib/util/product-seo.ts", { "./regional-product-seo.json": approved, "./market-name": load("lib/util/market-name.ts", {}) })
 
 test("75 approved pairs have unique titles and descriptions and exact region scoping", () => {
   const entries = Object.values(approved).flatMap(value => Object.values(value))
@@ -36,7 +36,7 @@ const heldHandles = ["kojiglo-forte-cream-pigmentation", "cos-de-baha-retinol-se
 test("all 21 held pairs and unrelated/inherited keys retain their fallback", () => {
   for (const handle of [...heldHandles, "unrelated-product", "toString", "constructor", "__proto__"]) for (const country of ["us", "gb", "au"]) {
     const result = getProductSeo(handle, country, "Original Product")
-    assert.equal(result.title, "Original Product | Kovea Touch")
+    assert.equal(result.title, `Original Product | Kovea Touch ${{ us: "US", gb: "UK", au: "AU" }[country]}`)
     assert.match(result.description, /^Shop Original Product at Kovea Touch\./)
   }
   assert.equal(getProductSeo(Object.keys(approved)[0], "toString", "Original").description, productMetaDescription("Original"))
@@ -129,4 +129,9 @@ test("each homepage has its own title and description within search result lengt
   for (const key of ["title", "description"]) assert.equal(new Set(pages.map(page => page[key])).size, 3)
   for (const page of pages) assert.ok(page.title.length <= 60 && page.description.length <= 155, page.title)
   assert.equal(getHomeSeo("constructor"), getHomeSeo("us"))
+})
+
+test("product and category titles name the market; unknown markets keep the plain shop name", () => {
+  const { marketName } = load("lib/util/market-name.ts", {})
+  assert.deepEqual(["us", "gb", "au", "ca", "constructor"].map(marketName), ["Kovea Touch US", "Kovea Touch UK", "Kovea Touch AU", "Kovea Touch", "Kovea Touch"])
 })

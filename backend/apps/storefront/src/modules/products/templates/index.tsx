@@ -90,6 +90,7 @@ export default async function ProductTemplate({
                 href={`/${countryCode}/store?brand=${encodeURIComponent(
                   brand
                 )}`}
+                rel="nofollow"
                 className="mb-3 inline-block text-[11px] uppercase tracking-[0.22em] text-[#96745c] underline-offset-4 hover:underline"
               >
                 {brand}

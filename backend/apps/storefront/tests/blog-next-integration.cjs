@@ -57,6 +57,15 @@ async function main() {
   fs.symlinkSync(path.join(app, "node_modules"), path.join(temp, "node_modules"), "junction")
   for (const folder of ["lib", "modules/blog", "modules/common/components/localized-client-link", "modules/products/components/product-preview", "styles"]) fs.cpSync(path.join(app, "src", folder), path.join(temp, "src", folder), { recursive: true })
   fs.cpSync(path.join(app, "src/app/[countryCode]/(main)/blog"), path.join(temp, "src/app/[countryCode]/(main)/blog"), { recursive: true })
+  fs.cpSync(path.join(app, "src/app/guest/[countryCode]/(main)/blog"), path.join(temp, "src/app/guest/[countryCode]/(main)/blog"), { recursive: true })
+  // Shared pages with a refresh window short enough to observe here.
+  for (const file of ["page.tsx", "[slug]/page.tsx"]) {
+    const target = path.join(temp, "src/app/guest/[countryCode]/(main)/blog", file), source = fs.readFileSync(target, "utf8")
+    assert.match(source, /^export const revalidate = 60$/m)
+    fs.writeFileSync(target, source.replace(/^export const revalidate = 60$/m, "export const revalidate = 1"))
+  }
+  const renderFile = path.join(temp, "src/lib/util/guest-render.ts")
+  fs.writeFileSync(renderFile, fs.readFileSync(renderFile, "utf8").replace("GUEST_CACHE_SECONDS = 60", "GUEST_CACHE_SECONDS = 1"))
   for (const file of ["src/app/sitemap.ts", "src/middleware.ts", "tsconfig.json", "tailwind.config.js", "postcss.config.js"]) {
     fs.mkdirSync(path.dirname(path.join(temp, file)), { recursive: true }); fs.copyFileSync(path.join(app, file), path.join(temp, file))
   }
@@ -68,6 +77,8 @@ async function main() {
   write("next.config.js", 'module.exports = { experimental: { cpus: 2 }, typescript: { ignoreBuildErrors: true }, eslint: { ignoreDuringBuilds: true } }')
   write("src/app/layout.tsx", 'import "styles/globals.css"; export default function Layout({children}:any){return <html><body>{children}</body></html>}')
   write("src/app/[countryCode]/(main)/layout.tsx", 'export default function Layout({children}:any){return <main>{children}</main>}')
+  write("src/app/guest/[countryCode]/layout.tsx", 'export const dynamic = "force-static"; export const revalidate = 1; export default function Layout({children}:any){return children}')
+  write("src/app/guest/[countryCode]/(main)/layout.tsx", 'export { default } from "app/[countryCode]/(main)/layout"')
   const env = { ...process.env, MEDUSA_BACKEND_URL: mockOrigin, NEXT_PUBLIC_MEDUSA_BACKEND_URL: mockOrigin, NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY: "pk_local_blog_fixture", NEXT_PUBLIC_DEFAULT_REGION: "us", NEXT_PUBLIC_SUPPORTED_COUNTRIES: "us,au", NEXT_TELEMETRY_DISABLED: "1", NODE_ENV: "production" }
   console.log("Building actual blog routes with loopback API fixturesâ€¦")
   await run(["build"], env)
@@ -76,8 +87,9 @@ async function main() {
   await new Promise(resolve => portServer.listen(0, "127.0.0.1", resolve))
   const port = portServer.address().port
   await new Promise(resolve => portServer.close(resolve))
-  const origin = `http://127.0.0.1:${port}`
-  serverProcess = spawn(process.execPath, [require.resolve("next/dist/bin/next"), "start", "-p", String(port), "-H", "127.0.0.1"], { cwd: temp, env, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] })
+  // Rewrites to the shared pages must stay on the host the server knows itself by.
+  const origin = `http://localhost:${port}`
+  serverProcess = spawn(process.execPath, [require.resolve("next/dist/bin/next"), "start", "-p", String(port), "-H", "localhost"], { cwd: temp, env, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] })
   serverProcess.stdout.on("data", b => { serverOutput += b }); serverProcess.stderr.on("data", b => { serverOutput += b })
   for (let attempt = 0; attempt < 80; attempt++) {
     try { const response = await fetch(`${origin}/us/blog`); if (response.ok) break } catch {}
@@ -87,7 +99,7 @@ async function main() {
   const get = async url => { const response = await fetch(origin + url, { headers: { "User-Agent": "Googlebot" }, redirect: "manual" }); return { status: response.status, location: response.headers.get("location"), html: await response.text() } }
   const countryRedirect = await get("/blog?page=2")
   assert.equal(countryRedirect.status, 307)
-  const redirected = new URL(countryRedirect.location)
+  const redirected = new URL(countryRedirect.location, origin)
   assert.equal(redirected.pathname + redirected.search, "/us/blog?page=2")
   assert.ok(["127.0.0.1", "localhost"].includes(redirected.hostname))
   for (const country of ["us", "au"]) {
@@ -116,7 +128,7 @@ async function main() {
   assert.ok(second.html.includes('href="https://www.koveatouch.com/au/blog?page=2"'))
   const unsupportedCountry = await get("/zz/blog")
   assert.equal(unsupportedCountry.status, 308)
-  assert.equal(new URL(unsupportedCountry.location).pathname, "/us/blog")
+  assert.equal(new URL(unsupportedCountry.location, origin).pathname, "/us/blog")
   const invalidPage = await get("/au/blog?page=-1")
   assert.ok(invalidPage.status === 404 || (invalidPage.status === 200 && invalidPage.html.includes('content="noindex"')))
   const sitemap = await get("/sitemap.xml")
@@ -125,32 +137,37 @@ async function main() {
   assert.ok(sitemap.html.includes("https://www.koveatouch.com/us/products/gentle-cleanser"))
   assert.ok(!sitemap.html.includes("/zz/"))
   results.push("Pagination, invalid countries/pages and complete regional sitemap passed")
+  // The first visit after the window refreshes the saved copy for the next one.
+  const refreshed = async url => { for (let visit = 0; visit < 3; visit++) { await delay(1500); await get(url) } return get(url) }
   rows[0].status = "draft"
-  const hidden = await get("/au/blog/thoughtful-skin-care")
+  const hidden = await refreshed("/au/blog/thoughtful-skin-care")
   assert.equal(hidden.status, 404)
   assert.ok(hidden.html.includes('content="noindex"'))
   assert.ok(!hidden.html.includes('type="application/ld+json"'))
-  assert.ok(!(await get("/au/blog")).html.includes("Thoughtful skin care"))
+  assert.ok(!(await refreshed("/au/blog")).html.includes("Thoughtful skin care"))
   rows[0].status = "archived"
   assert.equal((await get("/au/blog/thoughtful-skin-care")).status, 404)
   assert.equal((await get("/au/blog/missing")).status, 404)
-  // The first visit after the window refreshes the saved copy for the next one.
-  const refreshedSitemap = async () => { await delay(1500); await get("/sitemap.xml"); await delay(1500); return get("/sitemap.xml") }
-  assert.ok(!(await refreshedSitemap()).html.includes("/blog/thoughtful-skin-care"))
-  results.push("Draft/archived/missing articles return 404/noindex; unpublishing removes cached reads at once and sitemap entries at the next refresh")
+  assert.ok(!(await refreshed("/sitemap.xml")).html.includes("/blog/thoughtful-skin-care"))
+  results.push("Draft/archived/missing articles return 404/noindex; unpublishing removes pages and sitemap entries at the next refresh")
   rows.forEach(row => { row.status = "archived" })
-  const empty = await get("/au/blog")
+  const empty = await refreshed("/au/blog")
   assert.equal(empty.status, 200)
   assert.ok(empty.html.includes("Our journal is taking shape"))
   outage = true
-  const failed = await get("/au/blog")
+  // Visitors keep the last complete page while the backend is down.
+  const kept = await refreshed("/au/blog")
+  assert.equal(kept.status, 200)
+  assert.ok(kept.html.includes("Our journal is taking shape"))
+  // A page that was never saved is still rendered live and fails visibly.
+  const failed = await get("/au/blog?page=2")
   // The listing's loading boundary can already have sent HTTP 200 before a
   // server error. Next marks the streamed error and renders our retry boundary.
   assert.ok(failed.status >= 500 || (failed.status === 200 && /data-dgst=|\\"digest\\":/.test(failed.html)))
   assert.ok(!failed.html.includes("Our journal is taking shape"))
   assert.ok(!failed.html.includes("PRIVATE_BACKEND_DIAGNOSTIC"))
   // A failed refresh keeps serving the last complete sitemap.
-  const outageSitemap = await refreshedSitemap()
+  const outageSitemap = await refreshed("/sitemap.xml")
   assert.equal(outageSitemap.status, 200)
   assert.ok(outageSitemap.html.includes("https://www.koveatouch.com/us/products/gentle-cleanser"))
   results.push("Empty collection and API outage behavior passed without exposing backend diagnostics")

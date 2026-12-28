@@ -1,3 +1,4 @@
+import { marketName } from "./market-name"
 import regionalProductSeo from "./regional-product-seo.json"
 
 type SeoCopy = Readonly<{ title: string; description: string }>
@@ -94,7 +95,7 @@ export function getProductSeo(handle: string, countryCode: string, productTitle:
     ? countries[countryCode] : undefined
 
   return approved || {
-    title: `${productTitle} | Kovea Touch`,
+    title: `${productTitle} | ${marketName(countryCode)}`,
     description: productMetaDescription(productTitle, productDescription, countryCode),
   }
 }

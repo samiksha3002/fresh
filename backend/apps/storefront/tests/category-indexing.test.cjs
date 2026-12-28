@@ -40,6 +40,9 @@ function page(api, categories = [], getCatalogPage = async () => ({ products: []
     "@lib/data/categories": { ...api, listCategories: async () => categories },
     "@lib/data/build-catalog": buildCatalog(allRegions),
     "@lib/util/canonical-url": canonical,
+    "@lib/util/market-name": load("lib/util/market-name.ts"),
+    "@lib/util/product-jsonld": load("lib/util/product-jsonld.ts"),
+    "@lib/util/structured-data": load("lib/util/structured-data.ts", { "./canonical-url": canonical, "../business-contact": load("lib/business-contact.ts") }),
     "@lib/util/regional-alternates": alternates,
     "@lib/data/regional-indexing": { getCategoryCountries: async () => ["us", "gb", "au"] },
     "@lib/data/catalog-page": { getCatalogPage },
@@ -123,7 +126,7 @@ test("empty categories are noindex until the live count is positive; failed coun
 })
 test("later pages have their own title; page 1 is unchanged", async () => {
   const api = data(() => [{ id: "category", name: "Acne", handle: "acne" }])
-  for (const [page_, title] of [[1, "Acne | Kovea Touch"], [2, "Acne – Page 2 | Kovea Touch"]]) {
+  for (const [page_, title] of [[1, "Acne | Kovea Touch US"], [2, "Acne – Page 2 | Kovea Touch US"]]) {
     const route = page(api, [], async () => ({ products: [], count: 13, totalPages: 2, page: page_ }))
     const metadata = await route.generateMetadata(props("us", ["acne"], { page: String(page_) }))
     assert.equal(metadata.title, title)
@@ -142,11 +145,15 @@ test("category rendering preserves category identity, product membership, sort, 
   const category = { id: "category", handle: "lip-&-eye-care", name: "Lip care", products: [{ id: "p1" }], category_children: [{ id: "child" }] }
   const api = data(handle => handle === category.handle ? [category] : [])
   const element = await page(api).default(props("gb", ["lip-%26-eye-care"], { sortBy: "price_desc", page: "2" }))
-  assert.equal(element.type, CategoryTemplate)
-  assert.equal(element.props.category, category)
-  assert.equal(element.props.sortBy, "price_desc")
-  assert.equal(element.props.page, "2")
-  assert.equal(element.props.countryCode, "gb")
+  const [script, template] = element.props.children
+  assert.equal(template.type, CategoryTemplate)
+  assert.equal(template.props.category, category)
+  assert.equal(template.props.sortBy, "price_desc")
+  assert.equal(template.props.page, "2")
+  assert.equal(template.props.countryCode, "gb")
+  const trail = JSON.parse(script.props.dangerouslySetInnerHTML.__html)
+  assert.equal(trail["@type"], "BreadcrumbList")
+  assert.deepEqual(trail.itemListElement.map(item => item.item), ["gb", "gb/store", "gb/categories/lip-%26-eye-care"].map(path => `https://www.koveatouch.com/${path}`))
 })
 test("static catch-all params preserve real path segments for all regional routes", async () => {
   const params = await page(data(() => []), [{ handle: "acne" }, { handle: "hair-loss/care" }]).generateStaticParams()
