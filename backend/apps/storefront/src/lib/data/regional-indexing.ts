@@ -49,9 +49,9 @@ export const listIndexableCategories = cache(async () => {
   }
   return categories
 })
-export async function listIndexableProducts(regionId: string, handle?: string) {
+export async function listIndexableProducts(regionId?: string, handle?: string) {
   const products: Product[] = []
-  for await (const product of pages<Product>("/store/products", "products", { region_id: regionId, fields: "handle,status,categories.handle", ...(handle ? { handle } : {}) })) {
+  for await (const product of pages<Product>("/store/products", "products", { ...(regionId ? { region_id: regionId } : {}), fields: "handle,status,categories.handle", ...(handle ? { handle } : {}) })) {
     if (product.status === "published" && validHandle(product.handle) && (!handle || product.handle === handle)) products.push(product)
   }
   return products
@@ -59,8 +59,10 @@ export async function listIndexableProducts(regionId: string, handle?: string) {
 export const getProductCountries = cache(async (handle: string): Promise<string[]> => {
   if (!validHandle(handle)) return []
   const markets = await getRegionalMarkets()
-  const available = new Map(await Promise.all(Array.from(new Set(markets.values())).map(async id => [id, (await listIndexableProducts(id, handle)).length > 0] as const)))
-  return Array.from(markets).filter(([, id]) => available.get(id)).map(([country]) => country)
+  // The Store API's region only selects prices; publication is the same in every
+  // region, so one read answers for all of them. Whether a product can be bought
+  // in a country is decided by its price there.
+  return (await listIndexableProducts(undefined, handle)).length ? Array.from(markets.keys()) : []
 })
 // Only a complete product read proves that a category is empty. A product whose
 // memberships are missing from the response makes the answer unknown, not zero.

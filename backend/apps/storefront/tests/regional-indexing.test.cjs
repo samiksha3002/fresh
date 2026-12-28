@@ -120,8 +120,13 @@ test("sitemap omits only categories proven empty; unknown memberships and failed
   await assert.rejects(catalog({ fail: true }).load("app/sitemap.ts").default(), /backend unavailable/)
 })
 test("availability is publication-aware and backend failures are errors rather than missing products", async () => {
-  const api = catalog().load("lib/data/regional-indexing.ts")
-  assert.deepEqual(normal(await api.getProductCountries("cream")), ["us", "au"])
+  const f = catalog(), api = f.load("lib/data/regional-indexing.ts")
+  assert.deepEqual(normal(await api.getProductCountries("cream")), ["us", "gb", "au"])
+  // Publication does not depend on the region, so it is read once, always live.
+  const reads = f.calls.filter(call => call.url === "/store/products")
+  assert.equal(reads.length, 1)
+  assert.equal(reads[0].options.query.region_id, undefined)
+  assert.equal(reads[0].options.cache, "no-store")
   assert.deepEqual(normal(await api.getProductCountries("missing")), [])
   assert.deepEqual(normal(await api.getCategoryCountries("hidden")), [])
   await assert.rejects(catalog({ fail: true }).load("lib/data/regional-indexing.ts").getProductCountries("cream"), /backend unavailable/)
