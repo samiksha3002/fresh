@@ -24,7 +24,7 @@ function load(file, mocks = {}, globals = {}) {
   return module.exports
 }
 const guestPages = load("lib/util/guest-pages.ts", { "./canonical-url": load("lib/util/canonical-url.ts") })
-const { middleware } = load("middleware.ts", { "@lib/util/guest-pages": guestPages }, {
+const { middleware } = load("middleware.ts", { "@lib/util/catalog-read": load("lib/util/catalog-read.ts"), "@lib/util/guest-pages": guestPages }, {
   fetch: async url => Response.json(new URL(url).pathname === "/store/regions"
     ? { regions: ["us", "gb", "au"].map(c => ({ id: c, countries: [{ iso_2: c }] })) }
     : { products: [{ id: "p" }], count: 1 }),

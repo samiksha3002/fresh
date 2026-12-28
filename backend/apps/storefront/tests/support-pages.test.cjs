@@ -72,7 +72,7 @@ test("unprefixed support navigation gets the requested region; existing regional
     static next() { return new Response() }
     static redirect(url, status) { return { status, location: String(url) } }
   }
-  const { middleware } = load("middleware.ts", { "@lib/util/guest-pages": guestPages, "next/server": { NextResponse: Response } })
+  const { middleware } = load("middleware.ts", { "@lib/util/catalog-read": load("lib/util/catalog-read.ts"), "@lib/util/guest-pages": guestPages, "next/server": { NextResponse: Response } })
   for (const country of ["us", "gb", "au"]) for (const route of ["contact", "faq", "track-order"]) {
     const request = pathname => ({ nextUrl: { pathname, clone: () => new URL(`https://www.koveatouch.com${pathname}?keep=1`) }, headers: { get: () => country.toUpperCase() }, cookies: { get: () => "fixture" } })
     const result = await middleware(request(`/${route}`))
@@ -84,6 +84,7 @@ test("unprefixed support navigation gets the requested region; existing regional
 
 test("replaced product redirects are permanent, regional and query-preserving before any catalog read", async () => {
   const { middleware } = load("middleware.ts", {
+    "@lib/util/catalog-read": load("lib/util/catalog-read.ts"),
     "@lib/util/guest-pages": guestPages,
     "next/server": { NextResponse: { redirect: (url, status) => ({ status, location: String(url) }) } },
   })

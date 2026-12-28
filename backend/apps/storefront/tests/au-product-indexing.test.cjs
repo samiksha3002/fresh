@@ -26,7 +26,7 @@ const guestPages = load("lib/util/guest-pages.ts", {
 // A shopper with a cart is rendered live, so the publication check runs.
 function gate(reply, cookie = "_medusa_cart_id=cart_1") {
   const calls = []
-  const { middleware } = load("middleware.ts", { "@lib/util/guest-pages": guestPages }, { fetch: async (url, options) => {
+  const { middleware } = load("middleware.ts", { "@lib/util/catalog-read": load("lib/util/catalog-read.ts", {}, { setTimeout: run => setImmediate(run) }), "@lib/util/guest-pages": guestPages }, { fetch: async (url, options) => {
     calls.push({ url: new URL(url), options })
     const value = await reply(new URL(url))
     return value instanceof Response ? value : Response.json(value)

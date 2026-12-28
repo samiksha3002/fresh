@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server"
+import { readWithRetry } from "@lib/util/catalog-read"
 import { GUEST_PREFIX, isGuestPage } from "@lib/util/guest-pages"
 
 const markets = new Set(["us", "gb", "au"])
@@ -17,7 +18,14 @@ const replacedProducts = new Map([
 
 type Region = { id: string; countries: { iso_2: string }[] }
 
-async function readCatalog(path: string) {
+// Vercel needs an answer from here within 25 seconds, all reads together.
+const BUDGET = 20000
+
+async function readCatalog(path: string, deadline: number) {
+  return readWithRetry((signal) => readOnce(path, signal), { timeouts: [10000, 10000], deadline })
+}
+
+async function readOnce(path: string, signal: AbortSignal) {
   const response = await fetch(
     `${process.env.MEDUSA_BACKEND_URL || "http://localhost:9000"}${path}`,
     {
@@ -25,10 +33,10 @@ async function readCatalog(path: string) {
         "x-publishable-api-key": process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY || "",
       },
       cache: "no-store",
-      signal: AbortSignal.timeout(10000),
+      signal,
     }
   )
-  if (!response.ok) throw new Error("Store catalog unavailable")
+  if (!response.ok) throw Object.assign(new Error("Store catalog unavailable"), { status: response.status })
   return response.json()
 }
 
@@ -36,10 +44,10 @@ async function readCatalog(path: string) {
 const REGION_TTL = 60 * 1000
 const regionIds = new Map<string, { id: string; expires: number }>()
 
-async function readRegionId(market: string, fresh = false) {
+async function readRegionId(market: string, deadline: number, fresh = false) {
   const known = regionIds.get(market)
   if (!fresh && known && known.expires > Date.now()) return known.id
-  const { regions } = await readCatalog("/store/regions")
+  const { regions } = await readCatalog("/store/regions", deadline)
   if (!Array.isArray(regions)) return undefined
   const id = (regions as Region[]).find((entry) =>
     entry.countries?.some((country) => country.iso_2.toLowerCase() === market)
@@ -119,19 +127,20 @@ export async function middleware(request: NextRequest) {
   // Check before Next starts streaming. Only an authoritative empty Store API
   // result means missing/unpublished; network, auth and backend errors are 503.
   if (segments[1] === "products" && segments.length === 3) {
+    const deadline = Date.now() + BUDGET
     try {
       const reused = (regionIds.get(explicitMarket)?.expires ?? 0) > Date.now()
-      const regionId = await readRegionId(explicitMarket)
+      const regionId = await readRegionId(explicitMarket, deadline)
       if (!regionId) return unavailable()
       const find = (region_id: string) => readCatalog(`/store/products?${new URLSearchParams({
         region_id, handle: decodeURIComponent(segments[2]),
         limit: "1", fields: "id",
-      })}`)
+      })}`, deadline)
       let result = await find(regionId)
       // Before calling a product missing, rule out a remembered region that has
       // since been replaced.
       if (reused && result.count === 0) {
-        const current = await readRegionId(explicitMarket, true)
+        const current = await readRegionId(explicitMarket, deadline, true)
         if (!current) return unavailable()
         if (current !== regionId) result = await find(current)
       }
