@@ -1,6 +1,6 @@
 import { isRepeatableRead, readWithRetry } from "@lib/util/catalog-read"
 import { getLocaleHeader } from "@lib/util/get-locale-header"
-import { GUEST_CACHE_SECONDS, GUEST_CACHE_TAG, isGuestRender } from "@lib/util/guest-render"
+import { GUEST_CACHE_SECONDS, GUEST_CACHE_TAG, GUEST_REVIEW_SECONDS, isGuestRender } from "@lib/util/guest-render"
 import Medusa, { FetchArgs, FetchInput } from "@medusajs/js-sdk"
 import { cache } from "react"
 
@@ -45,7 +45,9 @@ sdk.client.fetch = async <T>(
   // Guest pages are shared, so their catalogue reads can be too.
   if (init.cache === "no-store" && isGuestRender() && !("authorization" in newHeaders)) {
     init.cache = "force-cache"
-    init.next = { revalidate: GUEST_CACHE_SECONDS, tags: [GUEST_CACHE_TAG] }
+    // Reviews are approved by hand and have no price or stock in them.
+    const seconds = input === "/store/product-reviews" ? GUEST_REVIEW_SECONDS : GUEST_CACHE_SECONDS
+    init.next = { revalidate: seconds, tags: [GUEST_CACHE_TAG] }
   }
   // The build has its own retries around these reads.
   if (!isRepeatableRead(input, init.method) || process.env.NEXT_PHASE === "phase-production-build") {

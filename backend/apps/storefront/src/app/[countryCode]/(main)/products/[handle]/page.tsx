@@ -4,7 +4,7 @@ import { regionalAlternates } from "@lib/util/regional-alternates"
 import { getProductSeo } from "@lib/util/product-seo"
 import { buildCanonicalUrl } from "@lib/util/canonical-url"
 import { productJsonLd, serializeProductJsonLd } from "@lib/util/product-jsonld"
-import { getProductCountries } from "@lib/data/regional-indexing"
+import { getRegionalCountries } from "@lib/data/regional-indexing"
 import { Metadata } from "next"
 import { CanonicalSearchParams } from "@lib/util/canonical-url"
 import { notFound } from "next/navigation"
@@ -95,7 +95,7 @@ export async function generateMetadata(
   const [region, productResponse, countries] = await Promise.all([
     getRegion(params.countryCode),
     getPageProduct(params.countryCode, handle),
-    getProductCountries(handle),
+    getRegionalCountries(),
   ])
 
   if (!region) {
@@ -108,7 +108,9 @@ export async function generateMetadata(
     notFound()
   }
 
-  if (!countries.includes(params.countryCode)) notFound()
+  // Publication is the same in every region, so the product just read answers for
+  // all of them and no second product read is needed.
+  if (product.status !== "published" || !countries.includes(params.countryCode)) notFound()
   const alternates = regionalAlternates({
     countryCode: params.countryCode,
     segments: ["products", handle],
