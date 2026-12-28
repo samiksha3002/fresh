@@ -170,6 +170,7 @@ export default function ProductGallery({ productId, title, images }: Props) {
                 sizes="(max-width: 767px) 92vw, (max-width: 1279px) 48vw, 580px"
                 className="h-full w-full object-contain"
                 priority
+                fetchPriority="high"
               />
             ) : (
               <span className="text-sm text-[#8a7e73]">

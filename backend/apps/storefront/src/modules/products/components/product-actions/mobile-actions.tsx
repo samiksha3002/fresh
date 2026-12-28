@@ -138,6 +138,7 @@ const MobileActions: React.FC<MobileActionsProps> = ({
                   onPointerDown={loadOptionsDialog}
                   variant="secondary"
                   className="w-full"
+                  aria-label={variant ? `Change options: ${Object.values(options).join(" / ")}` : "Select options"}
                   data-testid="mobile-actions-button"
                 >
                   <div className="flex items-center justify-between w-full">

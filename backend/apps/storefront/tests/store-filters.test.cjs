@@ -293,6 +293,7 @@ test("filtered routes retain regional canonicals, reciprocal alternates, noindex
   for (const country of ["us", "gb", "au"]) {
     const api = data()
     const route = load("app/[countryCode]/(main)/store/page.tsx", {
+      "@lib/util/market-name": load("lib/util/market-name.ts"),
       "@lib/util/regional-alternates": alternates,
       "@lib/data/regional-indexing": {
         getRegionalCountries: async () => ["us", "gb", "au"],

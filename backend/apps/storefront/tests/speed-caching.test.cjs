@@ -37,14 +37,14 @@ const visit = async (url, { cookie, method = "GET" } = {}) => {
 
 test("first-time visitors get the shared page of their own market", async () => {
   for (const country of ["us", "gb", "au"]) {
-    for (const page of ["", "/store", "/products/cleanser", "/collections/skin-care", "/categories/hair-loss/care", "/about", "/faq"]) {
+    for (const page of ["", "/store", "/products/cleanser", "/collections/skin-care", "/categories/hair-loss/care", "/about", "/faq", "/blog", "/blog/skin-care-guide"]) {
       assert.equal((await visit(`/${country}${page}`)).cached, `/guest/${country}${page}`)
     }
   }
   assert.equal((await visit("/us/store?utm_source=bing&gclid=x")).cached, "/guest/us/store")
 })
 test("cart, checkout, account, login, order and search pages are never shared", async () => {
-  for (const page of ["cart", "checkout", "checkout/received", "account", "account/orders", "order/x/confirmed", "search", "track-order", "blog"]) {
+  for (const page of ["cart", "checkout", "checkout/received", "account", "account/orders", "order/x/confirmed", "search", "track-order"]) {
     assert.equal((await visit(`/us/${page}`)).cached, null, page)
   }
 })
@@ -57,7 +57,7 @@ test("a shopper with a cart, login or language choice is never given a shared pa
   assert.equal((await visit("/us/store", { cookie: "_medusa_cache_id=x" })).cached, "/guest/us/store")
 })
 test("filters, sorting, paging, variants and form posts are always rendered live", async () => {
-  for (const url of ["/us/store?page=2", "/us/store?sortBy=price_asc", "/us/store?category=acne", "/us/products/cleanser?v_id=variant_1"]) {
+  for (const url of ["/us/store?page=2", "/us/blog?page=2", "/us/store?sortBy=price_asc", "/us/store?category=acne", "/us/products/cleanser?v_id=variant_1"]) {
     assert.equal((await visit(url)).cached, null, url)
   }
   assert.equal((await visit("/us/products/cleanser", { method: "POST" })).cached, null)

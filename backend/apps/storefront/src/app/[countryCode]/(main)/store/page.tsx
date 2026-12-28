@@ -1,3 +1,4 @@
+import { marketName } from "@lib/util/market-name"
 import { regionalAlternates } from "@lib/util/regional-alternates"
 import {
   getRegionalCountries,
@@ -43,8 +44,8 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
     listIndexableCategories(),
   ])
   return {
-    title: `Store${listing.page > 1 ? ` – Page ${listing.page}` : ""} | Kovea Touch`,
-    description: "Explore all of our products.",
+    title: `Shop All Products${listing.page > 1 ? ` – Page ${listing.page}` : ""} | ${marketName(countryCode)}`,
+    description: `Browse all skincare, hair care and body care at ${marketName(countryCode)}. Compare products, sizes and current prices.`,
     // Preserve the intentional exclusion of legacy query-filter URLs.
     ...(searchParams.category !== undefined ||
     searchParams.concern !== undefined ||

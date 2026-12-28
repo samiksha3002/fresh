@@ -1,4 +1,7 @@
 import { buildCountries, handleProblem, readForBuild } from "@lib/data/build-catalog"
+import { marketName } from "@lib/util/market-name"
+import { breadcrumbs } from "@lib/util/structured-data"
+import { serializeProductJsonLd } from "@lib/util/product-jsonld"
 import { regionalAlternates } from "@lib/util/regional-alternates"
 import { getCategoryCountries } from "@lib/data/regional-indexing"
 import { getCatalogPage } from "@lib/data/catalog-page"
@@ -49,7 +52,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   ])
   if (!countries.includes(params.countryCode)) notFound()
 
-  const title = `${productCategory.name}${listing.page > 1 ? ` – Page ${listing.page}` : ""} | Kovea Touch`
+  const title = `${productCategory.name}${listing.page > 1 ? ` – Page ${listing.page}` : ""} | ${marketName(params.countryCode)}`
 
   const description = categoryDescriptions[productCategory.handle] ?? productCategory.description ?? `${productCategory.name} | Kovea Touch category.`
 
@@ -81,12 +84,15 @@ export default async function CategoryPage(props: Props) {
   const listing = await getCatalogPage(params.countryCode, page, sortBy, productCategory.id)
 
   return (
-    <CategoryTemplate
-      category={productCategory}
-      sortBy={sortBy}
-      page={page}
-      countryCode={params.countryCode}
-      listing={listing}
-    />
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeProductJsonLd(breadcrumbs(params.countryCode, [{ name: "Store", segments: ["store"] }, { name: productCategory.name, segments: ["categories", ...productCategory.handle.split("/")] }])) }} />
+      <CategoryTemplate
+        category={productCategory}
+        sortBy={sortBy}
+        page={page}
+        countryCode={params.countryCode}
+        listing={listing}
+      />
+    </>
   )
 }

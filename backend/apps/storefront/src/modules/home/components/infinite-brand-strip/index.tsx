@@ -34,6 +34,7 @@ export default async function InfiniteBrandStrip({
               <LocalizedClientLink
                 key={brand}
                 href={`/store?brand=${encodeURIComponent(brand)}`}
+                rel="nofollow"
                 tabIndex={duplicate ? -1 : undefined}
                 className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap px-6 font-serif text-2xl text-[#504338] hover:underline focus-visible:outline focus-visible:outline-2"
               >
