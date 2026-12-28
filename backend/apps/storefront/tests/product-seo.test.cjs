@@ -44,14 +44,14 @@ test("all 21 held pairs and unrelated/inherited keys retain their fallback", () 
 
 for (const country of ["us", "gb", "au"]) test(`${country}: metadata preserves product data, canonical/hreflang and Open Graph images`, async () => {
   for (const handle of [...Object.keys(approved), ...heldHandles]) {
-    const product = { id: "fixture", handle, title: "Original Product", description: "Original body", thumbnail: "https://example.com/image.png", variants: [{ inventory_quantity: 8, calculated_price: { calculated_amount: 12.7 } }] }
+    const product = { id: "fixture", handle, status: "published", title: "Original Product", description: "Original body", thumbnail: "https://example.com/image.png", variants: [{ inventory_quantity: 8, calculated_price: { calculated_amount: 12.7 } }] }
     const before = JSON.stringify(product)
     const alternates = { canonical: `https://www.koveatouch.com/${country}/products/${handle}`, languages: { "en-US": `https://www.koveatouch.com/us/products/${handle}`, "en-GB": `https://www.koveatouch.com/gb/products/${handle}`, "en-AU": `https://www.koveatouch.com/au/products/${handle}` } }
     const page = load("app/[countryCode]/(main)/products/[handle]/page.tsx", {
       "react/jsx-runtime": {}, "react": { cache: fn => fn },
       "@lib/util/structured-data": {}, "@lib/util/regional-alternates": { regionalAlternates: () => alternates },
       "@lib/util/product-seo": { getProductSeo }, "@lib/util/canonical-url": {}, "@lib/util/product-jsonld": {},
-      "@lib/data/regional-indexing": { getProductCountries: async () => ["us", "gb", "au"] },
+      "@lib/data/regional-indexing": { getRegionalCountries: async () => ["us", "gb", "au"] },
       "next/navigation": { notFound: () => { throw Error("404") } },
       "@lib/data/products": { listProducts: async () => ({ response: { products: [product] } }) },
       "@lib/data/regions": { getRegion: async () => ({ id: country }) },

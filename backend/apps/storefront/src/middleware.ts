@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { readWithRetry } from "@lib/util/catalog-read"
-import { GUEST_PREFIX, isGuestPage } from "@lib/util/guest-pages"
+import { guestPath, isGuestPage } from "@lib/util/guest-pages"
 
 const markets = new Set(["us", "gb", "au"])
 const unprefixedRoutes = new Set([
@@ -121,7 +121,7 @@ export async function middleware(request: NextRequest) {
   // before it is sent, so a missing product still answers with a real 404.
   if (isGuestPage(request.method, pathname, request.nextUrl.searchParams, (name) => !!request.cookies.get(name)?.value)) {
     const url = request.nextUrl.clone()
-    url.pathname = `${GUEST_PREFIX}/${explicitMarket}${pathname.replace(/^\/[^/]+/, "")}`
+    url.pathname = guestPath(pathname, request.nextUrl.searchParams)
     return setCacheId(request, NextResponse.rewrite(url))
   }
 

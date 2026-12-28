@@ -121,22 +121,22 @@ test("sitemap omits only categories proven empty; unknown memberships and failed
 })
 test("availability is publication-aware and backend failures are errors rather than missing products", async () => {
   const f = catalog(), api = f.load("lib/data/regional-indexing.ts")
-  assert.deepEqual(normal(await api.getProductCountries("cream")), ["us", "gb", "au"])
+  assert.equal((await api.listIndexableProducts(undefined, "cream")).length, 1)
   // Publication does not depend on the region, so it is read once, always live.
   const reads = f.calls.filter(call => call.url === "/store/products")
   assert.equal(reads.length, 1)
   assert.equal(reads[0].options.query.region_id, undefined)
   assert.equal(reads[0].options.cache, "no-store")
-  assert.deepEqual(normal(await api.getProductCountries("missing")), [])
+  assert.equal((await api.listIndexableProducts(undefined, "missing")).length, 0)
   assert.deepEqual(normal(await api.getCategoryCountries("hidden")), [])
-  await assert.rejects(catalog({ fail: true }).load("lib/data/regional-indexing.ts").getProductCountries("cream"), /backend unavailable/)
+  await assert.rejects(catalog({ fail: true }).load("lib/data/regional-indexing.ts").listIndexableProducts(undefined, "cream"), /backend unavailable/)
 })
 test("publication changes take effect on the next public read", async () => {
   let status = "published"
   const api = catalog({ rows: () => [{ handle: "cream", status }] }).load("lib/data/regional-indexing.ts")
-  assert.equal((await api.getProductCountries("cream")).length, 3)
+  assert.equal((await api.listIndexableProducts(undefined, "cream")).length, 1)
   status = "draft"
-  assert.equal((await api.getProductCountries("cream")).length, 0)
+  assert.equal((await api.listIndexableProducts(undefined, "cream")).length, 0)
 })
 test("catalog pagination must advance and cannot repeat rows", async () => {
   await assert.rejects(catalog({ rows: () => [], count: 1 }).load("app/sitemap.ts").default(), /stalled/)

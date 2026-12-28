@@ -56,14 +56,6 @@ export async function listIndexableProducts(regionId?: string, handle?: string) 
   }
   return products
 }
-export const getProductCountries = cache(async (handle: string): Promise<string[]> => {
-  if (!validHandle(handle)) return []
-  const markets = await getRegionalMarkets()
-  // The Store API's region only selects prices; publication is the same in every
-  // region, so one read answers for all of them. Whether a product can be bought
-  // in a country is decided by its price there.
-  return (await listIndexableProducts(undefined, handle)).length ? Array.from(markets.keys()) : []
-})
 // Only a complete product read proves that a category is empty. A product whose
 // memberships are missing from the response makes the answer unknown, not zero.
 export function hasCategoryProducts(products: Product[], handle: string) {

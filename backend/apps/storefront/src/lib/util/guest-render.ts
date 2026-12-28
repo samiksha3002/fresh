@@ -17,4 +17,15 @@ export function guest<Props, Result>(entry: (props: Props) => Result) {
   }
 }
 
+// Later list pages: the page number comes from the path and is handed on as the
+// query value that the original page expects.
+export function guestList<Params extends object, Result>(
+  entry: (props: { params: Promise<Params>; searchParams: Promise<{ page?: string }> }) => Result
+) {
+  return (props: { params: Promise<Params & { page: string }> }): Result => {
+    render().guest = true
+    return entry({ params: props.params, searchParams: props.params.then(({ page }) => ({ page })) })
+  }
+}
+
 export const isGuestRender = () => render().guest

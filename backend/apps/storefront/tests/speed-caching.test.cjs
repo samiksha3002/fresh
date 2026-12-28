@@ -57,10 +57,17 @@ test("a shopper with a cart, login or language choice is never given a shared pa
   assert.equal((await visit("/us/store", { cookie: "_medusa_cache_id=x" })).cached, "/guest/us/store")
 })
 test("filters, sorting, paging, variants and form posts are always rendered live", async () => {
-  for (const url of ["/us/store?page=2", "/us/blog?page=2", "/us/store?sortBy=price_asc", "/us/store?category=acne", "/us/products/cleanser?v_id=variant_1"]) {
+  for (const url of ["/us/blog?page=2", "/us/store?page=2&sortBy=price_asc", "/us/store?page=2&brand=CeraVe", "/us/store?page=2&page=3", "/us/store?page=0", "/us/store?page=1000", "/us/store?page=x", "/us/faq?page=2", "/us/store?sortBy=price_asc", "/us/store?category=acne", "/us/products/cleanser?v_id=variant_1"]) {
     assert.equal((await visit(url)).cached, null, url)
   }
   assert.equal((await visit("/us/products/cleanser", { method: "POST" })).cached, null)
+})
+test("later store and category pages are shared under their own number", async () => {
+  assert.equal((await visit("/us/store?page=2")).cached, "/guest/us/list-page/2/store")
+  assert.equal((await visit("/gb/categories/hair-loss/care?page=12&utm_source=bing")).cached, "/guest/gb/list-page/12/categories/hair-loss/care")
+  assert.equal((await visit("/us/store?page=2", { cookie: "_medusa_cart_id=cart_1" })).cached, null)
+  assert.equal(guestPages.publicPath("/guest/gb/list-page/12/categories/hair-loss/care"), "/gb/categories/hair-loss/care")
+  assert.equal((await visit("/us/list-page/2/store")).cached, null)
 })
 test("the internal address is not reachable and never appears in links", async () => {
   assert.equal((await visit("/guest/us")).status, 404)
