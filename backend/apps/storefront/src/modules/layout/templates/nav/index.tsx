@@ -1,3 +1,4 @@
+import CommerceNavFrame from "@modules/layout/components/commerce-nav-frame"
 import { Suspense } from "react"
 import Image from "next/image"
 import { listRegions } from "@lib/data/regions"
@@ -16,13 +17,13 @@ export default async function Nav() {
   ])
 
   return (
-    <>
+    <CommerceNavFrame>
       <ScrollNav>
         {/* ====================================================== */}
         {/* TOP ANNOUNCEMENT BAR */}
         {/* ====================================================== */}
 
-        <AnnouncementBar />
+        <div className="contents" data-nav-announcement><AnnouncementBar /></div>
 
         <header className="relative h-[96px] px-6 mx-auto duration-200 theme-bg border-b theme-border">
           <nav className="content-container flex items-center justify-between w-full h-full text-sm theme-text">
@@ -390,6 +391,6 @@ export default async function Nav() {
         className="h-[136px] w-full"
         aria-hidden="true"
       />
-    </>
+    </CommerceNavFrame>
   )
 }
