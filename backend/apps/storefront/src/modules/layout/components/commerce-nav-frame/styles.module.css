@@ -19,6 +19,7 @@
   .navigation header div:has(> a[data-testid="nav-search-link"]),.navigation header a[aria-label="Sign In"],.navigation header a[aria-label="My Account"] { display:flex!important; }
 }
 @media(max-width:639px) {
+  .globalContacts { display:grid; grid-template-columns:minmax(0,1fr) auto; }
   .contacts { padding:5px 14px; gap:3px 12px; font-size:10px; line-height:15px; }
   .contacts svg { width:11px; height:11px; }
   .navigation header { height:54px!important; padding:0 14px!important; }

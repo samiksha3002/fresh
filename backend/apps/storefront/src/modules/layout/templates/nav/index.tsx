@@ -1,4 +1,4 @@
-import CommerceNavFrame from "@modules/layout/components/commerce-nav-frame"
+import CommerceNavFrame, { ContactStrip } from "@modules/layout/components/commerce-nav-frame"
 import { Suspense } from "react"
 import Image from "next/image"
 import { listRegions } from "@lib/data/regions"
@@ -17,6 +17,7 @@ export default async function Nav() {
   return (
     <CommerceNavFrame>
       <ScrollNav>
+        <ContactStrip global />
         {/* ====================================================== */}
         {/* TOP ANNOUNCEMENT BAR */}
         {/* ====================================================== */}
@@ -383,9 +384,9 @@ export default async function Nav() {
         </header>
       </ScrollNav>
 
-      {/* Space reserved for fixed announcement bar + navbar to prevent overlap */}
+      {/* Space reserved for the contact strip, announcement bar and fixed navbar. */}
       <div
-        className="h-[136px] w-full"
+        className="h-[179px] w-full sm:h-[162px]"
         aria-hidden="true"
       />
     </CommerceNavFrame>
