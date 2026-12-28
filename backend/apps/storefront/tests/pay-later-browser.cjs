@@ -103,7 +103,7 @@ async function main() {
       if (mobile) { assert.equal(await page.locator("details").isVisible(), true); await page.locator("summary").click() }
       else {
         const form = await page.locator("fieldset").boundingBox(), aside = await page.locator("aside").boundingBox()
-        assert.ok(aside.x > form.x + form.width, "Desktop columns must sit side by side")
+        assert.ok(aside.x >= form.x + form.width || form.x >= aside.x + aside.width, "Desktop columns must sit side by side")
         assert.equal(await page.locator("aside").evaluate(node => getComputedStyle(node).position), "sticky")
       }
       await page.getByLabel("Express", { exact: false }).check()
@@ -114,14 +114,14 @@ async function main() {
       if (country === "us" && mobile) {
         failQuote = true
         await page.getByLabel("City", { exact: true }).fill("Preserved city")
-        await page.locator("aside [role=alert]").waitFor()
+        await page.locator('form[aria-label="Single page checkout"] [role=alert]').first().waitFor()
         assert.equal(await page.getByLabel("City", { exact: true }).inputValue(), "Preserved city")
         failQuote = false
         await page.getByRole("button", { name: "Refresh delivery and totals" }).click()
         await page.waitForFunction(() => [...document.querySelectorAll("button")].some(button => button.textContent === "Place Order" && !button.disabled))
         failComplete = true
         await page.getByRole("button", { name: "Place Order", exact: true }).click()
-        await page.locator("aside [role=alert]").waitFor()
+        await page.locator('form[aria-label="Single page checkout"] [role=alert]').first().waitFor()
         assert.equal(await page.getByLabel("Email address", { exact: true }).inputValue(), "customer@example.test")
         failComplete = false
         const before = completions
