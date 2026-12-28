@@ -1,4 +1,4 @@
-import CommerceNavFrame from "@modules/layout/components/commerce-nav-frame"
+import CommerceNavFrame, { ContactStrip } from "@modules/layout/components/commerce-nav-frame"
 import { Suspense } from "react"
 import Image from "next/image"
 import { listRegions } from "@lib/data/regions"
@@ -6,7 +6,6 @@ import { retrieveCustomer } from "@lib/data/customer"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import CartButton from "@modules/layout/components/cart-button"
 import SideMenu from "@modules/layout/components/side-menu/lazy"
-import AnnouncementBar from "@modules/layout/announcement-bar"
 import ScrollNav from "./scroll-nav"
 import CurrencySelector from "./currency-selector"
 
@@ -19,12 +18,7 @@ export default async function Nav() {
   return (
     <CommerceNavFrame>
       <ScrollNav>
-        {/* ====================================================== */}
-        {/* TOP ANNOUNCEMENT BAR */}
-        {/* ====================================================== */}
-
-        <div className="contents" data-nav-announcement><AnnouncementBar /></div>
-
+        <ContactStrip global />
         <header className="relative h-[96px] px-6 mx-auto duration-200 theme-bg border-b theme-border">
           <nav className="content-container flex items-center justify-between w-full h-full text-sm theme-text">
 
@@ -386,11 +380,6 @@ export default async function Nav() {
         </header>
       </ScrollNav>
 
-      {/* Space reserved for fixed announcement bar + navbar to prevent overlap */}
-      <div
-        className="h-[136px] w-full"
-        aria-hidden="true"
-      />
     </CommerceNavFrame>
   )
 }

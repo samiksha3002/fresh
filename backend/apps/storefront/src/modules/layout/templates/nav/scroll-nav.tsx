@@ -9,6 +9,18 @@ export default function ScrollNav({
   children: ReactNode
 }) {
   const [visible, setVisible] = useState(true)
+  const [headerSpace, setHeaderSpace] = useState<number>()
+  const headerRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const header = headerRef.current
+    if (!header) return
+    const measure = () => setHeaderSpace(Math.ceil(header.getBoundingClientRect().height) + 7)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(header)
+    return () => observer.disconnect()
+  }, [])
 
   const lastScrollY = useRef(0)
   const ticking = useRef(false)
@@ -62,8 +74,9 @@ export default function ScrollNav({
     }
   }, [])
 
-  return (
+  return (<>
     <div
+      ref={headerRef}
       className={`
         fixed
         top-0
@@ -93,5 +106,6 @@ export default function ScrollNav({
     >
       {children}
     </div>
-  )
+    <div className="h-[200px] w-full sm:h-[170px] xl:h-[148px]" style={{ height: headerSpace }} aria-hidden="true" />
+  </>)
 }

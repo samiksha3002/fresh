@@ -1,11 +1,15 @@
 .shell { color:var(--kt-primary); background:var(--kt-white); border-bottom:1px solid var(--kt-border-strong); }
 .contactBar { background:var(--kt-primary); color:var(--kt-white); }
-.contacts { max-width:1560px; margin:auto; padding:5px 24px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:5px 18px; font-size:11px; line-height:16px; }
-.contacts a,.contacts span { display:inline-flex; align-items:center; gap:7px; }
-.contacts a { transition:color 160ms ease; }
-.contacts a:hover { color:var(--kt-beige); }
-.contacts a:focus-visible { outline:2px solid var(--kt-accent); outline-offset:3px; border-radius:3px; }
-.contacts svg { width:13px; height:13px; fill:none; stroke:currentColor; stroke-width:1.7; flex-shrink:0; }
+.topStrip { max-width:1560px; min-height:44px; margin:auto; padding:0 24px; display:flex; align-items:center; justify-content:space-between; gap:12px 28px; font-size:14px; font-weight:650; line-height:20px; }
+.contacts { display:flex; align-items:center; flex-wrap:wrap; gap:8px 24px; min-width:0; }
+.contacts a,.contacts span,.utilityLinks a { display:inline-flex; align-items:center; gap:7px; white-space:nowrap; }
+.topStrip a { transition:color 160ms ease; }
+.topStrip a:hover { color:var(--kt-beige); }
+.topStrip a:focus-visible { outline:2px solid var(--kt-beige); outline-offset:3px; border-radius:3px; }
+.topStrip svg { width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.8; flex-shrink:0; }
+.utilityLinks { display:flex; align-items:center; justify-content:flex-end; flex-wrap:wrap; gap:4px 20px; flex-shrink:0; }
+.utilityLinks a { min-height:32px; }
+@media(max-width:1199px) { .topStrip { flex-wrap:wrap; justify-content:center; gap:2px 20px; padding:6px 20px; } .contacts { justify-content:center; } }
 .navigation > div:first-child { position:relative!important; transform:none!important; top:auto!important; box-shadow:none!important; border:0!important; }
 .navigation > div[aria-hidden="true"],.navigation [data-nav-announcement] { display:none!important; }
 .navigation header { height:57px!important; padding:0 24px!important; border-bottom:0!important; }
@@ -19,8 +23,11 @@
   .navigation header div:has(> a[data-testid="nav-search-link"]),.navigation header a[aria-label="Sign In"],.navigation header a[aria-label="My Account"] { display:flex!important; }
 }
 @media(max-width:639px) {
-  .contacts { padding:5px 14px; gap:3px 12px; font-size:10px; line-height:15px; }
-  .contacts svg { width:11px; height:11px; }
+  .topStrip { flex-direction:column; align-items:stretch; padding:8px 12px; gap:4px; font-size:13px; line-height:20px; }
+  .contacts { display:grid; grid-template-columns:auto auto; justify-content:space-between; gap:4px 10px; }
+  .contacts > a:first-child { grid-column:1/-1; }
+  .topStrip svg { width:16px; height:16px; }
+  .utilityLinks { justify-content:center; gap:4px 18px; }
   .navigation header { height:54px!important; padding:0 14px!important; }
   .navigation header nav > div:first-child { flex:0 0 28px; }
   .navigation header nav > div:nth-child(2) { flex:1; }
@@ -29,10 +36,10 @@
   .navigation header img[alt="Kovea Touch Logo"] { width:108px!important; }
   .navigation header a[aria-label] svg { width:17px; height:17px; }
 }
-.contacts > a[data-testid="back-to-cart-link"] > span:first-of-type { display:inline; }
-.contacts > a[data-testid="back-to-cart-link"] > span:last-of-type { display:none; }
+.utilityLinks > a[data-testid="back-to-cart-link"] > span:first-of-type { display:inline; }
+.utilityLinks > a[data-testid="back-to-cart-link"] > span:last-of-type { display:none; }
 @media(max-width:1023px) {
-  .contacts > a[data-testid="back-to-cart-link"] > span:first-of-type { display:none; }
-  .contacts > a[data-testid="back-to-cart-link"] > span:last-of-type { display:inline; }
+  .utilityLinks > a[data-testid="back-to-cart-link"] > span:first-of-type { display:none; }
+  .utilityLinks > a[data-testid="back-to-cart-link"] > span:last-of-type { display:inline; }
 }
 
