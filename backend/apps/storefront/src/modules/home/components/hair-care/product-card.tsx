@@ -4,7 +4,7 @@ import Image from "next/image"
 import styles from "@modules/products/components/product-preview/styles.module.css"
 import { useState } from "react"
 import { useParams } from "next/navigation"
-import { addToCart } from "@lib/util/add-to-cart"
+import { ADDED, addProblem, addToCart } from "@lib/util/add-to-cart"
 import { cartEcommerceData, trackEcommerce } from "@lib/util/ecommerce"
 import {
   productImages,
@@ -42,10 +42,11 @@ export default function HairProductCard({
         quantity: 1,
         countryCode,
       })
-      trackEcommerce("add_to_cart", cartEcommerceData(cart, variant.id, 1))
-      setMessage("Added to your cart")
-    } catch {
-      setMessage("Unable to add this item. Please try again.")
+      if (cart)
+        trackEcommerce("add_to_cart", cartEcommerceData(cart, variant.id, 1))
+      setMessage(ADDED)
+    } catch (error) {
+      setMessage(addProblem(error))
     } finally {
       setAdding(false)
     }

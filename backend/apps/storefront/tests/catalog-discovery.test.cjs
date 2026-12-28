@@ -244,6 +244,8 @@ function cardFixture(country, overrides = {}, fail = false) {
     },
     "@lib/util/catalog-discovery": util,
     "@lib/util/add-to-cart": {
+      ADDED: "Added to your cart.",
+      addProblem: (error) => "Problem: " + error.message,
       recentlyAdded: () => false,
       addToCart: async (input) => {
         calls.push(input)
@@ -330,7 +332,7 @@ for (const country of ["us", "gb", "au"])
     assert.equal(
       card.nodes(card.render()).find((n) => n.props?.role === "status").props
         .children,
-      "Added to your cart"
+      "Added to your cart."
     )
   })
 test("out of stock/unpriced variants cannot add; cart failures are visible and recoverable", async () => {
@@ -362,7 +364,7 @@ test("out of stock/unpriced variants cannot add; cart failures are visible and r
   const nodes = card.nodes(card.render())
   assert.match(
     nodes.find((n) => n.props?.role === "status").props.children,
-    /Unable to add/
+    /Problem: stock changed/
   )
   assert.equal(
     nodes.find((n) => n.props?.["data-testid"] === "hair-add-to-cart").props

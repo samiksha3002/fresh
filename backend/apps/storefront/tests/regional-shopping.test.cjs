@@ -61,7 +61,7 @@ for (const [country, currency, amount] of [["us", "usd", 21.98], ["gb", "gbp", 1
       "next/navigation": { useParams: () => ({ countryCode: country }), usePathname: () => `/${country}/products/fixture`, useSearchParams: () => new URLSearchParams(), useRouter: () => ({}) },
       lodash: { isEqual: (a, b) => JSON.stringify(a) === JSON.stringify(b) },
       "@lib/hooks/use-in-view": { useIntersection: () => false },
-      "@lib/util/add-to-cart": { recentlyAdded: () => false, addToCart: async args => { calls.push(args); return { id: "memory-only" } } },
+      "@lib/util/add-to-cart": { ADDED: "Added to your cart.", addProblem: (error) => error.message, recentlyAdded: () => false, addToCart: async args => { calls.push(args); return { id: "memory-only" } } },
       "@lib/util/ecommerce": { productViewData: () => ({}), cartEcommerceData: () => ({}), trackEcommerce() {} },
     }).default
     for (const stock of [4, 0]) {

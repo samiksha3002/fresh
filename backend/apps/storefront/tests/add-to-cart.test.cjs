@@ -20,13 +20,18 @@ function load(file, mocks = {}, globals = {}) {
 const marker = load("lib/util/adding-marker.ts")
 const plain = (value) => JSON.parse(JSON.stringify(value))
 
-function client(fetch) {
+// Timers and the clock jump ahead, so waiting for a slow store takes no time.
+function quick() {
+  let now = 0
+  return { Date: { now: () => now }, setTimeout: (run, ms = 0) => { now += ms; setImmediate(run) } }
+}
+function client(fetch, globals = {}) {
   const document = { cookie: "" }
   let snapshot
   const api = load("lib/util/add-to-cart.ts", {
     react: { useSyncExternalStore: (_subscribe, get) => { snapshot = get; return get() } },
     "./adding-marker": marker,
-  }, { fetch, document })
+  }, { fetch, document, ...globals })
   api.useCartActivity()
   return { api, document, state: () => plain(snapshot()) }
 }
@@ -48,12 +53,67 @@ test("the count changes at once, before the store answers, and then keeps the sa
 })
 
 test("a failed add puts the count back and reports the error; the next add still works", async () => {
-  const answers = [{ ok: false }, ok(2)]
+  const answers = [{ ok: false }, { ok: true, json: async () => ({ count: 0 }) }, ok(2)]
   const f = client(async () => answers.shift())
-  await assert.rejects(f.api.addToCart(item), /Could not add this item/)
+  await assert.rejects(f.api.addToCart(item), /^Error: Not added, please try again\.$/)
   assert.deepEqual(f.state(), { pending: 0, saved: null })
   await f.api.addToCart(item)
   assert.deepEqual(f.state(), { pending: 0, saved: 2 })
+})
+
+// lost: the store's answer never arrives. counts: what the cart holds each time it is read (null: unreadable).
+async function trouble({ lost = true, before = 0, counts }) {
+  const posts = [], reads = []
+  const f = client(async (_url, options) => {
+    if (options.method === "POST") {
+      posts.push(options.body)
+      if (lost) throw new TypeError("Failed to fetch")
+      return { ok: false }
+    }
+    const count = counts[Math.min(reads.length, counts.length - 1)]
+    reads.push(count)
+    return count === null ? { ok: false } : { ok: true, json: async () => ({ count }) }
+  }, quick())
+  f.api.setRenderedCount(before)
+  const result = await f.api.addToCart(item).then((cart) => ({ cart }), (error) => ({ message: f.api.addProblem(error) }))
+  assert.equal(posts.length, 1, "the item must never be sent twice")
+  return { ...result, reads: reads.length, state: f.state(), marker: f.document.cookie, recent: f.api.recentlyAdded(["variant_1"]) }
+}
+const NOT_ADDED = "Not added, please try again."
+const UNSURE = "We couldn't confirm this. Please check your cart before trying again."
+
+for (const lost of [true, false]) for (const before of [0, 3]) {
+  const label = `${lost ? "lost answer" : "refusal"}, ${before ? "existing cart" : "first item"}`
+  test(`${label}: an item found in the cart is reported as added`, async () => {
+    const r = await trouble({ lost, before, counts: [before + 2] })
+    assert.equal(r.cart, null)
+    assert.deepEqual(r.state, { pending: 0, saved: before + 2 })
+    assert.equal(r.recent, true)
+    assert.match(r.marker, /max-age=0/)
+  })
+  test(`${label}: an unchanged cart means not added`, async () => {
+    const r = await trouble({ lost, before, counts: [before] })
+    assert.equal(r.message, NOT_ADDED)
+    assert.equal(r.state.pending, 0)
+    assert.ok(lost ? r.reads > 5 : r.reads === 1)
+  })
+  test(`${label}: an unreadable cart or another number is not confirmed`, async () => {
+    for (const count of [null, before + 1, before + 5]) {
+      const r = await trouble({ lost, before, counts: [count] })
+      assert.equal(r.message, UNSURE)
+      assert.equal(r.recent, false)
+      assert.match(r.marker, /max-age=0/)
+    }
+  })
+}
+test("a store that is still saving when the answer is lost is given time", async () => {
+  const r = await trouble({ before: 1, counts: [1, null, 1, 3] })
+  assert.equal(r.cart, null)
+  assert.equal(r.state.saved, 3)
+})
+test("anything unexpected is shown as not confirmed", () => {
+  const { api } = client(async () => null)
+  for (const error of [undefined, new Error("x"), "text"]) assert.equal(api.addProblem(error), UNSURE)
 })
 
 test("two quick adds are sent one after the other and survive leaving the page", async () => {

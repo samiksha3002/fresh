@@ -1,6 +1,6 @@
 "use client"
 
-import { addToCart, recentlyAdded } from "@lib/util/add-to-cart"
+import { ADDED, addProblem, addToCart, recentlyAdded } from "@lib/util/add-to-cart"
 import {
   cartEcommerceData,
   productViewData,
@@ -183,17 +183,16 @@ export default function ProductActions({
         })
 
         setOptimisticAdded(true)
-        trackEcommerce(
-          "add_to_cart",
-          cartEcommerceData(updatedCart, selectedVariant.id, quantity)
-        )
+        if (updatedCart)
+          trackEcommerce(
+            "add_to_cart",
+            cartEcommerceData(updatedCart, selectedVariant.id, quantity)
+          )
         if (buyNow) router.push(`/${countryCode}/checkout`)
       } catch (error) {
         console.error("Add to cart failed:", error)
         setOptimisticAdded(false)
-        setCartError(
-          "Could not add this item. Please check availability and try again."
-        )
+        setCartError(addProblem(error))
       } finally {
         setIsAdding(false)
       }
@@ -370,7 +369,7 @@ export default function ProductActions({
       )}
       {optimisticAdded && (
         <p role="status" className="text-xs text-[#6f513b]">
-          Added to your cart.
+          {ADDED}
         </p>
       )}
       {!compact && (

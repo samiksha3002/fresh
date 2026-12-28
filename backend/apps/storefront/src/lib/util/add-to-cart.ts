@@ -72,14 +72,26 @@ export const clearMarker = () => {
   document.cookie = `${ADDING_COOKIE}=; path=/; max-age=0; samesite=lax`
 }
 
-// The count shown in the header changes at once; it goes back if this fails.
-export async function addToCart(input: Input): Promise<HttpTypes.StoreCart> {
-  update({ pending: state.pending + input.quantity })
-  setMarker()
+export const ADDED = "Added to your cart."
+const NOT_ADDED = "Not added, please try again."
+const UNCONFIRMED =
+  "We couldn't confirm this. Please check your cart before trying again."
 
-  // One at a time: two first items must not create two carts.
-  const request = queue.then(async () => {
-    setMarker()
+// What to tell the shopper. Anything unexpected counts as not confirmed.
+export const addProblem = (error: unknown) =>
+  (error as Error | undefined)?.message === NOT_ADDED ? NOT_ADDED : UNCONFIRMED
+
+const pause = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+
+type Outcome = {
+  cart?: HttpTypes.StoreCart
+  saved?: number
+  problem?: string
+}
+
+// Gives nothing when the answer was lost on the way, and false for a refusal.
+async function send(input: Input) {
+  try {
     const response = await fetch("/api/cart", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -88,21 +100,70 @@ export async function addToCart(input: Input): Promise<HttpTypes.StoreCart> {
       keepalive: true,
       signal: AbortSignal.timeout(30000),
     })
-    if (!response.ok) throw new Error("Could not add this item")
+    if (!response.ok) return false
     return (await response.json()).cart as HttpTypes.StoreCart
-  })
-  queue = request.catch(() => {})
-
-  try {
-    const cart = await request
-    last = { variantId: input.variantId, at: Date.now() }
-    update({
-      pending: state.pending - input.quantity,
-      saved: countItems(cart),
-    })
-    return cart
-  } catch (error) {
-    update({ pending: state.pending - input.quantity })
-    throw error
+  } catch {
+    return undefined
   }
+}
+
+// The item may have been saved although no good answer came back, so look at
+// the cart before saying anything. The item itself is never sent again.
+async function checkCart(
+  before: number,
+  quantity: number,
+  until: number
+): Promise<Outcome> {
+  for (;;) {
+    const count = (await readCartCount())?.count
+    if (count === before + quantity) return { saved: count }
+    if (typeof count === "number" && count !== before)
+      return { saved: count, problem: UNCONFIRMED }
+    // The store can still be busy saving it: give it a moment.
+    if (Date.now() >= until)
+      return { problem: count === before ? NOT_ADDED : UNCONFIRMED }
+    await pause(1500)
+  }
+}
+
+async function addOnce(input: Input): Promise<Outcome> {
+  setMarker()
+  const before = state.saved ?? rendered
+  const sent = Date.now()
+  const cart = await send(input)
+  if (cart) return { cart, saved: countItems(cart) }
+
+  const refused = cart === false
+  const outcome = await checkCart(
+    before,
+    input.quantity,
+    refused ? 0 : Math.max(sent + 12000, Date.now() + 4000)
+  )
+  // The cart page explains a refusal too. Anything else is settled here.
+  if (!refused || outcome.problem !== NOT_ADDED) clearMarker()
+  return outcome
+}
+
+// The count shown in the header changes at once; it goes back if this fails.
+// Gives null when the item was saved but the store's answer was lost.
+export async function addToCart(
+  input: Input
+): Promise<HttpTypes.StoreCart | null> {
+  update({ pending: state.pending + input.quantity })
+  setMarker()
+
+  // One at a time: two first items must not create two carts.
+  const request = queue.then(() => addOnce(input))
+  queue = request.catch(() => {})
+  const { cart, saved, problem } = await request.catch(
+    (): Outcome => ({ problem: UNCONFIRMED })
+  )
+
+  if (!problem) last = { variantId: input.variantId, at: Date.now() }
+  update({
+    pending: state.pending - input.quantity,
+    ...(saved === undefined ? {} : { saved }),
+  })
+  if (problem) throw new Error(problem)
+  return cart ?? null
 }
