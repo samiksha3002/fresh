@@ -50,7 +50,9 @@ const mock = http.createServer(async (req, res) => {
     completions++
     if (failComplete) return send({ message: "Synthetic timeout. Retry Place Order to recover." }, 503)
     const cart = carts.get(payload.cart_id)
-    received = { ...cart, id: "order_fixture", display_id: 1234, created_at: new Date().toISOString(), status: "pending", payment_collections: [{ status: "awaiting" }] }
+    received = { ...cart, id: "order_fixture", display_id: 1234, created_at: new Date().toISOString(), status: "pending", payment_collections: [{ status: "awaiting" }], shipping_total: cart.shipping_subtotal }
+    // The real receipt endpoint only returns shipping_total.
+    delete received.shipping_subtotal
     await new Promise(resolve => setTimeout(resolve, 500))
     return send({ receipt_token: receiptToken }, 201)
   }
@@ -128,6 +130,7 @@ async function main() {
         await page.getByRole("button", { name: "Place Order", exact: true }).dblclick()
         await page.waitForURL("**/checkout/received")
         await page.getByRole("heading", { name: "Thank you! Your order has been received." }).waitFor()
+        assert.equal(await page.getByTestId("cart-shipping").getAttribute("data-value"), "10", "Receipt must show the shipping charged")
         assert.equal(completions, before + 1, "Double click must complete only once")
         const cookies = await context.cookies()
         assert.ok(!cookies.some(cookie => cookie.name === "_medusa_cart_id" && cookie.value))

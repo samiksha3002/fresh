@@ -33,7 +33,8 @@ export default async function OrderReceived({ params }: { params: Promise<{ coun
       {item.thumbnail && <img alt={item.product_title || item.title} src={optimizedImage(item.thumbnail, 256)} className="h-20 w-16 rounded bg-[#f3eee7] object-contain" />}
       <div className="flex-1"><p>{item.product_title || item.title}</p><p className="mt-1 text-sm text-[#766c63]">{item.variant_title}</p><p className="mt-2 text-sm">Qty {item.quantity} · {convertToLocale({ amount: item.unit_price, currency_code: order.currency_code })} each</p></div><p className="text-sm">{convertToLocale({ amount: item.total ?? 0, currency_code: order.currency_code })}</p>
     </li>)}</ul>
-    <CartTotals totals={order} />
+    {/* The receipt endpoint returns shipping_total, not shipping_subtotal. */}
+    <CartTotals totals={{ ...order, shipping_subtotal: order.shipping_subtotal ?? order.shipping_total }} />
     <h2 className="mt-8 text-xl">Shipping address</h2>
     <p className="mt-3 whitespace-pre-line text-sm leading-6">{[address?.address_1, address?.address_2, address?.city, address?.province, address?.postal_code, address?.country_code?.toUpperCase()].filter(Boolean).join("\n")}</p>
     <div className="mt-9 flex flex-wrap gap-4"><a href={"/" + countryCode + "/store"} className="rounded-md bg-[#2b2724] px-6 py-3 text-sm text-white">Continue Shopping</a><a href={"/" + countryCode + "/contact"} className="rounded-md border border-[#cfc5bb] px-6 py-3 text-sm">Contact Us</a></div>
