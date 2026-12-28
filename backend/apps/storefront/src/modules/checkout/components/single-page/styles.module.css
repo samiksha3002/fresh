@@ -1,0 +1,88 @@
+.checkout { max-width:1540px; padding:12px 24px 16px; margin:auto; color:var(--kt-primary); font-size:12px; }
+.checkout > header { margin-bottom:11px; }
+.checkout > header > p:first-child { color:var(--kt-accent); font-weight:700; letter-spacing:.16em; }
+.checkout h1 { font-size:23px; font-weight:650; letter-spacing:-.035em; }
+.columns { display:grid; grid-template-columns:minmax(310px,.85fr) minmax(0,1.65fr); align-items:start; gap:18px; }
+.orderPanel { min-width:0; background:var(--kt-white); border:1px solid var(--kt-border); border-radius:12px; padding:17px; box-shadow:0 3px 14px var(--kt-shadow); position:sticky; top:12px; }
+.orderPanel > h2 { font-size:16px; font-weight:700; line-height:23px; margin-bottom:13px; padding-bottom:11px; border-bottom:1px solid var(--kt-border); }
+.orderPanel :global([data-testid="cart-total"]) { color:var(--kt-primary); font-size:21px!important; font-weight:750; }
+.orderPanel > div:has(> input[aria-label="Discount code"]) { padding-top:12px; border-top:1px solid var(--kt-border); }
+.orderPanel input[aria-label="Discount code"] { border-color:var(--kt-border-strong); }
+.orderPanel input:focus { border-color:var(--kt-accent); outline-color:var(--kt-accent); }
+.orderPanel button:focus-visible,.orderHelp a:focus-visible { outline-color:var(--kt-accent); }
+.orderPanel button { transition:background-color 160ms,color 160ms,box-shadow 160ms; }
+.orderPanel > div > button { color:var(--kt-accent); border-color:var(--kt-beige); font-weight:650; }
+.orderPanel > div > button:hover { background:var(--kt-cream); }
+.orderHelp { margin-top:14px; padding-top:12px; border-top:1px solid var(--kt-border); color:var(--kt-secondary); }
+.orderHelp p { line-height:18px; font-size:11px; overflow-wrap:anywhere; }
+.orderHelp a { color:var(--kt-accent); font-size:12px; font-weight:650; }
+.formPanel { min-width:0; padding:10px; background:var(--kt-cream); border:1px solid var(--kt-border); border-radius:12px; }
+.formPanel fieldset { display:grid; gap:7px; }
+.formPanel fieldset > * { margin:0!important; }
+.formPanel fieldset > section,.completionSections > section { padding:9px 10px!important; border:1px solid var(--kt-border); border-radius:8px; box-shadow:0 1px 2px var(--kt-shadow); }
+.formPanel h2 { font-size:13px; font-weight:750; line-height:18px; color:var(--kt-primary); margin-bottom:6px!important; }
+.formPanel label { font-weight:650; font-size:11px; color:var(--kt-primary); line-height:15px; }
+.formPanel input:not([type="radio"]),.formPanel select,.formPanel textarea { background:var(--kt-white); border-color:var(--kt-border-strong); border-radius:6px; transition:border-color 160ms,box-shadow 160ms; font-weight:400; color:var(--kt-primary); }
+.formPanel input:not([type="radio"]),.formPanel select { height:34px; font-size:13px; padding-top:5px; padding-bottom:5px; }
+.formPanel input:hover,.formPanel select:hover,.formPanel textarea:hover { border-color:var(--kt-beige); }
+.formPanel input:focus,.formPanel select:focus,.formPanel textarea:focus { outline:none; border-color:var(--kt-accent); box-shadow:0 0 0 3px var(--kt-shadow); }
+.formPanel input[type="radio"] { accent-color:var(--kt-accent); flex-shrink:0; }
+.formPanel fieldset p { font-size:10px; line-height:15px; color:var(--kt-secondary); }
+.completionSections { display:grid; gap:7px; }
+.completionSections > section { display:grid; grid-template-columns:1fr 1fr; gap:5px 8px; background:var(--kt-white); }
+.completionSections > section > h2,.completionSections > section > p,.completionSections > section > button { grid-column:1/-1; }
+.completionSections > section > label { margin:0; min-height:35px; padding:6px 8px; border-color:var(--kt-border-strong); font-weight:400; font-size:11px; line-height:15px; }
+.completionSections > section > label:has(input:checked) { background:var(--kt-sand); border-color:var(--kt-beige); color:var(--kt-primary); box-shadow:0 0 0 1px var(--kt-shadow); }
+.completionSections > section > label > span:last-child { white-space:nowrap; font-weight:700; }
+.completionSections > section > button { margin-top:1px; justify-self:start; font-size:10px; color:var(--kt-accent); }
+.paymentNotes { display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:stretch; min-width:0; }
+.paymentNotes > section { padding:9px 10px!important; border-color:var(--kt-border-strong); background:var(--kt-sand); }
+.paymentNotes > section p { margin-top:4px; }
+.paymentNotes > label { padding:8px 10px; background:var(--kt-white); border:1px solid var(--kt-border); border-radius:8px; }
+.paymentNotes textarea { height:39px; min-height:39px; margin-top:4px; padding:5px 7px; font-size:12px; }
+.paymentNotes label > span { font-size:9px; line-height:13px; margin-top:3px; font-weight:400; }
+.actionPanel { padding:8px 3px 0; }
+.actionPanel > p:first-child { margin-top:0; font-size:11px; font-weight:750; color:var(--kt-primary); }
+.actionPanel > p:nth-child(2) { margin-top:2px; font-size:10px; line-height:15px; }
+.submitRow { display:flex; align-items:center; gap:14px; margin-top:7px; }
+.actionTotal { display:flex; flex-direction:column; min-width:100px; padding-left:2px; }
+.actionTotal span { font-size:10px; line-height:14px; font-weight:650; color:var(--kt-secondary); }
+.actionTotal strong { font-size:22px; font-weight:750; line-height:27px; color:var(--kt-primary); }
+.submitRow button { margin:0; flex:1; background:#2563EB; color:var(--kt-white); border-radius:7px; min-height:42px; font-size:12px; font-weight:750; letter-spacing:.08em; box-shadow:0 3px 8px var(--kt-shadow); transition:background-color 160ms,box-shadow 160ms; }
+.submitRow button:hover:not(:disabled) { background:#1D4ED8; box-shadow:0 4px 12px var(--kt-shadow); }
+.submitRow button:focus-visible { outline:3px solid var(--kt-accent); outline-offset:3px; }
+@media(min-width:1600px) { .checkout { padding-top:20px; } .columns { grid-template-columns:minmax(380px,.85fr) minmax(0,1.65fr); gap:24px; } .formPanel { padding:14px; } .formPanel fieldset { gap:10px; } .formPanel fieldset > section,.completionSections > section { padding:12px!important; } .formPanel input:not([type="radio"]),.formPanel select { height:38px; } .formPanel label { font-size:12px; } .formPanel fieldset p { font-size:11px; line-height:16px; } }
+@media(max-width:1100px) { .columns { grid-template-columns:minmax(270px,.8fr) minmax(0,1.4fr); gap:12px; } .paymentNotes,.completionSections > section { grid-template-columns:1fr; } }
+@media(min-width:1280px) { .checkout > header { display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; } .checkout > header > p:last-child { margin-left:auto; max-width:420px; font-size:11px; line-height:16px; } }
+@media(max-width:1023px) { .columns { grid-template-columns:1fr; } .orderPanel { position:static; } .formPanel { padding:10px; } .checkout { padding:14px 16px; } .checkout h1 { font-size:21px; } .orderPanel > h2 { display:none; } .orderHelp { margin-top:10px; } .paymentNotes { grid-template-columns:1fr 1fr; } }
+@media(max-width:639px) { .checkout { padding:13px 12px 20px; } .checkout > header { display:block; } .checkout > header > * + * { margin-top:5px; } .checkout h1 { font-size:21px; line-height:26px; } .orderPanel { padding:12px; } .formPanel { padding:8px; } .formPanel fieldset { gap:9px; } .formPanel fieldset > section,.completionSections > section { padding:12px!important; } .formPanel label { font-size:12px; line-height:17px; } .formPanel input:not([type="radio"]),.formPanel select { height:44px; font-size:16px; } .formPanel fieldset p { font-size:11px; line-height:17px; } .formPanel h2 { font-size:14px; margin-bottom:9px!important; } .paymentNotes,.completionSections > section { grid-template-columns:1fr; } .completionSections > section > label { min-height:44px; font-size:12px; } .paymentNotes textarea { min-height:60px; font-size:16px; } .paymentNotes label > span { font-size:10px; line-height:15px; } .actionPanel { padding-top:12px; } .actionPanel > p:nth-child(2) { font-size:11px; line-height:17px; } .submitRow button { min-height:46px; } .submitRow { gap:10px; } }
+@media(min-width:1024px) and (max-width:1599px) {
+  .formPanel fieldset > section,.completionSections > section { padding:6px 10px!important; }
+  .formPanel h2 { margin-bottom:4px!important; }
+  .formPanel fieldset > section > div { row-gap:5px; }
+  .formPanel input:not([type="radio"]),.formPanel select { height:32px; }
+  .completionSections > section > label { min-height:32px; padding-top:4px; padding-bottom:4px; }
+  .paymentNotes > section { padding:7px 10px!important; }
+  .paymentNotes > label { padding:6px 10px; }
+  .paymentNotes textarea { height:35px; min-height:35px; }
+}
+
+/* Keep support controls and opened panels below checkout, outside the form. */
+:global(body):has(.checkout) :global([data-testid="storefront-support"]) {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-start;
+  justify-content:center;
+  gap:16px;
+  padding:16px;
+}
+:global(body):has(.checkout) :global([data-testid="storefront-support"] > div:has(> button:is([aria-label="Chat with Kovea Touch on WhatsApp"],[aria-label="Contact Kovea Touch"]))) {
+  position:relative!important;
+  inset:auto!important;
+}
+:global(body):has(.checkout) :global([data-testid="storefront-support"] > div:has(> button:is([aria-label="Chat with Kovea Touch on WhatsApp"],[aria-label="Contact Kovea Touch"])) > div) {
+  position:relative!important;
+  inset:auto!important;
+  width:min(310px,calc(100vw - 32px));
+  margin-bottom:12px;
+}

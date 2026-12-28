@@ -1,0 +1,30 @@
+.cart { padding:22px 24px 32px; background:var(--kt-cream); color:var(--kt-primary); }
+.container { max-width:1512px; margin:auto; }
+.columns { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(300px,.85fr); gap:20px; align-items:start; }
+.items,.summary { padding:18px; background:var(--kt-white); border:1px solid var(--kt-border); border-radius:12px; box-shadow:0 3px 14px var(--kt-shadow); min-width:0; }
+.items { display:flex; flex-direction:column; gap:14px; }
+.cart h1,.cart h2 { font-size:20px; line-height:27px; font-weight:700; letter-spacing:-.02em; }
+.cart :global([data-testid="product-title"]) { font-size:13px; line-height:19px; font-weight:650; }
+.cart :global([data-testid="product-row"]) td { padding-top:14px; padding-bottom:14px; }
+.cart :global([data-testid="product-row"]) { height:auto; }
+.cart div:has(> select[data-testid="product-select-button"]) { width:52px; height:34px; padding:0; background:var(--kt-white); box-shadow:none; }
+.cart select[data-testid="product-select-button"] { width:52px; height:34px; padding:4px 8px; font-size:13px; }
+.cart div:has(> select[data-testid="product-select-button"]) > span { right:5px; width:10px; }
+.cart :global([data-testid="product-row"]) td:nth-child(3) button svg { width:16px; height:16px; }
+.cart :global([data-testid="product-row"]) td:first-child { width:85px; }
+.cart :global([data-testid="product-row"]) td:first-child a { width:65px; }
+.cart :global([data-testid="product-row"]) :global(.txt-medium) { font-size:12px; }
+.cart :global([data-testid="product-row"]) td:nth-child(3) > div { width:90px; }
+.cart :global([data-testid="cart-total"]) { font-size:22px; font-weight:750; color:var(--kt-primary); }
+.cart :global([data-testid="checkout-button"]) button { background:var(--kt-accent); color:var(--kt-white); border:none; font-size:13px; font-weight:700; border-radius:7px; height:42px; box-shadow:none; transition:background-color 160ms,box-shadow 160ms; }
+.cart :global([data-testid="checkout-button"]) button:hover { background:var(--kt-accent); box-shadow:0 3px 10px var(--kt-shadow); }
+.cart button:focus-visible,.cart a:focus-visible { outline:3px solid var(--kt-accent); outline-offset:3px; }
+.cart :global([data-testid="sign-in-button"]) { border:1px solid var(--kt-border-strong); color:var(--kt-accent); height:34px; font-size:12px; box-shadow:none; }
+.cart :global([data-testid="sign-in-button"]):hover { background:var(--kt-cream); }
+.items > :first-child h2 { font-size:14px; line-height:20px; }
+.items > :first-child p { font-size:12px; margin-top:3px; }
+.summary :global(.txt-medium) { font-size:12px; }
+.cart :global([data-testid="add-discount-button"]) { color:var(--kt-accent); }
+.cart :global([data-testid="add-discount-button"]):hover { color:var(--kt-primary); }
+@media(max-width:900px) { .columns { grid-template-columns:1fr; gap:14px; } .cart { padding:16px 12px 24px; } }
+@media(max-width:639px) { .items,.summary { padding:12px; } .cart table,.cart tbody { display:block; width:100%; } .cart thead { display:none; } .cart :global([data-testid="product-row"]) { display:grid; grid-template-columns:52px minmax(0,1fr) auto; gap:8px; padding:13px 0; } .cart :global([data-testid="product-row"]) td { padding:0!important; min-width:0; } .cart :global([data-testid="product-row"]) td:first-child { width:52px; grid-row:1/3; } .cart :global([data-testid="product-row"]) td:first-child a { width:48px; } .cart :global([data-testid="product-row"]) td:nth-child(2) { grid-column:2/4; } .cart :global([data-testid="product-row"]) td:nth-child(3) { grid-column:2; } .cart :global([data-testid="product-row"]) td:last-child { grid-column:3; align-self:center; } .cart :global([data-testid="product-title"]) { font-size:12px; } .items > :first-child { gap:10px; } }
