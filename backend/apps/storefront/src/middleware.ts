@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
-import { readWithRetry } from "@lib/util/catalog-read"
-import { guestPath, isGuestPage } from "@lib/util/guest-pages"
+import { LANE_HEADER, readWithRetry, type Lane } from "@lib/util/catalog-read"
+import { guestPath, isGuestPage, PERSONAL_COOKIES } from "@lib/util/guest-pages"
 
 const markets = new Set(["us", "gb", "au"])
 const unprefixedRoutes = new Set([
@@ -22,8 +22,24 @@ type Region = { id: string; countries: { iso_2: string }[] }
 // Vercel needs an answer from here within 25 seconds, all reads together.
 const BUDGET = 20000
 
-async function readCatalog(path: string, deadline: number) {
-  return readWithRetry((signal) => readOnce(path, signal), { timeouts: [10000, 10000], deadline })
+async function readCatalog(path: string, deadline: number, lane: Lane) {
+  return readWithRetry((signal) => readOnce(path, signal), { timeouts: [10000, 10000], deadline, lane })
+}
+
+// Pages that must never wait behind visitors who are browsing.
+const essentialPages = /^\/[^/]+\/(?:cart|checkout|account|order|track-order)(?:\/|$)/
+
+const hasPersonalCookie = (request: NextRequest) =>
+  PERSONAL_COOKIES.some((name) => !!request.cookies.get(name)?.value)
+
+// Tells the page being rendered which places its catalogue reads may use.
+// Anything unmarked, such as form posts and server actions, is not held back.
+function withLane(request: NextRequest, lane: Lane) {
+  const headers = new Headers(request.headers)
+  headers.delete(LANE_HEADER)
+  if ((request.method === "GET" || request.method === "HEAD") && !essentialPages.test(request.nextUrl.pathname))
+    headers.set(LANE_HEADER, lane)
+  return NextResponse.next({ request: { headers } })
 }
 
 async function readOnce(path: string, signal: AbortSignal) {
@@ -45,10 +61,10 @@ async function readOnce(path: string, signal: AbortSignal) {
 const REGION_TTL = 60 * 1000
 const regionIds = new Map<string, { id: string; expires: number }>()
 
-async function readRegionId(market: string, deadline: number, fresh = false) {
+async function readRegionId(market: string, deadline: number, lane: Lane, fresh = false) {
   const known = regionIds.get(market)
   if (!fresh && known && known.expires > Date.now()) return known.id
-  const { regions } = await readCatalog("/store/regions", deadline)
+  const { regions } = await readCatalog("/store/regions", deadline, lane)
   if (!Array.isArray(regions)) return undefined
   const id = (regions as Region[]).find((entry) =>
     entry.countries?.some((country) => country.iso_2.toLowerCase() === market)
@@ -125,23 +141,25 @@ export async function middleware(request: NextRequest) {
     return setCacheId(request, NextResponse.rewrite(url))
   }
 
+  const lane: Lane = hasPersonalCookie(request) ? "shopper" : "public"
+
   // Check before Next starts streaming. Only an authoritative empty Store API
   // result means missing/unpublished; network, auth and backend errors are 503.
   if (segments[1] === "products" && segments.length === 3) {
     const deadline = Date.now() + BUDGET
     try {
       const reused = (regionIds.get(explicitMarket)?.expires ?? 0) > Date.now()
-      const regionId = await readRegionId(explicitMarket, deadline)
+      const regionId = await readRegionId(explicitMarket, deadline, lane)
       if (!regionId) return unavailable()
       const find = (region_id: string) => readCatalog(`/store/products?${new URLSearchParams({
         region_id, handle: decodeURIComponent(segments[2]),
         limit: "1", fields: "id",
-      })}`, deadline)
+      })}`, deadline, lane)
       let result = await find(regionId)
       // Before calling a product missing, rule out a remembered region that has
       // since been replaced.
       if (reused && result.count === 0) {
-        const current = await readRegionId(explicitMarket, deadline, true)
+        const current = await readRegionId(explicitMarket, deadline, lane, true)
         if (!current) return unavailable()
         if (current !== regionId) result = await find(current)
       }
@@ -153,7 +171,7 @@ export async function middleware(request: NextRequest) {
     }
   }
 
-  return setCacheId(request, NextResponse.next())
+  return setCacheId(request, withLane(request, lane))
 }
 
 export const config = {

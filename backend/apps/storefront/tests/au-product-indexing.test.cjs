@@ -14,7 +14,7 @@ function load(file, mocks = {}, globals = {}) {
   }).outputText
   vm.runInNewContext(compiled, {
     module, exports: module.exports, process: { env: {} }, console,
-    URLSearchParams, AbortSignal, crypto: webcrypto,
+    URLSearchParams, Headers, AbortSignal, crypto: webcrypto,
     require: name => mocks[name] ?? require(name), ...globals,
   })
   return module.exports

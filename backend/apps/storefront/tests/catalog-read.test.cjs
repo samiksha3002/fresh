@@ -23,13 +23,14 @@ function load(file, mocks = {}, env = {}) {
 const util = load("lib/util/catalog-read.ts")
 const failure = props => Object.assign(new Error("x"), props)
 
-function client(answers, { env, guest = false } = {}) {
+function client(answers, { env, guest = false, lane } = {}) {
   const calls = []
   const store = new Map()
   const { sdk } = load("lib/config.ts", {
     "@lib/util/catalog-read": util,
     "@lib/util/get-locale-header": { getLocaleHeader: async () => ({}) },
     "@lib/util/guest-render": { GUEST_CACHE_SECONDS: 60, GUEST_CACHE_TAG: "g", isGuestRender: () => guest },
+    "@lib/util/request-lane": { requestLane: async () => lane },
     react: { cache: () => () => store },
     "@medusajs/js-sdk": { __esModule: true, default: class { client = { fetch: async (url, init) => {
       calls.push({ url, init })

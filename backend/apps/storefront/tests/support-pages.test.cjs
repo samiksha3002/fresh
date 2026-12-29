@@ -13,7 +13,7 @@ function load(file, mocks = {}) {
   vm.runInNewContext(ts.transpileModule(fs.readFileSync(filename, "utf8"), {
     fileName: filename,
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, jsx: ts.JsxEmit.ReactJSX },
-  }).outputText, { module, exports: module.exports, URL, console, crypto: { randomUUID: () => "fixture" },
+  }).outputText, { module, exports: module.exports, Headers, URL, console, crypto: { randomUUID: () => "fixture" },
     require: name => Object.hasOwn(mocks, name) ? mocks[name] : createRequire(filename)(name) })
   return module.exports
 }

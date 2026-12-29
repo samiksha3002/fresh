@@ -16,7 +16,7 @@ function load(file, mocks = {}, globals = {}) {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true, resolveJsonModule: true },
   }).outputText
   vm.runInNewContext(code, {
-    module, exports: module.exports, console, URL, URLSearchParams, AbortSignal, Buffer, Uint8Array,
+    module, exports: module.exports, console, URL, URLSearchParams, Headers, AbortSignal, Buffer, Uint8Array,
     process: { env: {} }, crypto: require("node:crypto").webcrypto,
     require: name => Object.hasOwn(mocks, name) ? mocks[name] : createRequire(path.join(root, file))(name),
     ...globals,
