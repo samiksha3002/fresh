@@ -2,6 +2,7 @@ import { buildCountries, handleProblem, readForBuild } from "@lib/data/build-cat
 import { breadcrumbs } from "@lib/util/structured-data"
 import { regionalAlternates } from "@lib/util/regional-alternates"
 import { getProductSeo } from "@lib/util/product-seo"
+import { productMarketCountries } from "@lib/util/product-market-countries"
 import { buildCanonicalUrl } from "@lib/util/canonical-url"
 import { productJsonLd, serializeProductJsonLd } from "@lib/util/product-jsonld"
 import { getRegionalCountries } from "@lib/data/regional-indexing"
@@ -108,17 +109,16 @@ export async function generateMetadata(
     notFound()
   }
 
-  // Publication is the same in every region, so the product just read answers for
-  // all of them and no second product read is needed.
-  if (product.status !== "published" || !countries.includes(params.countryCode)) notFound()
+  const eligibleCountries = productMarketCountries(product.metadata, countries)
+  if (product.status !== "published" || !eligibleCountries.includes(params.countryCode)) notFound()
   const alternates = regionalAlternates({
     countryCode: params.countryCode,
     segments: ["products", handle],
     searchParams,
     equivalentProductVariants: true,
-  }, countries)
+  }, eligibleCountries)
   const canonical = alternates.canonical
-  const seo = getProductSeo(handle, params.countryCode, product.title, product.description)
+  const seo = getProductSeo(handle, params.countryCode, product.title, product.description, product.metadata)
   return {
     title: seo.title,
     description: seo.description,

@@ -88,13 +88,20 @@ export function productMetaDescription(title: string, description?: string | nul
 }
 
 // Exact handles and country codes only. Unreviewed products use their own copy.
-export function getProductSeo(handle: string, countryCode: string, productTitle: string, productDescription?: string | null): SeoCopy {
+export function getProductSeo(handle: string, countryCode: string, productTitle: string, productDescription?: string | null, metadata?: Record<string, unknown> | null): SeoCopy {
   const countries = Object.prototype.hasOwnProperty.call(approvedSeo, handle)
     ? approvedSeo[handle] : undefined
   const approved = countries && Object.prototype.hasOwnProperty.call(countries, countryCode)
     ? countries[countryCode] : undefined
 
-  return approved || {
+  const title = metadata?.seo_title
+  const description = metadata?.seo_description
+  const verified = metadata?.rs_source_product_id && metadata?.rs_publication_content_verified === true &&
+    typeof title === "string" && title.length >= 15 && title.length <= 90 && !/[<>\r\n]/.test(title) &&
+    typeof description === "string" && description.length >= 50 && description.length <= 160 && !/[<>\r\n]/.test(description) &&
+    !unsuitable(title + " " + description, productTitle.replace(/\bSKIN\s+1004\b/gi, "SKIN1004"))
+      ? { title, description } : undefined
+  return approved || verified || {
     title: `${productTitle} | ${marketName(countryCode)}`,
     description: productMetaDescription(productTitle, productDescription, countryCode),
   }
