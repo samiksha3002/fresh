@@ -3,8 +3,10 @@ import { MedusaError } from "@medusajs/framework/utils"
 import { cartFingerprint, checkoutAddressSchema, checkoutPolicy, PAY_LATER_PROVIDER } from "../../lib/checkout-policy"
 import { CHECKOUT_MODULE } from "../../modules/checkout"
 import CheckoutModuleService from "../../modules/checkout/service"
+import { assertCartMarket } from "../rs-market-eligibility"
 
 completeCartWorkflow.hooks.validate(async ({ cart }, { container }) => {
+  await assertCartMarket(container, cart.id, { country_code: cart.shipping_address?.country_code })
   if (checkoutPolicy().mode !== "pay_later") return
   const [session] = await container.resolve<CheckoutModuleService>(CHECKOUT_MODULE).listCheckoutSessions({ cart_id: cart.id })
   const address = cart.shipping_address

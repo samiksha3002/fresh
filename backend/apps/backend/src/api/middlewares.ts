@@ -1,4 +1,5 @@
 import { checkoutRateLimit, checkoutCompletionLimit, enforcePaymentMode, requireVerifiedPayment } from "./pay-later-guards"
+import { restrictProductMarkets, restrictCartMarkets } from "./rs-market-guards"
 import { authenticate, defineMiddlewares, validateAndTransformBody, validateAndTransformQuery } from "@medusajs/framework/http"
 import { AdminBlogQuery, CreateBlogPost, EmptyBlogAction, PublicBlogQuery, UpdateBlogPost } from "./blog/validators"
 import { businessEnquiryLimit } from "./business-enquiry-limit"
@@ -7,6 +8,13 @@ import { CreateN8nBlogDraft, N8nBlogDraftQuery } from "./integrations/n8n/blog-d
 
 export default defineMiddlewares({
   routes: [
+    { matcher: "/store/products", method: "GET", middlewares: [restrictProductMarkets] },
+    { matcher: "/store/products/:id", method: "GET", middlewares: [restrictProductMarkets] },
+    { matcher: "/store/carts", method: "POST", middlewares: [restrictCartMarkets] },
+    { matcher: "/store/carts/:id", method: "POST", middlewares: [restrictCartMarkets] },
+    { matcher: "/store/carts/:id/line-items", method: "POST", middlewares: [restrictCartMarkets] },
+    { matcher: "/store/carts/:id/line-items/:line_id", method: "POST", middlewares: [restrictCartMarkets] },
+    { matcher: "/store/carts/:id/complete", method: "POST", middlewares: [restrictCartMarkets] },
     { matcher: "/store/pay-later/*", method: "POST", bodyParser: { sizeLimit: "16kb" }, middlewares: [checkoutRateLimit] },
     { matcher: "/store/pay-later/complete", method: "POST", middlewares: [checkoutCompletionLimit] },
     { matcher: "/store/carts/:id/complete", method: "POST", middlewares: [enforcePaymentMode] },

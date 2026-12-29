@@ -6,6 +6,7 @@ import { updateCartWorkflow, refreshCartItemsWorkflow, listShippingOptionsForCar
 import { CHECKOUT_MODULE } from "../modules/checkout"
 import CheckoutModuleService from "../modules/checkout/service"
 import { cartFingerprint, checkoutPolicy, PAY_LATER_PROVIDER, type CheckoutQuoteInput } from "../lib/checkout-policy"
+import { assertCartMarket } from "./rs-market-eligibility"
 
 const fail = (message: string) => { throw new MedusaError(MedusaError.Types.INVALID_DATA, message) }
 export async function readCheckoutCart(container: MedusaContainer, id: string) {
@@ -76,6 +77,7 @@ const checkoutStep = createStep("checkout", async (input: { cart_id: string; quo
     if (session.order_id || await readExistingOrder(container, input.cart_id)) fail("This cart already has an order. Retry Place Order to view the receipt")
     const initial = await readCheckoutCart(container, input.cart_id)
     validateMarket(initial, input.quote.address.country_code)
+    await assertCartMarket(container, initial.id, { country_code: input.quote.address.country_code })
     const { full_name, email, ...address } = input.quote.address
     const [first_name, ...rest] = full_name.split(/\s+/)
     const shippingAddress = { ...address, first_name, last_name: rest.join(" ") }
