@@ -4,7 +4,9 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      allow: "/",
+      // The sign-in page may appear in search. "$" ends the address there, so
+      // everything below it stays closed: the longest matching rule wins.
+      allow: ["/", "/*/account$"],
       disallow: [
         "/api/",
         "/account",

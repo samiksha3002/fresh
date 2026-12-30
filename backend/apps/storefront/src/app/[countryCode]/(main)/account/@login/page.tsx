@@ -1,10 +1,9 @@
-import { Metadata } from "next"
-
+import { informationMetadata } from "@lib/data/information-metadata"
 import LoginTemplate from "@modules/account/templates/login-template"
 
-export const metadata: Metadata = {
-  title: "Sign in",
-  description: "Sign in to your Kovea Touch account.",
+export async function generateMetadata({ params }: { params: Promise<{ countryCode: string }> }) {
+  const { countryCode } = await params
+  return informationMetadata(countryCode, "account", "Sign In", "Sign in to your Kovea Touch account, or create one to save your addresses and see your orders.")
 }
 
 export default function Login() {

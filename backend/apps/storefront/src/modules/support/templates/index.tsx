@@ -8,7 +8,7 @@ import { regionalAlternates } from "@lib/util/regional-alternates"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 const pages = {
-  contact: { title: "Contact", description: "Contact Kovea Touch for help with products, orders and delivery. Find our customer support email and WhatsApp contact details." },
+  contact: { title: "Contact Us", description: "Contact Kovea Touch for help with products, orders and delivery. Find our customer support email and WhatsApp contact details." },
   faq: { title: "Frequently Asked Questions", description: "What Kovea Touch is, where it delivers, how long delivery takes, how returns work and how to get help with an order." },
   "track-order": { title: "Track Your Order", description: "Find out how to check a Kovea Touch order using your shipping confirmation, or contact customer support for an order update." },
 }
