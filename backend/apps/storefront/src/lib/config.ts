@@ -1,6 +1,7 @@
-import { isRepeatableRead, readWithRetry } from "@lib/util/catalog-read"
+import { isLimitedRead, isRepeatableRead, readWithRetry } from "@lib/util/catalog-read"
 import { getLocaleHeader } from "@lib/util/get-locale-header"
 import { GUEST_CACHE_SECONDS, GUEST_CACHE_TAG, isGuestRender } from "@lib/util/guest-render"
+import { requestLane } from "@lib/util/request-lane"
 import Medusa, { FetchArgs, FetchInput } from "@medusajs/js-sdk"
 import { cache } from "react"
 
@@ -20,6 +21,11 @@ export const sdk = new Medusa({
 // Next.js does not share identical reads that carry a timeout, so do it here.
 // Lasts for one page render only; outside a render nothing is shared.
 const readsInThisRender = cache(() => new Map<string, Promise<unknown>>())
+
+// Many shared pages opened together ask for the same things at the same moment.
+// They hold nothing personal, so one answer serves all of them. Only reads that
+// are still running are kept.
+const guestReads = new Map<string, Promise<unknown>>()
 
 const originalFetch = sdk.client.fetch.bind(sdk.client)
 
@@ -48,7 +54,10 @@ sdk.client.fetch = async <T>(
     init.next = { revalidate: GUEST_CACHE_SECONDS, tags: [GUEST_CACHE_TAG] }
   }
   // The build has its own retries around these reads.
-  if (!isRepeatableRead(input, init.method) || process.env.NEXT_PHASE === "phase-production-build") {
+  const building = process.env.NEXT_PHASE === "phase-production-build"
+  const repeatable = isRepeatableRead(input, init.method)
+  const lane = !building && isLimitedRead(input, init.method) ? await requestLane() : undefined
+  if (building || (!repeatable && !lane)) {
     return originalFetch(input, init)
   }
   const { signal: _replaced, ...options } = init
@@ -56,7 +65,19 @@ sdk.client.fetch = async <T>(
   const key = JSON.stringify([input, options])
   const shared = reads.get(key) as Promise<T> | undefined
   if (shared) return structuredClone(await shared)
-  const result = readWithRetry((signal) => originalFetch<T>(input, { ...options, signal }))
+  const shareable = lane === "public" && isGuestRender() && !("authorization" in newHeaders)
+  let result = shareable ? (guestReads.get(key) as Promise<T> | undefined) : undefined
+  if (!result) {
+    result = readWithRetry(
+      (signal) => originalFetch<T>(input, { ...options, signal }),
+      repeatable ? { lane } : { lane, timeouts: [10000] }
+    )
+    if (shareable) {
+      guestReads.set(key, result)
+      const forget = () => guestReads.delete(key)
+      result.then(forget, forget)
+    }
+  }
   reads.set(key, result)
   return structuredClone(await result)
 }

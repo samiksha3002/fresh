@@ -12,7 +12,7 @@ function load(file, dependencies = {}, env = {}) {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 },
   }).outputText
   vm.runInNewContext(code, { module, exports: module.exports, process: { env },
-    URL, URLSearchParams, AbortSignal,
+    URL, URLSearchParams, Headers, AbortSignal,
     fetch: async url => ({ ok: true, json: async () => new URL(url).pathname === "/store/regions" ? { regions } : { products: [{ id: "published" }], count: 1 } }),
     crypto: { randomUUID: () => "synthetic-cache-id" },
     require: name => {
