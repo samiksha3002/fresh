@@ -83,11 +83,11 @@ function catalog(options = {}) {
 test("sitemap excludes unsupported regions, drafts, private categories and invalid routes; every alternate is reciprocal", async () => {
   const f = catalog(), rows = await f.load("app/sitemap.ts").default()
   const byUrl = new Map(rows.map(row => [row.url, row]))
-  assert.equal(rows.length, 37)
+  assert.equal(rows.length, 40)
   // GB has no published products in this fixture, so its category is empty there.
   assert.ok(!byUrl.has("https://www.koveatouch.com/gb/categories/lip-%26-eye-care"))
   for (const country of ["us", "gb", "au"]) {
-    for (const route of ["about", "contact", "faq", "privacy-policy", "refund-policy", "shipping-policy", "terms-of-service"]) {
+    for (const route of ["about", "contact", "faq", "how-to-order", "privacy-policy", "refund-policy", "shipping-policy", "terms-of-service"]) {
       assert.ok(byUrl.has(`https://www.koveatouch.com/${country}/${route}`), `Missing public information page: ${country}/${route}`)
     }
     for (const route of ["cart", "checkout", "account", "track-order", "dermatologist-consultation"]) {

@@ -23,7 +23,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const { page } = await articles((await searchParams).page)
   const alternates = regionalAlternates({ countryCode, segments: ["blog"], searchParams: page > 1 ? { page: String(page) } : {} }, await getRegionalCountries())
   const url = alternates.canonical
-  const title = `The Kovea Edit${page > 1 ? ` — Page ${page}` : ""} | Skincare Journal | Kovea Touch`
+  const title = `Skincare Blog${page > 1 ? ` — Page ${page}` : ""} | Kovea Touch`
   const description = "Thoughtful skincare stories, everyday rituals and a closer look at the ingredients in your routine. Explore the Kovea Touch journal."
   return { title, description, alternates,
     openGraph: { type: "website", siteName: "Kovea Touch", title, description, url },

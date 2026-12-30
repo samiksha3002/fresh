@@ -28,6 +28,8 @@ test("official contact, social links and schema render consistently for US/GB/AU
   }
   assert.equal(schema.organization.contactPoint[0].email, contact.businessContact.email)
   assert.equal(schema.organization.address.postalCode, "440024")
+  const returns = schema.organization.hasMerchantReturnPolicy
+  assert.ok(fs.readFileSync(path.join(root, "app/[countryCode]/(main)/refund-policy/page.tsx"), "utf8").includes(`within ${returns.merchantReturnDays} days of delivery for a full refund`))
   assert.equal(schema.website.name, "Kovea Touch")
   assert.equal(schema.website.url, "https://www.koveatouch.com/")
   assert.equal(schema.website.publisher["@id"], schema.organization["@id"])

@@ -33,7 +33,7 @@ async function readSitemap(): Promise<MetadataRoute.Sitemap> {
   // linked from the storefront, but were missing from sitemap discovery.
   // Keep transactional, account and unverified consultation routes excluded.
   for (const route of [
-    "about", "contact", "faq", "privacy-policy", "refund-policy",
+    "about", "contact", "faq", "how-to-order", "privacy-policy", "refund-policy",
     "shipping-policy", "terms-of-service",
   ]) add([route], countries)
   for (const post of posts) add(["blog", post.slug], countries, post.updated_at)
