@@ -94,7 +94,10 @@ function setup(from = "gb", to = "us", options = {}) {
           calls.push({ update: id, data: plain(data), headers })
           if (options.updateError) throw Error("inventory unavailable")
           assert.equal(id, cart.id)
-          assert.deepEqual(plain(data), { region_id: region(to).id })
+          assert.deepEqual(plain(data), {
+            region_id: region(to).id,
+            shipping_address: { country_code: to },
+          })
           cart = {
             ...cart,
             region_id: region(to).id,

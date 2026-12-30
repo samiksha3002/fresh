@@ -112,7 +112,14 @@ export async function synchronizeCartRegion(
       }
 
       // Medusa recalculates prices and totals. Never replace items or quantities.
-      await sdk.store.cart.update(cartId, { region_id: region.id }, {}, headers)
+      // The country goes along because the backend checks imported products
+      // against the cart's address, which still names the previous country.
+      await sdk.store.cart.update(
+        cartId,
+        { region_id: region.id, shipping_address: { country_code: country } },
+        {},
+        headers
+      )
     }
 
     // Refresh both cart display and region-dependent delivery options, including
