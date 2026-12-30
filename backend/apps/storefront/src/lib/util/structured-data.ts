@@ -14,6 +14,13 @@ export const organization = {
   sameAs: [businessContact.instagram, businessContact.facebook],
   address: { "@type": "PostalAddress", streetAddress: "Madhavbhag Building, Opposite D-Mart, Shree Krishna Nagar", addressLocality: "Nagpur", addressRegion: "Maharashtra", postalCode: "440024", addressCountry: "IN" },
   contactPoint: [{ "@type": "ContactPoint", contactType: "customer support", email: businessContact.email, telephone: businessContact.telephone, areaServed: ["US", "GB", "AU"], availableLanguage: ["English"] }],
+  // Repeats the Refund Policy page. Keep the two the same.
+  hasMerchantReturnPolicy: {
+    "@type": "MerchantReturnPolicy", applicableCountry: ["US", "GB", "AU"], returnPolicyCountry: "IN",
+    returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: 30,
+    itemCondition: "https://schema.org/NewCondition", refundType: "https://schema.org/FullRefund",
+    itemDefectReturnFees: "https://schema.org/FreeReturn", merchantReturnLink: `${CANONICAL_ORIGIN}/us/refund-policy`,
+  },
 }
 
 // Tells search engines which name to show for the site. "Kovea" alone is an

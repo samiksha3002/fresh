@@ -54,7 +54,7 @@ for (const country of ["us", "gb", "au"]) {
         assert.ok(html.includes(`href="/${country}/shipping-policy"`))
         assert.ok(html.includes(`href="/${country}/refund-policy"`))
         // The answers repeat these facts, so they must match the policy pages.
-        for (const [route, fact] of [["shipping-policy", "15-20 days"], ["refund-policy", "within 30 days of delivery"]]) {
+        for (const [route, fact] of [["shipping-policy", "15-20 days"], ["refund-policy", "within 30 days of delivery"], ["refund-policy", "within three weeks of giving your package to the return shipper"], ["how-to-order", "No payment details are collected at checkout."]]) {
           assert.ok(html.includes(fact))
           assert.ok(fs.readFileSync(path.join(root, `app/[countryCode]/(main)/${route}/page.tsx`), "utf8").includes(fact))
         }

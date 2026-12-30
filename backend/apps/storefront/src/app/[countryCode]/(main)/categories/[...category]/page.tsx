@@ -14,6 +14,7 @@ import { CanonicalSearchParams } from "@lib/util/canonical-url"
 
 import { getCategoryByHandle, listCategories } from "@lib/data/categories"
 import CategoryTemplate from "@modules/categories/templates"
+import CategoryQuestions from "@modules/categories/components/questions"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 
 type Props = {
@@ -113,6 +114,7 @@ export default async function CategoryPage(props: Props) {
         countryCode={params.countryCode}
         listing={listing}
       />
+      {listing.page === 1 && listing.count > 0 && <CategoryQuestions handle={productCategory.handle} />}
     </>
   )
 }
