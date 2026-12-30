@@ -20,11 +20,11 @@ function load(file, mocks) {
 }
 const { getProductSeo, productMetaDescription } = load("lib/util/product-seo.ts", { "./regional-product-seo.json": approved, "./market-name": load("lib/util/market-name.ts", {}) })
 
-test("75 approved pairs have unique titles and descriptions and exact region scoping", () => {
+test("207 approved pairs have unique titles and descriptions and exact region scoping", () => {
   const entries = Object.values(approved).flatMap(value => Object.values(value))
-  assert.equal(Object.keys(approved).length, 25)
-  assert.equal(entries.length, 75)
-  for (const key of ["title", "description"]) assert.equal(new Set(entries.map(r => r[key])).size, 75)
+  assert.equal(Object.keys(approved).length, 69)
+  assert.equal(entries.length, 207)
+  for (const key of ["title", "description"]) assert.equal(new Set(entries.map(r => r[key])).size, 207)
   for (const [handle, markets] of Object.entries(approved)) {
     assert.deepEqual(Object.keys(markets).sort(), ["au", "gb", "us"])
     for (const [country, expected] of Object.entries(markets)) assert.equal(getProductSeo(handle, country, "Unchanged product title").title, expected.title)
@@ -82,6 +82,12 @@ test("fallback descriptions reuse product copy, skip labels and instructions, an
     const result = productMetaDescription("Gel Cleanser", long)
     assert.ok(result.length >= 50 && result.length <= 155)
     assert.match(result, /[.…]$/)
+  }
+})
+
+test("approved descriptions fit the snippet length", () => {
+  for (const [handle, markets] of Object.entries(approved)) for (const { description } of Object.values(markets)) {
+    assert.ok(description.length >= 50 && description.length <= 165, `${handle}: ${description.length}`)
   }
 })
 
