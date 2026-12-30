@@ -180,7 +180,7 @@ test("incomplete or failed store reads stop the build instead of returning empty
   const products = (count, rows) => load("app/[countryCode]/(main)/products/[handle]/page.tsx", {
     react: { cache: fn => fn }, "react/jsx-runtime": {}, "next/navigation": {},
     "@lib/data/build-catalog": api, "@lib/data/regions": {}, "@lib/data/regional-indexing": {}, "@modules/products/templates": {},
-    "@lib/util/structured-data": {}, "@lib/util/regional-alternates": alternates, "@lib/util/product-seo": {}, "@lib/util/canonical-url": canonical, "@lib/util/product-jsonld": {},
+    "@lib/util/structured-data": {}, "@lib/util/regional-alternates": alternates, "@lib/util/product-seo": {}, "@lib/util/product-market-countries": load("lib/util/product-market-countries.ts", {}), "@lib/util/canonical-url": canonical, "@lib/util/product-jsonld": {},
     "@lib/data/products": { listProducts: async () => ({ response: { count, products: Array.from({ length: rows }, (_, i) => ({ handle: "p" + i })) } }) },
   })
   assert.equal((await products(190, 100).generateStaticParams()).length, 300)

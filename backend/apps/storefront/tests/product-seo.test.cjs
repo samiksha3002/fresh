@@ -50,7 +50,7 @@ for (const country of ["us", "gb", "au"]) test(`${country}: metadata preserves p
     const page = load("app/[countryCode]/(main)/products/[handle]/page.tsx", {
       "react/jsx-runtime": {}, "react": { cache: fn => fn },
       "@lib/util/structured-data": {}, "@lib/util/regional-alternates": { regionalAlternates: () => alternates },
-      "@lib/util/product-seo": { getProductSeo }, "@lib/util/canonical-url": {}, "@lib/util/product-jsonld": {},
+      "@lib/util/product-seo": { getProductSeo }, "@lib/util/product-market-countries": load("lib/util/product-market-countries.ts", {}), "@lib/util/canonical-url": {}, "@lib/util/product-jsonld": {},
       "@lib/data/regional-indexing": { getRegionalCountries: async () => ["us", "gb", "au"] },
       "next/navigation": { notFound: () => { throw Error("404") } },
       "@lib/data/products": { listProducts: async () => ({ response: { products: [product] } }) },
