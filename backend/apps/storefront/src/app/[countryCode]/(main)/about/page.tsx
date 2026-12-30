@@ -72,9 +72,10 @@ export default function AboutPage() {
               </p>
 
               <p className="mt-5 text-[15px] leading-7 text-[#5f5b54]">
-                We bring  most trusted skincare and wellness
-                essentials directly to your daily routine — wherever you
-                call home.
+                Kovea Touch is an online skincare and hair care store based
+                in Nagpur, India. We deliver products from many skincare and
+                hair care brands to the United States, the United Kingdom
+                and Australia.
               </p>
             </div>
           </div>
@@ -114,7 +115,7 @@ export default function AboutPage() {
               <div className="mt-8 space-y-6 text-[15px] leading-8 text-[#5f5b54]">
                 <p>
                   For the past five years, our goal has been simple: bring
-                   most trusted skincare and wellness essentials
+                  trusted skincare and wellness essentials
                   directly to your daily routine — whether you live in the
                   US, UK, or Australia.
                 </p>

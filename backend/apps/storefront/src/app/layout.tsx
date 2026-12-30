@@ -1,5 +1,5 @@
 
-import { organization } from "@lib/util/structured-data"
+import { organization, website } from "@lib/util/structured-data"
 import { serializeProductJsonLd } from "@lib/util/product-jsonld"
 import { getBaseURL } from "@lib/util/env"
 import { Metadata } from "next"
@@ -19,13 +19,14 @@ const notoSans = Noto_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL(getBaseURL()),
+  openGraph: { type: "website", siteName: "Kovea Touch" },
 }
 
 export default function RootLayout(props: { children: React.ReactNode }) {
   return (
     <html lang="en" data-mode="light" className={notoSans.variable}>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeProductJsonLd({ "@context": "https://schema.org", ...organization }) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeProductJsonLd({ "@context": "https://schema.org", "@graph": [organization, website] }) }} />
         <main className="relative">
           {props.children}
         </main>
