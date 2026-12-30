@@ -10,18 +10,21 @@ const PER_PAGE = 12
 // order by relevance. Read the short form of every match, order it here, then
 // read the full cards of one page only.
 export async function searchProducts(countryCode: string, term: string, page: number) {
-  const matches = new Map<string, HttpTypes.StoreProduct>()
-  for (const q of asksForSunscreen(term) ? [term, "spf"] : [term]) {
+  const findAll = async (q: string) => {
+    const found: HttpTypes.StoreProduct[] = []
     for (let batch: number | null = 1; batch !== null; ) {
       const result = await listProducts({
         countryCode,
         pageParam: batch,
         queryParams: { q, limit: 200, order: "-created_at", fields: "id,title,metadata,categories.name" },
       })
-      for (const product of result.response.products) matches.set(product.id, product)
+      found.push(...result.response.products)
       batch = result.response.products.length ? result.nextPage : null
     }
+    return found
   }
+  const found = await Promise.all((asksForSunscreen(term) ? [term, "spf"] : [term]).map(findAll))
+  const matches = new Map(found.flat().map((product) => [product.id, product]))
   const ranked = rankProducts(Array.from(matches.values()), term)
   const ids = ranked.slice((page - 1) * PER_PAGE, page * PER_PAGE).map(({ id }) => id)
   const cards = ids.length
