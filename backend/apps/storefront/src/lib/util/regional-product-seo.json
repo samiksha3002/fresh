@@ -348,5 +348,621 @@
       "title": "Buy Beauty of Joseon Revive Eye Patches | Kovea Touch US",
       "description": "Shop Beauty of Joseon Revive Under Eye Patches with ginseng and retinal. Explore the hydrogel format for your eye-care routine. View USD pricing at Kovea Touch US."
     }
+  },
+  "anable-hair-serum": {
+    "au": {
+      "title": "Anable Hair Serum | Kovea Touch AU",
+      "description": "Anable Hair Serum, 50ml. Leave-on scalp serum with Redensyl, Procapil, Anagain and red clover (Trifolium pratense). See AU price and details."
+    },
+    "gb": {
+      "title": "Anable Hair Serum | Kovea Touch UK",
+      "description": "Anable Hair Serum, 50ml. Leave-on scalp serum with Redensyl, Procapil, Anagain and red clover (Trifolium pratense). See UK price and details."
+    },
+    "us": {
+      "title": "Anable Hair Serum | Kovea Touch US",
+      "description": "Anable Hair Serum, 50ml. Leave-on scalp serum with Redensyl, Procapil, Anagain and red clover (Trifolium pratense). See US price and details."
+    }
+  },
+  "bebodywise-advanced-hair-growth-serum": {
+    "au": {
+      "title": "BeBodywise Advanced Hair Growth Serum | Kovea Touch AU",
+      "description": "BeBodywise Advanced Hair Growth Serum, 50ml. Leave-on scalp serum with 3% Redensyl, 2% Aminexil, 2% Anagain and rosemary. See AU price and details."
+    },
+    "gb": {
+      "title": "BeBodywise Advanced Hair Growth Serum | Kovea Touch UK",
+      "description": "BeBodywise Advanced Hair Growth Serum, 50ml. Leave-on scalp serum with 3% Redensyl, 2% Aminexil, 2% Anagain and rosemary. See UK price and details."
+    },
+    "us": {
+      "title": "BeBodywise Advanced Hair Growth Serum | Kovea Touch US",
+      "description": "BeBodywise Advanced Hair Growth Serum, 50ml. Leave-on scalp serum with 3% Redensyl, 2% Aminexil, 2% Anagain and rosemary. See US price and details."
+    }
+  },
+  "bebodywise-hydrocolloid-acne-pimple-patch": {
+    "au": {
+      "title": "BeBodywise Hydrocolloid Acne Pimple Patch | Kovea Touch AU",
+      "description": "BeBodywise hydrocolloid patches in three sizes. Stick-on covers for clean skin that absorb excess fluid and oil. See AU price and details."
+    },
+    "gb": {
+      "title": "BeBodywise Hydrocolloid Acne Pimple Patch | Kovea Touch UK",
+      "description": "BeBodywise hydrocolloid patches in three sizes. Stick-on covers for clean skin that absorb excess fluid and oil. See UK price and details."
+    },
+    "us": {
+      "title": "BeBodywise Hydrocolloid Acne Pimple Patch | Kovea Touch US",
+      "description": "BeBodywise hydrocolloid patches in three sizes. Stick-on covers for clean skin that absorb excess fluid and oil. See US price and details."
+    }
+  },
+  "benton-bakuchiol-serum": {
+    "au": {
+      "title": "Benton Bakuchiol Serum | Kovea Touch AU",
+      "description": "Benton Bakuchiol Serum, 35ml. A face serum with bakuchiol, a plant-based ingredient, in a slightly acidic formula. See AU price and details."
+    },
+    "gb": {
+      "title": "Benton Bakuchiol Serum | Kovea Touch UK",
+      "description": "Benton Bakuchiol Serum, 35ml. A face serum with bakuchiol, a plant-based ingredient, in a slightly acidic formula. See UK price and details."
+    },
+    "us": {
+      "title": "Benton Bakuchiol Serum | Kovea Touch US",
+      "description": "Benton Bakuchiol Serum, 35ml. A face serum with bakuchiol, a plant-based ingredient, in a slightly acidic formula. See US price and details."
+    }
+  },
+  "bontress-pro-scalp-serum": {
+    "au": {
+      "title": "Bontress Pro + Scalp Serum | Kovea Touch AU",
+      "description": "Bontress Pro+ Scalp Serum by Glenmark, 60ml. Leave-on hair serum with Capixyl 5%, Redensyl 3%, Procapil 3% and Anagain 3%. See AU price and how to use."
+    },
+    "gb": {
+      "title": "Bontress Pro + Scalp Serum | Kovea Touch UK",
+      "description": "Bontress Pro+ Scalp Serum by Glenmark, 60ml. Leave-on hair serum with Capixyl 5%, Redensyl 3%, Procapil 3% and Anagain 3%. See UK price and how to use."
+    },
+    "us": {
+      "title": "Bontress Pro + Scalp Serum | Kovea Touch US",
+      "description": "Bontress Pro+ Scalp Serum by Glenmark, 60ml. Leave-on hair serum with Capixyl 5%, Redensyl 3%, Procapil 3% and Anagain 3%. See US price and how to use."
+    }
+  },
+  "celimax-retinol-shot-tightening-booster": {
+    "au": {
+      "title": "Celimax Retinol Shot Tightening Booster | Kovea Touch AU",
+      "description": "Celimax Retinal Shot Tightening Booster for the face, with 0.1% retinal, 3% Matrixyl 3000 peptides and 1% panthenol. See AU price and details."
+    },
+    "gb": {
+      "title": "Celimax Retinol Shot Tightening Booster | Kovea Touch UK",
+      "description": "Celimax Retinal Shot Tightening Booster for the face, with 0.1% retinal, 3% Matrixyl 3000 peptides and 1% panthenol. See UK price and details."
+    },
+    "us": {
+      "title": "Celimax Retinol Shot Tightening Booster | Kovea Touch US",
+      "description": "Celimax Retinal Shot Tightening Booster for the face, with 0.1% retinal, 3% Matrixyl 3000 peptides and 1% panthenol. See US price and details."
+    }
+  },
+  "centellian24-madeca-cream-time-reverse": {
+    "au": {
+      "title": "Centellian24+ Madeca Cream Time Reverse | Kovea Touch AU",
+      "description": "Centellian24+ Madeca Cream Time Reverse, 50ml. A light, non-sticky face cream with centella, collagen and hyaluronic acid. See AU price and details."
+    },
+    "gb": {
+      "title": "Centellian24+ Madeca Cream Time Reverse | Kovea Touch UK",
+      "description": "Centellian24+ Madeca Cream Time Reverse, 50ml. A light, non-sticky face cream with centella, collagen and hyaluronic acid. See UK price and details."
+    },
+    "us": {
+      "title": "Centellian24+ Madeca Cream Time Reverse | Kovea Touch US",
+      "description": "Centellian24+ Madeca Cream Time Reverse, 50ml. A light, non-sticky face cream with centella, collagen and hyaluronic acid. See US price and details."
+    }
+  },
+  "cerave-resurfacing-retinol-serum-1-oz": {
+    "au": {
+      "title": "CeraVe Resurfacing Retinol Serum 1 Oz | Kovea Touch AU",
+      "description": "CeraVe Resurfacing Retinol Serum, 1 fl oz (30ml). Encapsulated retinol with three ceramides, licorice root and niacinamide. See AU price and details."
+    },
+    "gb": {
+      "title": "CeraVe Resurfacing Retinol Serum 1 Oz | Kovea Touch UK",
+      "description": "CeraVe Resurfacing Retinol Serum, 1 fl oz (30ml). Encapsulated retinol with three ceramides, licorice root and niacinamide. See UK price and details."
+    },
+    "us": {
+      "title": "CeraVe Resurfacing Retinol Serum 1 Oz | Kovea Touch US",
+      "description": "CeraVe Resurfacing Retinol Serum, 1 fl oz (30ml). Encapsulated retinol with three ceramides, licorice root and niacinamide. See US price and details."
+    }
+  },
+  "cerave-sa-cleanser-renewing": {
+    "au": {
+      "title": "CeraVe SA Cleanser, Renewing | Kovea Touch AU",
+      "description": "CeraVe Renewing SA Cleanser with salicylic acid. A gentle, bead-free face wash that smooths rough and bumpy skin. See AU price and details."
+    },
+    "gb": {
+      "title": "CeraVe SA Cleanser, Renewing | Kovea Touch UK",
+      "description": "CeraVe Renewing SA Cleanser with salicylic acid. A gentle, bead-free face wash that smooths rough and bumpy skin. See UK price and details."
+    },
+    "us": {
+      "title": "CeraVe SA Cleanser, Renewing | Kovea Touch US",
+      "description": "CeraVe Renewing SA Cleanser with salicylic acid. A gentle, bead-free face wash that smooths rough and bumpy skin. See US price and details."
+    }
+  },
+  "cerave-sa-cream-for-rough-and-bumpy-skin-moisturizer-12oz": {
+    "au": {
+      "title": "CeraVe SA Cream For Rough And Bumpy Skin, Moisturizer - 12oz | Kovea Touch AU",
+      "description": "CeraVe SA Cream for rough and bumpy skin, 12 oz (340g). A bead-free moisturizer with salicylic acid and three ceramides. See AU price and details."
+    },
+    "gb": {
+      "title": "CeraVe SA Cream For Rough And Bumpy Skin, Moisturizer - 12oz | Kovea Touch UK",
+      "description": "CeraVe SA Cream for rough and bumpy skin, 12 oz (340g). A bead-free moisturizer with salicylic acid and three ceramides. See UK price and details."
+    },
+    "us": {
+      "title": "CeraVe SA Cream For Rough And Bumpy Skin, Moisturizer - 12oz | Kovea Touch US",
+      "description": "CeraVe SA Cream for rough and bumpy skin, 12 oz (340g). A bead-free moisturizer with salicylic acid and three ceramides. See US price and details."
+    }
+  },
+  "cos-de-baha-glycolic-acid-10-aha-serum": {
+    "au": {
+      "title": "Cos De BAHA - Glycolic Acid 10% AHA Serum | Kovea Touch AU",
+      "description": "Cos De BAHA Glycolic Acid 10% AHA Serum, 30ml. An exfoliating face serum that lifts dead skin cells for a smoother feel. See AU price and details."
+    },
+    "gb": {
+      "title": "Cos De BAHA - Glycolic Acid 10% AHA Serum | Kovea Touch UK",
+      "description": "Cos De BAHA Glycolic Acid 10% AHA Serum, 30ml. An exfoliating face serum that lifts dead skin cells for a smoother feel. See UK price and details."
+    },
+    "us": {
+      "title": "Cos De BAHA - Glycolic Acid 10% AHA Serum | Kovea Touch US",
+      "description": "Cos De BAHA Glycolic Acid 10% AHA Serum, 30ml. An exfoliating face serum that lifts dead skin cells for a smoother feel. See US price and details."
+    }
+  },
+  "cos-de-baha-salicylic-acid-2-liquid": {
+    "au": {
+      "title": "Cos De BAHA Salicylic Acid 2% Liquid | Kovea Touch AU",
+      "description": "Cos De BAHA Salicylic Acid 2% Liquid, 120ml. A leave-on BHA exfoliant with niacinamide, aloe and green tea for clogged pores. See AU price and details."
+    },
+    "gb": {
+      "title": "Cos De BAHA Salicylic Acid 2% Liquid | Kovea Touch UK",
+      "description": "Cos De BAHA Salicylic Acid 2% Liquid, 120ml. A leave-on BHA exfoliant with niacinamide, aloe and green tea for clogged pores. See UK price and details."
+    },
+    "us": {
+      "title": "Cos De BAHA Salicylic Acid 2% Liquid | Kovea Touch US",
+      "description": "Cos De BAHA Salicylic Acid 2% Liquid, 120ml. A leave-on BHA exfoliant with niacinamide, aloe and green tea for clogged pores. See US price and details."
+    }
+  },
+  "cosrx-original-clear-pad": {
+    "au": {
+      "title": "Cosrx Original Clear Pad | Kovea Touch AU",
+      "description": "COSRX Original Clear Pad, 70 pads. One-step exfoliating pads with BHA and willow bark water, to wipe on after cleansing. See AU price and details."
+    },
+    "gb": {
+      "title": "Cosrx Original Clear Pad | Kovea Touch UK",
+      "description": "COSRX Original Clear Pad, 70 pads. One-step exfoliating pads with BHA and willow bark water, to wipe on after cleansing. See UK price and details."
+    },
+    "us": {
+      "title": "Cosrx Original Clear Pad | Kovea Touch US",
+      "description": "COSRX Original Clear Pad, 70 pads. One-step exfoliating pads with BHA and willow bark water, to wipe on after cleansing. See US price and details."
+    }
+  },
+  "diara-ronagen-advanced-penta-peptide-hair-serum": {
+    "au": {
+      "title": "Diara Ronagen+ Advanced Penta-Peptide Hair Serum | Kovea Touch AU",
+      "description": "Diara Ronagen+ Advanced Penta-Peptide Hair Serum, 50ml. Leave-on scalp serum with five peptides, Redensyl and Procapil. See AU price and details."
+    },
+    "gb": {
+      "title": "Diara Ronagen+ Advanced Penta-Peptide Hair Serum | Kovea Touch UK",
+      "description": "Diara Ronagen+ Advanced Penta-Peptide Hair Serum, 50ml. Leave-on scalp serum with five peptides, Redensyl and Procapil. See UK price and details."
+    },
+    "us": {
+      "title": "Diara Ronagen+ Advanced Penta-Peptide Hair Serum | Kovea Touch US",
+      "description": "Diara Ronagen+ Advanced Penta-Peptide Hair Serum, 50ml. Leave-on scalp serum with five peptides, Redensyl and Procapil. See US price and details."
+    }
+  },
+  "dr-althea-gentle-vitamin-c-serum": {
+    "au": {
+      "title": "Dr. Althea Gentle Vitamin C Serum | Kovea Touch AU",
+      "description": "Dr. Althea Gentle Vitamin C Serum with 20% sea buckthorn and 5% niacinamide. A simple formula with under 20 ingredients. See AU price and details."
+    },
+    "gb": {
+      "title": "Dr. Althea Gentle Vitamin C Serum | Kovea Touch UK",
+      "description": "Dr. Althea Gentle Vitamin C Serum with 20% sea buckthorn and 5% niacinamide. A simple formula with under 20 ingredients. See UK price and details."
+    },
+    "us": {
+      "title": "Dr. Althea Gentle Vitamin C Serum | Kovea Touch US",
+      "description": "Dr. Althea Gentle Vitamin C Serum with 20% sea buckthorn and 5% niacinamide. A simple formula with under 20 ingredients. See US price and details."
+    }
+  },
+  "dr-sheth-s-gulab-glycolic-acid-face-serum-with-5-niacinamide-skin-texture-uneven-skin-for-normal-to-oily-skin": {
+    "au": {
+      "title": "Dr. Sheth's Gulab & Glycolic Acid Face Serum with 5% Niacinamide, Skin Texture & Uneven Skin, For Normal to Oily Skin | Kovea Touch AU",
+      "description": "Dr. Sheth's Gulab & Glycolic Acid Serum, 30ml, with 6% glycolic acid, 5% niacinamide and rose. For normal to oily skin. See AU price and details."
+    },
+    "gb": {
+      "title": "Dr. Sheth's Gulab & Glycolic Acid Face Serum with 5% Niacinamide, Skin Texture & Uneven Skin, For Normal to Oily Skin | Kovea Touch UK",
+      "description": "Dr. Sheth's Gulab & Glycolic Acid Serum, 30ml, with 6% glycolic acid, 5% niacinamide and rose. For normal to oily skin. See UK price and details."
+    },
+    "us": {
+      "title": "Dr. Sheth's Gulab & Glycolic Acid Face Serum with 5% Niacinamide, Skin Texture & Uneven Skin, For Normal to Oily Skin | Kovea Touch US",
+      "description": "Dr. Sheth's Gulab & Glycolic Acid Serum, 30ml, with 6% glycolic acid, 5% niacinamide and rose. For normal to oily skin. See US price and details."
+    }
+  },
+  "follihair-rcp-hair-growth-serum": {
+    "au": {
+      "title": "Follihair RCP Hair Growth Serum | Kovea Touch AU",
+      "description": "Follihair RCP Hair Growth Serum by Abbott, 60ml. A light, leave-on scalp serum with Redensyl, Capixyl and Procapil. See AU price and details."
+    },
+    "gb": {
+      "title": "Follihair RCP Hair Growth Serum | Kovea Touch UK",
+      "description": "Follihair RCP Hair Growth Serum by Abbott, 60ml. A light, leave-on scalp serum with Redensyl, Capixyl and Procapil. See UK price and details."
+    },
+    "us": {
+      "title": "Follihair RCP Hair Growth Serum | Kovea Touch US",
+      "description": "Follihair RCP Hair Growth Serum by Abbott, 60ml. A light, leave-on scalp serum with Redensyl, Capixyl and Procapil. See US price and details."
+    }
+  },
+  "glycolic-acid-12-by-klm-exfoliating-treatment-for-smooth-radiant-skin": {
+    "au": {
+      "title": "Glycolic Acid 12% by KLM – Exfoliating Treatment for Smooth, Radiant Skin | Kovea Touch AU",
+      "description": "GA-12 Glycolic Acid 12% Cream by KLM, 30g. An AHA exfoliating cream that lifts dead skin cells for a smoother feel. See AU price and details."
+    },
+    "gb": {
+      "title": "Glycolic Acid 12% by KLM – Exfoliating Treatment for Smooth, Radiant Skin | Kovea Touch UK",
+      "description": "GA-12 Glycolic Acid 12% Cream by KLM, 30g. An AHA exfoliating cream that lifts dead skin cells for a smoother feel. See UK price and details."
+    },
+    "us": {
+      "title": "Glycolic Acid 12% by KLM – Exfoliating Treatment for Smooth, Radiant Skin | Kovea Touch US",
+      "description": "GA-12 Glycolic Acid 12% Cream by KLM, 30g. An AHA exfoliating cream that lifts dead skin cells for a smoother feel. See US price and details."
+    }
+  },
+  "glycolic-acid-lotion-6-glybest-6": {
+    "au": {
+      "title": "Glycolic Acid Lotion 6% - Glybest 6 | Kovea Touch AU",
+      "description": "Glybest-6 Glycolic Acid 6% Lotion, 50ml. An exfoliating AHA lotion for face and body that smooths dull, rough skin. See AU price and details."
+    },
+    "gb": {
+      "title": "Glycolic Acid Lotion 6% - Glybest 6 | Kovea Touch UK",
+      "description": "Glybest-6 Glycolic Acid 6% Lotion, 50ml. An exfoliating AHA lotion for face and body that smooths dull, rough skin. See UK price and details."
+    },
+    "us": {
+      "title": "Glycolic Acid Lotion 6% - Glybest 6 | Kovea Touch US",
+      "description": "Glybest-6 Glycolic Acid 6% Lotion, 50ml. An exfoliating AHA lotion for face and body that smooths dull, rough skin. See US price and details."
+    }
+  },
+  "goodal-green-tangerine-vitamin-c-dark-spot-serum": {
+    "au": {
+      "title": "Goodal Green Tangerine Vitamin C Dark Spot Serum | Kovea Touch AU",
+      "description": "Goodal Green Tangerine Vita C serum with green tangerine extract and niacinamide. Light, moisturizing and quick to absorb. See AU price and details."
+    },
+    "gb": {
+      "title": "Goodal Green Tangerine Vitamin C Dark Spot Serum | Kovea Touch UK",
+      "description": "Goodal Green Tangerine Vita C serum with green tangerine extract and niacinamide. Light, moisturizing and quick to absorb. See UK price and details."
+    },
+    "us": {
+      "title": "Goodal Green Tangerine Vitamin C Dark Spot Serum | Kovea Touch US",
+      "description": "Goodal Green Tangerine Vita C serum with green tangerine extract and niacinamide. Light, moisturizing and quick to absorb. See US price and details."
+    }
+  },
+  "mamaearth-rosemary-hair-growth-scalp-serum-with-95-pure-rosemary-oil": {
+    "au": {
+      "title": "Mamaearth Rosemary Hair Growth Scalp Serum with 95% Pure Rosemary Oil | Kovea Touch AU",
+      "description": "Mamaearth Rosemary Scalp Serum with rosemary, RootBioTec and AnaGain. A light, leave-in serum to massage into the scalp. See AU price and details."
+    },
+    "gb": {
+      "title": "Mamaearth Rosemary Hair Growth Scalp Serum with 95% Pure Rosemary Oil | Kovea Touch UK",
+      "description": "Mamaearth Rosemary Scalp Serum with rosemary, RootBioTec and AnaGain. A light, leave-in serum to massage into the scalp. See UK price and details."
+    },
+    "us": {
+      "title": "Mamaearth Rosemary Hair Growth Scalp Serum with 95% Pure Rosemary Oil | Kovea Touch US",
+      "description": "Mamaearth Rosemary Scalp Serum with rosemary, RootBioTec and AnaGain. A light, leave-in serum to massage into the scalp. See US price and details."
+    }
+  },
+  "medicube-zero-pore-pad-2-0": {
+    "au": {
+      "title": "Medicube Zero Pore Pad 2.0 | Kovea Touch AU",
+      "description": "Medicube Zero Pore Pad 2.0, 70 pads (155g). Exfoliating face pads with AHA, BHA, panthenol and sodium hyaluronate. See AU price and details."
+    },
+    "gb": {
+      "title": "Medicube Zero Pore Pad 2.0 | Kovea Touch UK",
+      "description": "Medicube Zero Pore Pad 2.0, 70 pads (155g). Exfoliating face pads with AHA, BHA, panthenol and sodium hyaluronate. See UK price and details."
+    },
+    "us": {
+      "title": "Medicube Zero Pore Pad 2.0 | Kovea Touch US",
+      "description": "Medicube Zero Pore Pad 2.0, 70 pads (155g). Exfoliating face pads with AHA, BHA, panthenol and sodium hyaluronate. See US price and details."
+    }
+  },
+  "minimalist-10-vitamin-c-face-serum-for-glowing-skin": {
+    "au": {
+      "title": "Minimalist 10% Vitamin C Face Serum For Glowing Skin | Kovea Touch AU",
+      "description": "Minimalist 10% Vitamin C Face Serum with 1% acetyl glucosamine. A daily serum for brighter-looking, glowing skin. See AU price and details."
+    },
+    "gb": {
+      "title": "Minimalist 10% Vitamin C Face Serum For Glowing Skin | Kovea Touch UK",
+      "description": "Minimalist 10% Vitamin C Face Serum with 1% acetyl glucosamine. A daily serum for brighter-looking, glowing skin. See UK price and details."
+    },
+    "us": {
+      "title": "Minimalist 10% Vitamin C Face Serum For Glowing Skin | Kovea Touch US",
+      "description": "Minimalist 10% Vitamin C Face Serum with 1% acetyl glucosamine. A daily serum for brighter-looking, glowing skin. See US price and details."
+    }
+  },
+  "minimalist-hair-growth-actives-18-hair-serum": {
+    "au": {
+      "title": "Minimalist Hair Growth Actives 18% Hair Serum | Kovea Touch AU",
+      "description": "Minimalist Hair Growth Actives 18% Hair Serum, 30ml. Leave-on, with Capixyl, Redensyl, Procapil, Anagain and Baicapil. See AU price and details."
+    },
+    "gb": {
+      "title": "Minimalist Hair Growth Actives 18% Hair Serum | Kovea Touch UK",
+      "description": "Minimalist Hair Growth Actives 18% Hair Serum, 30ml. Leave-on, with Capixyl, Redensyl, Procapil, Anagain and Baicapil. See UK price and details."
+    },
+    "us": {
+      "title": "Minimalist Hair Growth Actives 18% Hair Serum | Kovea Touch US",
+      "description": "Minimalist Hair Growth Actives 18% Hair Serum, 30ml. Leave-on, with Capixyl, Redensyl, Procapil, Anagain and Baicapil. See US price and details."
+    }
+  },
+  "minimalist-retinoid-2-cream-emulsion": {
+    "au": {
+      "title": "Minimalist Retinoid 2% Cream (Emulsion) | Kovea Touch AU",
+      "description": "Minimalist Retinoid 2% Cream, 30ml. A light face emulsion made with 2% Granactive Retinoid for an evening routine. See AU price and details."
+    },
+    "gb": {
+      "title": "Minimalist Retinoid 2% Cream (Emulsion) | Kovea Touch UK",
+      "description": "Minimalist Retinoid 2% Cream, 30ml. A light face emulsion made with 2% Granactive Retinoid for an evening routine. See UK price and details."
+    },
+    "us": {
+      "title": "Minimalist Retinoid 2% Cream (Emulsion) | Kovea Touch US",
+      "description": "Minimalist Retinoid 2% Cream, 30ml. A light face emulsion made with 2% Granactive Retinoid for an evening routine. See US price and details."
+    }
+  },
+  "pilgrim-korean-rice-water-collagen-advanced-damaged-repair-hair-mask": {
+    "au": {
+      "title": "Pilgrim Korean Rice Water & Collagen Advanced Damaged Repair Hair Mask | Kovea Touch AU",
+      "description": "Pilgrim Korean Rice Water & Collagen Hair Mask, 200g. Rich conditioning for dry, frizzy hair with amino acids and ceramides. See AU price and details."
+    },
+    "gb": {
+      "title": "Pilgrim Korean Rice Water & Collagen Advanced Damaged Repair Hair Mask | Kovea Touch UK",
+      "description": "Pilgrim Korean Rice Water & Collagen Hair Mask, 200g. Rich conditioning for dry, frizzy hair with amino acids and ceramides. See UK price and details."
+    },
+    "us": {
+      "title": "Pilgrim Korean Rice Water & Collagen Advanced Damaged Repair Hair Mask | Kovea Touch US",
+      "description": "Pilgrim Korean Rice Water & Collagen Hair Mask, 200g. Rich conditioning for dry, frizzy hair with amino acids and ceramides. See US price and details."
+    }
+  },
+  "redenser-hair-growth-serum": {
+    "au": {
+      "title": "Redenser+ Hair Growth Serum | Kovea Touch AU",
+      "description": "Redenser+ Hair Growth Serum by La Pristine, 60ml spray. A leave-on scalp serum with Aminexil and Redensyl. See AU price and details."
+    },
+    "gb": {
+      "title": "Redenser+ Hair Growth Serum | Kovea Touch UK",
+      "description": "Redenser+ Hair Growth Serum by La Pristine, 60ml spray. A leave-on scalp serum with Aminexil and Redensyl. See UK price and details."
+    },
+    "us": {
+      "title": "Redenser+ Hair Growth Serum | Kovea Touch US",
+      "description": "Redenser+ Hair Growth Serum by La Pristine, 60ml spray. A leave-on scalp serum with Aminexil and Redensyl. See US price and details."
+    }
+  },
+  "retinol-0-3-by-minimalist": {
+    "au": {
+      "title": "Retinol 0.3% by Minimalist | Kovea Touch AU",
+      "description": "Minimalist Retinol 0.3% face serum, 10ml, with coenzyme Q10, bakuchiol oil and squalane. Made for your night routine. See AU price and details."
+    },
+    "gb": {
+      "title": "Retinol 0.3% by Minimalist | Kovea Touch UK",
+      "description": "Minimalist Retinol 0.3% face serum, 10ml, with coenzyme Q10, bakuchiol oil and squalane. Made for your night routine. See UK price and details."
+    },
+    "us": {
+      "title": "Retinol 0.3% by Minimalist | Kovea Touch US",
+      "description": "Minimalist Retinol 0.3% face serum, 10ml, with coenzyme Q10, bakuchiol oil and squalane. Made for your night routine. See US price and details."
+    }
+  },
+  "roc-derm-correxion-firming-rl-1oz": {
+    "au": {
+      "title": "Roc Derm Correxion Firming Rl 1oz | Kovea Touch AU",
+      "description": "RoC Derm Correxion Firming Serum Stick, 1 oz (30g). A swipe-on serum stick with retinol and antioxidants. See AU price and details."
+    },
+    "gb": {
+      "title": "Roc Derm Correxion Firming Rl 1oz | Kovea Touch UK",
+      "description": "RoC Derm Correxion Firming Serum Stick, 1 oz (30g). A swipe-on serum stick with retinol and antioxidants. See UK price and details."
+    },
+    "us": {
+      "title": "Roc Derm Correxion Firming Rl 1oz | Kovea Touch US",
+      "description": "RoC Derm Correxion Firming Serum Stick, 1 oz (30g). A swipe-on serum stick with retinol and antioxidants. See US price and details."
+    }
+  },
+  "sebamed-anti-dry-revitalizing-shampoo": {
+    "au": {
+      "title": "Sebamed Anti-Dry Revitalizing Shampoo | Kovea Touch AU",
+      "description": "Sebamed Anti-Dry Revitalizing Shampoo. A soap-free, pH 5.5 shampoo with plant proteins for dry hair and sensitive scalps. See AU price and details."
+    },
+    "gb": {
+      "title": "Sebamed Anti-Dry Revitalizing Shampoo | Kovea Touch UK",
+      "description": "Sebamed Anti-Dry Revitalizing Shampoo. A soap-free, pH 5.5 shampoo with plant proteins for dry hair and sensitive scalps. See UK price and details."
+    },
+    "us": {
+      "title": "Sebamed Anti-Dry Revitalizing Shampoo | Kovea Touch US",
+      "description": "Sebamed Anti-Dry Revitalizing Shampoo. A soap-free, pH 5.5 shampoo with plant proteins for dry hair and sensitive scalps. See US price and details."
+    }
+  },
+  "sebamed-anti-hairloss-shampoo": {
+    "au": {
+      "title": "Sebamed Anti-Hairloss Shampoo | Kovea Touch AU",
+      "description": "Sebamed Anti-Hairloss Shampoo with caffeine and ginkgo biloba. A gentle, soap-free pH 5.5 shampoo for all hair types. See AU price and details."
+    },
+    "gb": {
+      "title": "Sebamed Anti-Hairloss Shampoo | Kovea Touch UK",
+      "description": "Sebamed Anti-Hairloss Shampoo with caffeine and ginkgo biloba. A gentle, soap-free pH 5.5 shampoo for all hair types. See UK price and details."
+    },
+    "us": {
+      "title": "Sebamed Anti-Hairloss Shampoo | Kovea Touch US",
+      "description": "Sebamed Anti-Hairloss Shampoo with caffeine and ginkgo biloba. A gentle, soap-free pH 5.5 shampoo for all hair types. See US price and details."
+    }
+  },
+  "sebamed-clear-face-care-gel": {
+    "au": {
+      "title": "Sebamed Clear Face Care Gel | Kovea Touch AU",
+      "description": "Sebamed Clear Face Care Gel, pH 5.5. A moisturizing gel for acne-prone skin with hyaluronic acid, aloe and panthenol. See AU price and details."
+    },
+    "gb": {
+      "title": "Sebamed Clear Face Care Gel | Kovea Touch UK",
+      "description": "Sebamed Clear Face Care Gel, pH 5.5. A moisturizing gel for acne-prone skin with hyaluronic acid, aloe and panthenol. See UK price and details."
+    },
+    "us": {
+      "title": "Sebamed Clear Face Care Gel | Kovea Touch US",
+      "description": "Sebamed Clear Face Care Gel, pH 5.5. A moisturizing gel for acne-prone skin with hyaluronic acid, aloe and panthenol. See US price and details."
+    }
+  },
+  "some-by-mi-cica-peptide-anti-hair-loss-derma-scalp-shampoo-285ml": {
+    "au": {
+      "title": "SOME BY MI Cica Peptide Anti Hair Loss Derma Scalp Shampoo 285ml | Kovea Touch AU",
+      "description": "SOME BY MI Cica Peptide Derma Scalp Shampoo, 285ml. A cleansing shampoo with centella, 11 peptides, biotin and menthol. See AU price and details."
+    },
+    "gb": {
+      "title": "SOME BY MI Cica Peptide Anti Hair Loss Derma Scalp Shampoo 285ml | Kovea Touch UK",
+      "description": "SOME BY MI Cica Peptide Derma Scalp Shampoo, 285ml. A cleansing shampoo with centella, 11 peptides, biotin and menthol. See UK price and details."
+    },
+    "us": {
+      "title": "SOME BY MI Cica Peptide Anti Hair Loss Derma Scalp Shampoo 285ml | Kovea Touch US",
+      "description": "SOME BY MI Cica Peptide Derma Scalp Shampoo, 285ml. A cleansing shampoo with centella, 11 peptides, biotin and menthol. See US price and details."
+    }
+  },
+  "some-by-mi-retinol-intense-advanced-triple-action-eye-cream": {
+    "au": {
+      "title": "SOME BY MI - Retinol Intense Advanced Triple Action Eye Cream | Kovea Touch AU",
+      "description": "SOME BY MI Retinol Intense Eye Cream with retinol, retinal and niacinamide, plus soothing centella and panthenol. See AU price and details."
+    },
+    "gb": {
+      "title": "SOME BY MI - Retinol Intense Advanced Triple Action Eye Cream | Kovea Touch UK",
+      "description": "SOME BY MI Retinol Intense Eye Cream with retinol, retinal and niacinamide, plus soothing centella and panthenol. See UK price and details."
+    },
+    "us": {
+      "title": "SOME BY MI - Retinol Intense Advanced Triple Action Eye Cream | Kovea Touch US",
+      "description": "SOME BY MI Retinol Intense Eye Cream with retinol, retinal and niacinamide, plus soothing centella and panthenol. See US price and details."
+    }
+  },
+  "the-derma-co-0-3-retinol-serum-for-spotless-skin": {
+    "au": {
+      "title": "The Derma Co 0.3% Retinol Serum for Spotless Skin | Kovea Touch AU",
+      "description": "The Derma Co 0.3% Retinol Face Serum, 30ml. A beginner-friendly night serum with vitamin C for smoother-looking skin. See AU price and details."
+    },
+    "gb": {
+      "title": "The Derma Co 0.3% Retinol Serum for Spotless Skin | Kovea Touch UK",
+      "description": "The Derma Co 0.3% Retinol Face Serum, 30ml. A beginner-friendly night serum with vitamin C for smoother-looking skin. See UK price and details."
+    },
+    "us": {
+      "title": "The Derma Co 0.3% Retinol Serum for Spotless Skin | Kovea Touch US",
+      "description": "The Derma Co 0.3% Retinol Face Serum, 30ml. A beginner-friendly night serum with vitamin C for smoother-looking skin. See US price and details."
+    }
+  },
+  "the-derma-co-10-vitamin-c-face-serum-for-skin-radiance": {
+    "au": {
+      "title": "The Derma Co 10% Vitamin C Face Serum For Skin Radiance | Kovea Touch AU",
+      "description": "The Derma Co 10% Vitamin C Face Serum, 10ml, with 5% niacinamide and hyaluronic acid. For day or night use. See AU price and details."
+    },
+    "gb": {
+      "title": "The Derma Co 10% Vitamin C Face Serum For Skin Radiance | Kovea Touch UK",
+      "description": "The Derma Co 10% Vitamin C Face Serum, 10ml, with 5% niacinamide and hyaluronic acid. For day or night use. See UK price and details."
+    },
+    "us": {
+      "title": "The Derma Co 10% Vitamin C Face Serum For Skin Radiance | Kovea Touch US",
+      "description": "The Derma Co 10% Vitamin C Face Serum, 10ml, with 5% niacinamide and hyaluronic acid. For day or night use. See US price and details."
+    }
+  },
+  "the-derma-co-15-aha-1-bha-beginner-peeling-face-solution": {
+    "au": {
+      "title": "The Derma Co 15% AHA+1% BHA Beginner Peeling Face Solution | Kovea Touch AU",
+      "description": "The Derma Co 15% AHA + 1% BHA Peeling Solution, 30ml. A 10-minute weekly exfoliating face peel made for beginners. See AU price and details."
+    },
+    "gb": {
+      "title": "The Derma Co 15% AHA+1% BHA Beginner Peeling Face Solution | Kovea Touch UK",
+      "description": "The Derma Co 15% AHA + 1% BHA Peeling Solution, 30ml. A 10-minute weekly exfoliating face peel made for beginners. See UK price and details."
+    },
+    "us": {
+      "title": "The Derma Co 15% AHA+1% BHA Beginner Peeling Face Solution | Kovea Touch US",
+      "description": "The Derma Co 15% AHA + 1% BHA Peeling Solution, 30ml. A 10-minute weekly exfoliating face peel made for beginners. See US price and details."
+    }
+  },
+  "the-derma-co-peptide-stem-cell-hair-fall-control-shampoo": {
+    "au": {
+      "title": "The Derma Co Peptide-Stem Cell Hair Fall Control Shampoo | Kovea Touch AU",
+      "description": "The Derma Co Peptide-Stem Cell Shampoo. Sulphate-free and paraben-free, with copper peptides, plant stem cells and Anagain. See AU price and details."
+    },
+    "gb": {
+      "title": "The Derma Co Peptide-Stem Cell Hair Fall Control Shampoo | Kovea Touch UK",
+      "description": "The Derma Co Peptide-Stem Cell Shampoo. Sulphate-free and paraben-free, with copper peptides, plant stem cells and Anagain. See UK price and details."
+    },
+    "us": {
+      "title": "The Derma Co Peptide-Stem Cell Hair Fall Control Shampoo | Kovea Touch US",
+      "description": "The Derma Co Peptide-Stem Cell Shampoo. Sulphate-free and paraben-free, with copper peptides, plant stem cells and Anagain. See US price and details."
+    }
+  },
+  "the-ordinary-multi-antioxidant-radiance-serum": {
+    "au": {
+      "title": "The Ordinary Multi-Antioxidant Radiance Serum: | Kovea Touch AU",
+      "description": "The Ordinary Multi-Antioxidant Radiance Serum, 30ml. A light, water-based daily serum with 8 antioxidant technologies. See AU price and details."
+    },
+    "gb": {
+      "title": "The Ordinary Multi-Antioxidant Radiance Serum: | Kovea Touch UK",
+      "description": "The Ordinary Multi-Antioxidant Radiance Serum, 30ml. A light, water-based daily serum with 8 antioxidant technologies. See UK price and details."
+    },
+    "us": {
+      "title": "The Ordinary Multi-Antioxidant Radiance Serum: | Kovea Touch US",
+      "description": "The Ordinary Multi-Antioxidant Radiance Serum, 30ml. A light, water-based daily serum with 8 antioxidant technologies. See US price and details."
+    }
+  },
+  "thriveco-hair-growth-serum-2-0": {
+    "au": {
+      "title": "ThriveCo Hair Growth Serum 2.0 | Kovea Touch AU",
+      "description": "ThriveCo Hair Growth Serum 2.0, 50ml. A light, leave-on scalp serum with Redensyl, Anagain, Procapil and Capilia Longa. See AU price and details."
+    },
+    "gb": {
+      "title": "ThriveCo Hair Growth Serum 2.0 | Kovea Touch UK",
+      "description": "ThriveCo Hair Growth Serum 2.0, 50ml. A light, leave-on scalp serum with Redensyl, Anagain, Procapil and Capilia Longa. See UK price and details."
+    },
+    "us": {
+      "title": "ThriveCo Hair Growth Serum 2.0 | Kovea Touch US",
+      "description": "ThriveCo Hair Growth Serum 2.0, 50ml. A light, leave-on scalp serum with Redensyl, Anagain, Procapil and Capilia Longa. See US price and details."
+    }
+  },
+  "trichospire-deep-conditioning-hair-mask": {
+    "au": {
+      "title": "Trichospire Deep Conditioning Hair Mask | Kovea Touch AU",
+      "description": "Trichospire Deep Conditioning Hair Mask with argan oil, caffeine, niacinamide and seaweed. For dry, frizzy hair. See AU price and details."
+    },
+    "gb": {
+      "title": "Trichospire Deep Conditioning Hair Mask | Kovea Touch UK",
+      "description": "Trichospire Deep Conditioning Hair Mask with argan oil, caffeine, niacinamide and seaweed. For dry, frizzy hair. See UK price and details."
+    },
+    "us": {
+      "title": "Trichospire Deep Conditioning Hair Mask | Kovea Touch US",
+      "description": "Trichospire Deep Conditioning Hair Mask with argan oil, caffeine, niacinamide and seaweed. For dry, frizzy hair. See US price and details."
+    }
+  },
+  "tugain-pre-shampoo-scalp-scrub": {
+    "au": {
+      "title": "Tugain Pre-Shampoo Scalp Scrub | Kovea Touch AU",
+      "description": "Tugain Pre-Shampoo Scalp Scrub by Cipla, 60ml. An exfoliating scrub with 2% glycolic acid and 0.5% salicylic acid. See AU price and details."
+    },
+    "gb": {
+      "title": "Tugain Pre-Shampoo Scalp Scrub | Kovea Touch UK",
+      "description": "Tugain Pre-Shampoo Scalp Scrub by Cipla, 60ml. An exfoliating scrub with 2% glycolic acid and 0.5% salicylic acid. See UK price and details."
+    },
+    "us": {
+      "title": "Tugain Pre-Shampoo Scalp Scrub | Kovea Touch US",
+      "description": "Tugain Pre-Shampoo Scalp Scrub by Cipla, 60ml. An exfoliating scrub with 2% glycolic acid and 0.5% salicylic acid. See US price and details."
+    }
+  },
+  "wishcare-hair-growth-serum-your-new-haircare-routine": {
+    "au": {
+      "title": "WishCare Hair Growth Serum - Your New Haircare Routine! | Kovea Touch AU",
+      "description": "WishCare spray-on scalp serum with 3% Redensyl, 4% Anagain, 2% Baicapil, caffeine and biotin. Leave-on and non-greasy. See AU price and details."
+    },
+    "gb": {
+      "title": "WishCare Hair Growth Serum - Your New Haircare Routine! | Kovea Touch UK",
+      "description": "WishCare spray-on scalp serum with 3% Redensyl, 4% Anagain, 2% Baicapil, caffeine and biotin. Leave-on and non-greasy. See UK price and details."
+    },
+    "us": {
+      "title": "WishCare Hair Growth Serum - Your New Haircare Routine! | Kovea Touch US",
+      "description": "WishCare spray-on scalp serum with 3% Redensyl, 4% Anagain, 2% Baicapil, caffeine and biotin. Leave-on and non-greasy. See US price and details."
+    }
+  },
+  "wishcare-multi-peptide-anti-hairfall-shampoo": {
+    "au": {
+      "title": "WishCare Multi-Peptide Anti Hairfall Shampoo | Kovea Touch AU",
+      "description": "WishCare Multi-Peptide Shampoo, 250ml. Sulphate-free and paraben-free, with rosemary, caffeine, rice water and ginseng. See AU price and details."
+    },
+    "gb": {
+      "title": "WishCare Multi-Peptide Anti Hairfall Shampoo | Kovea Touch UK",
+      "description": "WishCare Multi-Peptide Shampoo, 250ml. Sulphate-free and paraben-free, with rosemary, caffeine, rice water and ginseng. See UK price and details."
+    },
+    "us": {
+      "title": "WishCare Multi-Peptide Anti Hairfall Shampoo | Kovea Touch US",
+      "description": "WishCare Multi-Peptide Shampoo, 250ml. Sulphate-free and paraben-free, with rosemary, caffeine, rice water and ginseng. See US price and details."
+    }
   }
 }
