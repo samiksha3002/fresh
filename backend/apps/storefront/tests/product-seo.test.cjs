@@ -18,13 +18,14 @@ function load(file, mocks) {
   } })
   return module.exports
 }
-const { getProductSeo, productMetaDescription } = load("lib/util/product-seo.ts", { "./regional-product-seo.json": approved, "./market-name": load("lib/util/market-name.ts", {}) })
+const intros = require("../src/lib/util/product-intros.json")
+const { getProductIntro, getProductSeo, productMetaDescription } = load("lib/util/product-seo.ts", { "./product-intros.json": intros, "./regional-product-seo.json": approved, "./market-name": load("lib/util/market-name.ts", {}) })
 
-test("207 approved pairs have unique titles and descriptions and exact region scoping", () => {
+test("315 approved pairs have unique titles and descriptions and exact region scoping", () => {
   const entries = Object.values(approved).flatMap(value => Object.values(value))
-  assert.equal(Object.keys(approved).length, 69)
-  assert.equal(entries.length, 207)
-  for (const key of ["title", "description"]) assert.equal(new Set(entries.map(r => r[key])).size, 207)
+  assert.equal(Object.keys(approved).length, 105)
+  assert.equal(entries.length, 315)
+  for (const key of ["title", "description"]) assert.equal(new Set(entries.map(r => r[key])).size, 315)
   for (const [handle, markets] of Object.entries(approved)) {
     assert.deepEqual(Object.keys(markets).sort(), ["au", "gb", "us"])
     for (const [country, expected] of Object.entries(markets)) assert.equal(getProductSeo(handle, country, "Unchanged product title").title, expected.title)
@@ -140,4 +141,25 @@ test("each homepage has its own title and description within search result lengt
 test("product and category titles name the market; unknown markets keep the plain shop name", () => {
   const { marketName } = load("lib/util/market-name.ts", {})
   assert.deepEqual(["us", "gb", "au", "ca", "constructor"].map(marketName), ["Kovea Touch US", "Kovea Touch UK", "Kovea Touch AU", "Kovea Touch", "Kovea Touch"])
+})
+
+test("product intros belong to approved products and make no treatment claims", () => {
+  assert.equal(getProductIntro("bontress-pro-scalp-serum"), intros["bontress-pro-scalp-serum"])
+  for (const handle of ["toString", "unrelated-product", "", null, undefined, ...heldHandles]) assert.equal(getProductIntro(handle), undefined)
+  for (const [handle, intro] of Object.entries(intros)) {
+    assert.ok(Object.hasOwn(approved, handle), handle)
+    assert.ok(intro.length >= 50 && intro.length <= 145, `${handle}: ${intro.length}`)
+    assert.doesNotMatch(intro, /See (?:US|UK|AU) price|dandruff|hair (?:fall|loss)|pigmentation|\b(?:treats?|cures?|regrow\w*|heals?)\b/i, handle)
+  }
+})
+
+test("imported titles get their missing spaces and name the market", () => {
+  const seo = (title, country = "gb") => getProductSeo("imported", country, title, null, {
+    rs_source_product_id: "1", rs_publication_content_verified: true, seo_title: title,
+    seo_description: "Explore this product at Kovea Touch. View the full ingredients and pack options.",
+  }).title
+  assert.equal(seo("ANUA Heartleaf Pore Control Cleansing Oil200ml | Kovea Touch"), "ANUA Heartleaf Pore Control Cleansing Oil 200ml | Kovea Touch UK")
+  assert.equal(seo("Medicube Kojic Acid Turmeric Toner Pads70Pads | Kovea Touch", "us"), "Medicube Kojic Acid Turmeric Toner Pads 70 Pads | Kovea Touch US")
+  assert.equal(seo("AESTURA Atobarrier365 Cream | Kovea Touch", "au"), "AESTURA Atobarrier365 Cream | Kovea Touch AU")
+  assert.equal(seo("SKIN1004 Centella Light Cleansing Oil 200ml | Kovea Touch", "ca"), "SKIN1004 Centella Light Cleansing Oil 200ml | Kovea Touch")
 })

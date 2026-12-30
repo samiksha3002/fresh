@@ -13,6 +13,7 @@ import { listCartPaymentMethods } from "@lib/data/payment"
 import { paymentInfoMap } from "@lib/constants"
 import { getProductReviews } from "@lib/data/product-reviews"
 import { categoryPath } from "@lib/util/category-path"
+import { getProductIntro } from "@lib/util/product-seo"
 
 type Props = {
   product: HttpTypes.StoreProduct
@@ -35,6 +36,7 @@ export default async function ProductTemplate({
     ? [{ url: product.thumbnail }]
     : []
   const brand = verifiedBrand(product)
+  const intro = product.subtitle || getProductIntro(product.handle)
   // Start alongside the reads below, but stream the result: the product itself
   // never waits for related products.
   const relatedProducts = getInitialRelatedProducts(product, countryCode)
@@ -99,9 +101,9 @@ export default async function ProductTemplate({
             <h1 className="break-words font-serif text-3xl font-normal leading-[1.2] tracking-tight sm:text-4xl xl:text-[36px]">
               {product.title}
             </h1>
-            {product.subtitle && (
+            {intro && (
               <p className="mt-3 text-sm leading-6 text-[#6d655f]">
-                {product.subtitle}
+                {intro}
               </p>
             )}
           </div>

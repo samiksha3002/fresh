@@ -1,4 +1,5 @@
 import { marketName } from "./market-name"
+import productIntros from "./product-intros.json"
 import regionalProductSeo from "./regional-product-seo.json"
 
 type SeoCopy = Readonly<{ title: string; description: string }>
@@ -87,6 +88,23 @@ export function productMetaDescription(title: string, description?: string | nul
   return unsuitable(snippet, title) ? fallback : snippet
 }
 
+// Imported titles lost some spaces ("Oil200ml", "Pads70Pads") and do not name the
+// market, so three regional pages shared one title. Product names that really
+// are written without a space keep their spelling.
+function importedTitle(title: string, countryCode: string) {
+  return title
+    .replace(/([a-z%])(?<!Atobarrier|Centellian)(\d)/g, "$1 $2")
+    .replace(/(\d)(Pads)\b/g, "$1 $2")
+    .replace(/\| Kovea Touch$/, `| ${marketName(countryCode)}`)
+}
+
+// A short, checked line shown under the product name. It says what the product
+// is in the words shoppers search for, which many catalog descriptions leave out.
+export function getProductIntro(handle?: string | null) {
+  const intros: Readonly<Record<string, string>> = productIntros
+  return handle && Object.prototype.hasOwnProperty.call(intros, handle) ? intros[handle] : undefined
+}
+
 // Exact handles and country codes only. Unreviewed products use their own copy.
 export function getProductSeo(handle: string, countryCode: string, productTitle: string, productDescription?: string | null, metadata?: Record<string, unknown> | null): SeoCopy {
   const countries = Object.prototype.hasOwnProperty.call(approvedSeo, handle)
@@ -100,7 +118,7 @@ export function getProductSeo(handle: string, countryCode: string, productTitle:
     typeof title === "string" && title.length >= 15 && title.length <= 90 && !/[<>\r\n]/.test(title) &&
     typeof description === "string" && description.length >= 50 && description.length <= 160 && !/[<>\r\n]/.test(description) &&
     !unsuitable(title + " " + description, productTitle.replace(/\bSKIN\s+1004\b/gi, "SKIN1004"))
-      ? { title, description } : undefined
+      ? { title: importedTitle(title, countryCode), description } : undefined
   return approved || verified || {
     title: `${productTitle} | ${marketName(countryCode)}`,
     description: productMetaDescription(productTitle, productDescription, countryCode),
