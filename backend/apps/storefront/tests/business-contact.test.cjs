@@ -28,6 +28,10 @@ test("official contact, social links and schema render consistently for US/GB/AU
   }
   assert.equal(schema.organization.contactPoint[0].email, contact.businessContact.email)
   assert.equal(schema.organization.address.postalCode, "440024")
+  assert.equal(schema.website.name, "Kovea Touch")
+  assert.equal(schema.website.url, "https://www.koveatouch.com/")
+  assert.equal(schema.website.publisher["@id"], schema.organization["@id"])
+  for (const link of schema.organization.sameAs) assert.equal(new URL(link).search, "")
 })
 test("enquiry forms POST private fields in JSON and report only confirmed delivery", async () => {
   const states = [], form = { reset() { this.didReset = true } }
