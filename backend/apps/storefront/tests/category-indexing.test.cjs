@@ -71,6 +71,23 @@ test("KP and lip/eye descriptions remain category-specific even when catalog des
     assert.equal((await page(data(() => [category])).generateMetadata(props(country, ["acne"]))).description, category.description)
   }
 })
+test("a category saved without a description gets one in search and on the page; saved copy always wins", async () => {
+  const seen = new Set()
+  for (const handle of ["body-care", "brightening-uneven-tone", "cleansers-body-washes", "deodorants-underarm-care", "exfoliants", "facial-oils", "masks-patches", "moisturizers-general", "serums-retinoids", "sets-bundles", "supplements", "toners-essences-pads"]) {
+    const category = { id: handle, handle, name: handle, description: "" }
+    const route = page(data(() => [category]))
+    const { description } = await route.generateMetadata(props("us", [handle]))
+    assert.ok(description.length > 100 && description.length <= 160, `${handle}: ${description.length}`)
+    seen.add(description)
+    const template = (await route.default(props("us", [handle]))).props.children.find(child => child.type === CategoryTemplate)
+    assert.equal(template.props.category.description, description)
+    const saved = page(data(() => [{ ...category, description: "Saved copy" }]))
+    assert.equal((await saved.generateMetadata(props("us", [handle]))).description, "Saved copy")
+  }
+  assert.equal(seen.size, 12)
+  const unknown = await page(data(() => [{ id: "x", handle: "new-range", name: "New", description: "" }])).generateMetadata(props("us", ["new-range"]))
+  assert.match(unknown.description, /^Shop New at Kovea Touch US\./)
+})
 for (const handle of ampersands) {
   test(`escaped route handle resolves the real category: ${handle}`, async () => {
     const category = { id: "category", handle, name: handle, products: [{ id: "p1" }], category_children: [] }
@@ -130,7 +147,7 @@ test("later pages have their own title; page 1 is unchanged", async () => {
     const route = page(api, [], async () => ({ products: [], count: 13, totalPages: 2, page: page_ }))
     const metadata = await route.generateMetadata(props("us", ["acne"], { page: String(page_) }))
     assert.equal(metadata.title, title)
-    assert.equal(metadata.description, "Acne | Kovea Touch category.")
+    assert.equal(metadata.description, "Shop Acne at Kovea Touch US. Compare products, sizes and prices.")
   }
 })
 test("canonical query preserves pagination/filters and removes sorting, page 1 and campaign tracking", async () => {
