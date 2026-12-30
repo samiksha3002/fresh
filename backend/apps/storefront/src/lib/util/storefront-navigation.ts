@@ -1,4 +1,10 @@
-// Keep mobile destinations aligned with the existing desktop Skin Concerns menu.
+// Desktop and mobile menus both use these lists.
+export const productTypeLinks = [
+  ["All Skincare", "/store"],
+  ["Hair Care", "/categories/hair-loss/care"],
+  ["Sunscreens", "/store?category=sunscreens"],
+] as const
+
 export const skinConcernLinks = [
   ["Acne/Texture", "acne"],
   ["Aging", "aging"],
@@ -17,3 +23,10 @@ export const skinConcernLinks = [
   ["Stubborn Pigmentation", "stubborn-pigmentation"],
   ["Tinea Versicolor/Dandruff/Hibiclens", "tinea-versicolor/dandruff/hibiclens"],
 ] as const
+
+/** Leaves out categories without products here. Shows all when that is unknown. */
+export function populatedConcernLinks(populated: string[] | null) {
+  return skinConcernLinks.filter(
+    ([, handle]) => !populated || populated.includes(decodeURIComponent(handle))
+  )
+}

@@ -15,14 +15,14 @@ export default function ShippingPolicyPage() {
       
       <div className="text-gray-600 leading-relaxed space-y-8 text-sm md:text-base text-justify md:text-left">
         
-        {/* NEXT DAY SHIPPING */}
+        {/* DELIVERY COUNTRIES */}
         <section className="space-y-4">
-          <h2 className="text-xl font-semibold text-gray-900 tracking-wide">Next Day Shipping</h2>
+          <h2 className="text-xl font-semibold text-gray-900 tracking-wide">Where We Deliver</h2>
           <p>
-            We offer next-day shipping to our customers and can ship to virtually any address in the world. Note that there are restrictions on some products, and some products cannot be shipped to international destinations.
+            We deliver to the United States, the United Kingdom and Australia. Some products are not available in every country.
           </p>
           <p>
-            When you place an order, we will estimate shipping and delivery dates for you based on the availability of your items and the shipping options you choose. If your items show delivered but you never received them, let us know and we'll come to a resolution together.
+            The available delivery options and their charges are shown at checkout once you have entered your address. Delivery times depend on the availability of your items and the delivery option you choose. If your items show delivered but you never received them, let us know and we'll come to a resolution together.
           </p>
         </section>
 

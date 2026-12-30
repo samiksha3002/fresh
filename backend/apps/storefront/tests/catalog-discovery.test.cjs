@@ -141,7 +141,7 @@ test("brand and curated edit filters combine with categories before sorting and 
     },
     "./discovery": { getDiscoveryCatalog: async () => rows },
     "@lib/util/catalog-discovery": util,
-    "@lib/util/store-filters": load("lib/util/store-filters.ts"),
+    "@lib/util/store-filters": load("lib/util/store-filters.ts", { "./sun-care": load("lib/util/sun-care.ts") }),
     "@lib/util/sort-products": load("lib/util/sort-products.ts"),
   }).getStoreCatalogPage
   const result = await getStoreCatalogPage(
@@ -234,6 +234,7 @@ function cardFixture(country, overrides = {}, fail = false) {
     ...overrides,
   }
   const Card = load("modules/home/components/hair-care/product-card.tsx", {
+    "@lib/util/money": load("lib/util/money.ts", { "./isEmpty": load("lib/util/isEmpty.ts") }),
     react: {
       useState: (initial) => {
         const index = cursor++
@@ -326,10 +327,7 @@ for (const country of ["us", "gb", "au"])
     assert.equal(
       nodes.find((n) => n.props?.["data-testid"] === "hair-price").props
         .children,
-      new Intl.NumberFormat(
-        country === "gb" ? "en-GB" : country === "au" ? "en-AU" : "en-US",
-        { style: "currency", currency: "GBP" }
-      ).format(20)
+      "£20.00"
     )
     await nodes
       .find((n) => n.props?.["data-testid"] === "hair-add-to-cart")

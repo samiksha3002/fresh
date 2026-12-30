@@ -10,11 +10,12 @@ import CountrySelect from "../country-select"
 import LanguageSelect from "../language-select"
 import { HttpTypes } from "@medusajs/types"
 import { Locale } from "@lib/data/locales"
-import { skinConcernLinks } from "@lib/util/storefront-navigation"
+import { productTypeLinks } from "@lib/util/storefront-navigation"
 
 const SideMenuItems = {
   Home: "/",
   Store: "/store",
+  "Hair Care": "/categories/hair-loss/care",
   Search: "/search",
   Blog: "/blog",
   Account: "/account",
@@ -23,12 +24,13 @@ const SideMenuItems = {
 
 type SideMenuProps = {
   regions: HttpTypes.StoreRegion[] | null
+  concernLinks: (readonly [string, string])[]
   locales?: Locale[] | null
   currentLocale?: string | null
   openOnLoad?: boolean
 }
 
-const SideMenu = ({ regions, locales, currentLocale = null, openOnLoad = false }: SideMenuProps) => {
+const SideMenu = ({ regions, concernLinks, locales, currentLocale = null, openOnLoad = false }: SideMenuProps) => {
   const menuButton = useRef<HTMLButtonElement>(null)
 
   // The visitor tapped "Menu" before this code had arrived.
@@ -94,7 +96,7 @@ const SideMenu = ({ regions, locales, currentLocale = null, openOnLoad = false }
                                 href={href}
                                 className="text-3xl leading-10 hover:text-ui-fg-disabled"
                                 onClick={close}
-                                data-testid={`${name.toLowerCase()}-link`}
+                                data-testid={`${name.toLowerCase().replace(" ", "-")}-link`}
                               >
                                 {name}
                               </LocalizedClientLink>
@@ -102,17 +104,26 @@ const SideMenu = ({ regions, locales, currentLocale = null, openOnLoad = false }
                           )
                         })}
                       </ul>
-                      <details className="mt-6" data-testid="mobile-categories">
+                      <details className="mt-6" data-testid="mobile-product-types">
+                        <summary className="cursor-pointer text-xl py-2">Product Type</summary>
+                        <ul className="flex flex-col gap-1 mt-2">
+                          {productTypeLinks.map(([name, href]) => (
+                            <li key={href}>
+                              <LocalizedClientLink href={href} onClick={close}
+                                className="block py-3 text-base hover:underline">{name}</LocalizedClientLink>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                      <details className="mt-2" data-testid="mobile-categories">
                         <summary className="cursor-pointer text-xl py-2">Skin Concerns</summary>
                         <ul className="flex flex-col gap-1 mt-2">
-                          {skinConcernLinks.map(([name, handle]) => (
+                          {concernLinks.map(([name, handle]) => (
                             <li key={handle}>
                               <LocalizedClientLink href={`/categories/${handle}`} onClick={close}
                                 className="block py-3 text-base hover:underline">{name}</LocalizedClientLink>
                             </li>
                           ))}
-                          <li><LocalizedClientLink href="/categories/hair-loss/care" onClick={close}
-                            className="block py-3 text-base hover:underline">Hair Care</LocalizedClientLink></li>
                         </ul>
                       </details>
                     </div>

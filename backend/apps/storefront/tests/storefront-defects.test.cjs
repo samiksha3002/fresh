@@ -25,9 +25,9 @@ for (const [country, currency] of [["us", "usd"], ["gb", "gbp"], ["au", "aud"]])
     const Search = load("app/[countryCode]/(main)/search/page.tsx", {
       "react/jsx-runtime": { jsx, jsxs: jsx },
       "@lib/data/regions": { getRegion: async c => ({ id: c, currency_code: currency }) },
-      "@lib/data/products": { listProducts: async args => {
+      "@lib/data/search": { searchProducts: async (...args) => {
         calls.push(args)
-        return { response: { products: [{ id: "serum", handle: "serum" }], count: 14 }, nextPage: 2 }
+        return { products: [{ id: "serum", handle: "serum" }], count: 14, totalPages: 2 }
       } },
       "@lib/data/catalog-page": { catalogPageNumber: value => Number(value || 1) },
       "next/navigation": { notFound: () => { throw Error("404") } },
@@ -35,8 +35,7 @@ for (const [country, currency] of [["us", "usd"], ["gb", "gbp"], ["au", "aud"]])
       "@modules/common/components/localized-client-link": { default: "link" },
     })
     const tree = await Search.default({ params: Promise.resolve({ countryCode: country }), searchParams: Promise.resolve({ q: "  lip & eye  " }) })
-    assert.equal(calls[0].countryCode, country)
-    assert.equal(calls[0].queryParams.q, "lip & eye")
+    assert.deepEqual(calls[0], [country, "lip & eye", 1])
     assert.equal(nodes(tree).find(n => n.type === "form").props.action, `/${country}/search`)
     assert.equal(nodes(tree).find(n => n.type === "preview").props.region.currency_code, currency)
     assert.equal(nodes(tree).find(n => n.type === "link").props.href, "/search?q=lip+%26+eye&page=2")
@@ -75,7 +74,9 @@ test("category reads see newly published fixtures immediately without disabling 
 test("mobile concerns match desktop category paths and branding is customer-facing", () => {
   const { skinConcernLinks } = load("lib/util/storefront-navigation.ts", {})
   const nav = fs.readFileSync(path.join(root, "modules/layout/templates/nav/index.tsx"), "utf8")
-  for (const [, handle] of skinConcernLinks) assert.ok(nav.includes(`/categories/${handle}`), handle)
+  const menu = fs.readFileSync(path.join(root, "modules/layout/components/side-menu/index.tsx"), "utf8")
+  assert.equal(skinConcernLinks.length, 16)
+  for (const source of [nav, menu]) for (const list of ["concernLinks.map", "productTypeLinks.map", "/categories/hair-loss/care"]) assert.ok(source.includes(list), list)
   for (const file of ["modules/layout/components/side-menu/index.tsx", "modules/account/components/register/index.tsx", "app/[countryCode]/(checkout)/layout.tsx"]) {
     const source = fs.readFileSync(path.join(root, file), "utf8")
     assert.ok(!source.includes("Medusa Store"))

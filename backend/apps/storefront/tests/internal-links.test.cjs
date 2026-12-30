@@ -14,7 +14,9 @@ test("menu, hero and footer do not link to product types that return the whole s
   for (const file of ["layout/templates/nav/index.tsx", "home/components/hero/index.tsx", "layout/templates/footer/index.tsx"]) {
     for (const type of unfiltered) assert.ok(!read(file).includes(`category=${type}`), `${file}: ${type}`)
   }
-  assert.ok(read("layout/templates/nav/index.tsx").includes('href="/store?category=sunscreens"'))
+  const lists = read("../lib/util/storefront-navigation.ts")
+  for (const type of unfiltered) assert.ok(!lists.includes(`category=${type}`), type)
+  assert.ok(lists.includes('"/store?category=sunscreens"'))
   assert.ok(read("layout/templates/nav/index.tsx").includes('href="/categories/hair-loss/care"'))
 })
 

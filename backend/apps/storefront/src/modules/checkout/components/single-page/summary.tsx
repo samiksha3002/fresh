@@ -15,7 +15,7 @@ export default function SinglePageSummary({ cart, ready, children }: { cart: Htt
       </li>)}
     </ul>}
     {!ready && <p className="text-[11px] leading-4 text-[#766c63]">Delivery and final totals will update after your address is complete.</p>}
-    <div className="[&_.txt-medium]:text-xs [&_.txt-xlarge-plus]:text-base [&_.gap-y-2]:gap-y-1 [&_.border-b]:my-2 [&_[data-testid]]:shrink-0"><CartTotals totals={cart} /></div>
+    <div className="[&_.txt-medium]:text-xs [&_.txt-xlarge-plus]:text-base [&_.gap-y-2]:gap-y-1 [&_.border-b]:my-2 [&_[data-testid]]:shrink-0"><CartTotals totals={cart} shippingPending={!ready && !cart.shipping_methods?.length} /></div>
     <p className="text-[11px] leading-4 text-[#766c63]">All amounts in {cart.currency_code.toUpperCase()}.</p>
   </div>
 }

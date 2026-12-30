@@ -1,6 +1,6 @@
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { listProducts } from "@lib/data/products"
+import { searchProducts } from "@lib/data/search"
 import { getRegion } from "@lib/data/regions"
 import { catalogPageNumber } from "@lib/data/catalog-page"
 import ProductPreview from "@modules/products/components/product-preview"
@@ -24,12 +24,8 @@ export default async function SearchPage({ params, searchParams }: Props) {
   const page = catalogPageNumber(query.page)
   const region = await getRegion(countryCode)
   if (!region) notFound()
-  const result = term ? await listProducts({
-    countryCode,
-    pageParam: page,
-    queryParams: { q: term, limit: 12, order: "-created_at" },
-  }) : null
-  if (page > Math.max(1, Math.ceil((result?.response.count ?? 0) / 12))) notFound()
+  const result = term ? await searchProducts(countryCode, term, page) : null
+  if (page > (result?.totalPages ?? 1)) notFound()
   const href = (value: number) => `/search?${new URLSearchParams({ q: term, page: String(value) })}`
 
   return (
@@ -43,16 +39,16 @@ export default async function SearchPage({ params, searchParams }: Props) {
       </form>
       {!term ? <p>Enter a product name to search.</p> : (
         <>
-          <p role="status" className="mb-6">{result!.response.count} results for “{term}”</p>
-          {result!.response.count === 0 && <p>No products found. Try another search.</p>}
+          <p role="status" className="mb-6">{result!.count} results for “{term}”</p>
+          {result!.count === 0 && <p>No products found. Try another search.</p>}
           <ul className="grid grid-cols-2 small:grid-cols-3 medium:grid-cols-4 gap-3 md:gap-4" data-testid="search-results">
-            {result!.response.products.map(product => (
+            {result!.products.map(product => (
               <li key={product.id}><ProductPreview product={product} region={region} /></li>
             ))}
           </ul>
           <nav aria-label="Search pagination" className="flex gap-6 mt-8">
             {page > 1 && <LocalizedClientLink href={href(page - 1)}>Previous</LocalizedClientLink>}
-            {result!.nextPage && <LocalizedClientLink href={href(result!.nextPage)}>Next</LocalizedClientLink>}
+            {page < result!.totalPages && <LocalizedClientLink href={href(page + 1)}>Next</LocalizedClientLink>}
           </nav>
         </>
       )}

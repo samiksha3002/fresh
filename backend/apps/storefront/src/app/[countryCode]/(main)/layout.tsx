@@ -26,7 +26,7 @@ export default async function PageLayout(props: {
 
   return (
     <>
-      <Nav />
+      <Nav countryCode={countryCode} />
       {/* Welcome offers require a verified promotion and a working signup flow. */}
 
       {customer && cart && (

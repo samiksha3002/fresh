@@ -12,6 +12,7 @@ import {
   conciseDescription,
   ShowcaseProduct,
 } from "@lib/util/catalog-discovery"
+import { convertToLocale } from "@lib/util/money"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 export default function HairProductCard({
@@ -166,14 +167,10 @@ export default function HairProductCard({
         </div>
         <p className={styles.hairPrice} data-testid="hair-price">
           {typeof price?.calculated_amount === "number" && price.currency_code
-            ? new Intl.NumberFormat(
-                countryCode === "gb"
-                  ? "en-GB"
-                  : countryCode === "au"
-                  ? "en-AU"
-                  : "en-US",
-                { style: "currency", currency: price.currency_code }
-              ).format(price.calculated_amount)
+            ? convertToLocale({
+                amount: price.calculated_amount,
+                currency_code: price.currency_code,
+              })
             : "Price unavailable"}
         </p>
         <button

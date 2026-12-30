@@ -5,6 +5,7 @@ import { Text } from "@medusajs/ui"
 import { HttpTypes } from "@medusajs/types"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { getProductPrice } from "@lib/util/get-product-price"
+import { displayBrand } from "@lib/util/display-brand"
 
 import Thumbnail from "../thumbnail"
 import PreviewPrice from "./price"
@@ -26,10 +27,7 @@ export default function ProductPreview({
     product,
   })
 
-  const brand =
-    product.metadata?.brand && typeof product.metadata.brand === "string"
-      ? product.metadata.brand
-      : null
+  const brand = displayBrand(product)
 
   return (
     <LocalizedClientLink

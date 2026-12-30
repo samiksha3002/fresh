@@ -1,3 +1,5 @@
+import { sunscreenName } from "./sun-care"
+
 type Category = { handle: string; name?: string }
 type Product = { title: string; categories?: Category[] | null }
 
@@ -22,7 +24,7 @@ export function storeFilter(selection: string | string[] | undefined, categories
   let titlePattern: RegExp | undefined
   if (key === "sunscreens") {
     label = "Sunscreens"
-    titlePattern = /\bsun\s*screen(?:s)?\b|\bsunblock\b/i
+    titlePattern = sunscreenName
   } else if (key === "darkspots") {
     label = "Dark spots"
     handles.push(...categories.filter(category => ["mild---moderate-pigmentation", "stubborn-pigmentation"].includes(category.handle)).map(category => category.handle))

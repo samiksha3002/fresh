@@ -7,6 +7,7 @@ import { SortOptions } from "@modules/store/components/refinement-list/sort-prod
 import PaginatedProducts from "./paginated-products"
 import type { CatalogPage } from "@lib/data/catalog-page"
 import { listIndexableCategories } from "@lib/data/regional-indexing"
+import { listPopulatedCategories } from "@lib/data/populated-categories"
 import { categoryPath } from "@lib/util/category-path"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
@@ -23,7 +24,13 @@ const StoreTemplate = async ({
   listing?: CatalogPage
   label?: string
 }) => {
-  const categories = await listIndexableCategories()
+  const [allCategories, populated] = await Promise.all([
+    listIndexableCategories(),
+    listPopulatedCategories(countryCode),
+  ])
+  const categories = allCategories.filter(
+    ({ handle }) => !populated || populated.includes(handle)
+  )
   const pageNumber = page ? parseInt(page) : 1
   const sort = sortBy || "created_at"
 

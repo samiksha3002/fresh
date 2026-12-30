@@ -1070,32 +1070,11 @@ async function createCartWithItem({
       )
     }
 
-    // The destination's cart guard synchronizes the region before displaying
-    // prices. Direct URLs and country selectors use the same availability check.
-
-    /**
-     * Revalidate region cache.
-     */
-    const regionCacheTag =
-      await getCacheTag(
-        "regions"
-      )
-
-    revalidateTag(
-      regionCacheTag
-    )
-
-    /**
-     * Revalidate products.
-     */
-    const productsCacheTag =
-      await getCacheTag(
-        "products"
-      )
-
-    revalidateTag(
-      productsCacheTag
-    )
+    // Move the cart before opening the destination, so that page is rendered
+    // once with the right prices. If the cart cannot move, the destination's
+    // cart guard repeats this check and explains why. Catalogue reads are
+    // stored per region and stay valid.
+    await synchronizeCartRegion(countryCode)
 
     redirect(
       `/${countryCode}${currentPath}`

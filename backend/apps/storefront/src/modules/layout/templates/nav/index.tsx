@@ -3,17 +3,21 @@ import { Suspense } from "react"
 import Image from "next/image"
 import { listRegions } from "@lib/data/regions"
 import { retrieveCustomer } from "@lib/data/customer"
+import { listPopulatedCategories } from "@lib/data/populated-categories"
+import { populatedConcernLinks, productTypeLinks } from "@lib/util/storefront-navigation"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import CartButton from "@modules/layout/components/cart-button"
 import SideMenu from "@modules/layout/components/side-menu/lazy"
 import ScrollNav from "./scroll-nav"
 import CurrencySelector from "./currency-selector"
 
-export default async function Nav() {
-  const [regions, customer] = await Promise.all([
+export default async function Nav({ countryCode }: { countryCode: string }) {
+  const [regions, customer, populated] = await Promise.all([
     listRegions(),
     retrieveCustomer().catch(() => null),
+    listPopulatedCategories(countryCode),
   ])
+  const concernLinks = populatedConcernLinks(populated)
 
   return (
     <CommerceNavFrame>
@@ -27,7 +31,7 @@ export default async function Nav() {
               {/* Mobile Menu */}
               <div className="h-full flex items-center xl:hidden">
                 <Suspense fallback={null}>
-                  <SideMenu regions={regions} />
+                  <SideMenu regions={regions} concernLinks={concernLinks} />
                 </Suspense>
               </div>
 
@@ -69,26 +73,11 @@ export default async function Nav() {
                  <div className="absolute top-full left-0 pt-0 hidden group-hover:block w-64 z-50">
 
   <div className="bg-white border border-gray-200 shadow-xl p-4 flex flex-col gap-3 text-gray-700 font-normal rounded-b-md max-h-[70vh] overflow-y-auto">
-                      <LocalizedClientLink
-                        href="/store"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        All Skincare
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/categories/hair-loss/care"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Hair Care
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/store?category=sunscreens"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Sunscreens
-                      </LocalizedClientLink>
+                      {productTypeLinks.map(([name, href]) => (
+                        <LocalizedClientLink key={href} href={href} className="hover:theme-text hover:translate-x-1 transition-transform">
+                          {name}
+                        </LocalizedClientLink>
+                      ))}
 
                     </div>
                   </div>
@@ -121,117 +110,11 @@ export default async function Nav() {
                   <div className="absolute top-full left-0 pt-0 hidden group-hover:block w-72 z-50">
 <div className="bg-white border border-gray-200 shadow-xl p-4 flex flex-col gap-3 text-gray-700 font-normal rounded-b-md max-h-[70vh] overflow-y-auto">
 
-                      <LocalizedClientLink
-                        href="/categories/acne"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Acne/Texture
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/categories/aging"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Aging
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/categories/body-pigmentation"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Body Pigmentation
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/categories/dark-knees-%26-elbows"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Dark Knees & Elbows
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/categories/dark-underarms-%26-dark-neck"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Dark Underarms & Dark Neck
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/categories/kp-%26-strawberry-legs"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        KP & Strawberry Legs
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/categories/large-pores/texture"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Large Pores/Texture
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/categories/lip-%26-eye-care"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Lip & Eye Care
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/categories/mild---moderate-pigmentation"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Mild - Moderate Pigmentation
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/categories/oily-skin"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Oily Skin
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/categories/pregnancy-safe"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Pregnancy Safe
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/categories/scar-treatment"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Scar Treatment
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/categories/sensitive-skin/barrier-repair/dry-skin"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Sensitive Skin/Barrier Repair/Dry Skin
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/categories/skintags/razor-bumps"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Skintags/Razor Bumps
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/categories/stubborn-pigmentation"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Stubborn Pigmentation
-                      </LocalizedClientLink>
-
-                      <LocalizedClientLink
-                        href="/categories/tinea-versicolor/dandruff/hibiclens"
-                        className="hover:theme-text hover:translate-x-1 transition-transform"
-                      >
-                        Tinea Versicolor/Dandruff/Hibiclens
-                      </LocalizedClientLink>
+                      {concernLinks.map(([name, handle]) => (
+                        <LocalizedClientLink key={handle} href={`/categories/${handle}`} className="hover:theme-text hover:translate-x-1 transition-transform">
+                          {name}
+                        </LocalizedClientLink>
+                      ))}
 
                     </div>
                   </div>

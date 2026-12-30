@@ -32,7 +32,7 @@ function load(file, mocks = {}) {
   )
   return module.exports
 }
-const filters = load("lib/util/store-filters.ts")
+const filters = load("lib/util/store-filters.ts", { "./sun-care": load("lib/util/sun-care.ts") })
 const categories = [
   "acne",
   "aging",

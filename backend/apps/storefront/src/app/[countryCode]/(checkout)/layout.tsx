@@ -4,11 +4,14 @@ import CommerceNavFrame from "@modules/layout/components/commerce-nav-frame"
 import Nav from "@modules/layout/templates/nav"
 import MedusaCTA from "@modules/layout/components/medusa-cta"
 
-export default function CheckoutLayout({
+export default async function CheckoutLayout({
   children,
+  params,
 }: {
   children: React.ReactNode
+  params: Promise<{ countryCode: string }>
 }) {
+  const { countryCode } = await params
   return (
     <div className="w-full bg-white relative small:min-h-screen">
       <CommerceNavFrame force checkoutOnly fallback={<div className="h-16 bg-white border-b ">
@@ -35,7 +38,7 @@ export default function CheckoutLayout({
           </LocalizedClientLink>
           <div className="flex-1 basis-0" />
         </nav>
-      </div>}><Nav /></CommerceNavFrame>
+      </div>}><Nav countryCode={countryCode} /></CommerceNavFrame>
       <div className="relative" data-testid="checkout-container">{children}</div>
       <div className="py-4 w-full flex items-center justify-center">
         <MedusaCTA />

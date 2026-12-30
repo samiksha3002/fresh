@@ -7,6 +7,9 @@ const BACKEND_URL =
 const PUBLISHABLE_KEY =
   process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY
 
+// Reviews that name another company. They stay stored in the admin panel.
+const notOurs = new Set(["01M3504FM3ZWTTS5HPPMRAG7CQ"])
+
 export async function GET(request?: Request) {
   try {
     if (!BACKEND_URL) {
@@ -47,7 +50,7 @@ export async function GET(request?: Request) {
     }
 
     // Keep this boundary safe even when an upstream backend returns full records.
-    const testimonials = data.testimonials.map((testimonial: any) => ({
+    const testimonials = data.testimonials.filter((testimonial: any) => !notOurs.has(testimonial.id)).map((testimonial: any) => ({
       id: testimonial.id,
       customer_name: testimonial.customer_name,
       rating: testimonial.rating,
