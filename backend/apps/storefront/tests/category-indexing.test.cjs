@@ -30,6 +30,8 @@ function data(read) {
 }
 const canonical = load("lib/util/canonical-url.ts")
 const CategoryTemplate = () => null
+const questionData = load("lib/util/category-questions.ts")
+const { default: CategoryQuestions } = load("modules/categories/components/questions/index.tsx", { "@lib/util/category-questions": questionData })
 const alternates = load("lib/util/regional-alternates.ts", { "./canonical-url": canonical })
 function buildCatalog(listRegions) {
   return load("lib/data/build-catalog.ts", { "@lib/util/regional-alternates": alternates, "./regions": { listRegions } }, { setTimeout, clearTimeout, console: { warn() {} } })
@@ -47,6 +49,7 @@ function page(api, categories = [], getCatalogPage = async () => ({ products: []
     "@lib/data/regional-indexing": { getCategoryCountries: async () => ["us", "gb", "au"] },
     "@lib/data/catalog-page": { getCatalogPage },
     "@modules/categories/templates": { default: CategoryTemplate },
+    "@modules/categories/components/questions": { default: CategoryQuestions },
     "next/navigation": { notFound: () => { throw Error("NEXT_NOT_FOUND") } },
   })
 }
@@ -70,6 +73,40 @@ test("KP and lip/eye descriptions remain category-specific even when catalog des
     const category = { id: "acne", handle: "acne", name: "Acne", description: "Existing acne description" }
     assert.equal((await page(data(() => [category])).generateMetadata(props(country, ["acne"]))).description, category.description)
   }
+})
+test("main categories answer common questions with a source, on their first page only", async () => {
+  const { renderToStaticMarkup } = require("react-dom/server")
+  const React = require("react")
+  for (const handle of ["acne", "oily-skin", "aging", "sensitive-skin/barrier-repair/dry-skin", "large-pores/texture", "body-pigmentation", "brightening-uneven-tone", "hair-loss/care", "moisturizers-general", "serums-retinoids", "exfoliants", "toners-essences-pads"]) {
+    const html = renderToStaticMarkup(React.createElement(CategoryQuestions, { handle }))
+    const count = questionData.categoryQuestions(handle).length
+    assert.ok(count > 0, handle)
+    assert.equal(html.split("<h3").length - 1, count)
+    assert.equal(html.split("Source: ").length - 1, count)
+  }
+  for (const handle of ["constructor", "supplements"]) assert.equal(renderToStaticMarkup(React.createElement(CategoryQuestions, { handle })), "")
+  const api = data(() => [{ id: "category", name: "Acne", handle: "acne" }])
+  const shown = async (page_, count) => (await page(api, [], async () => ({ products: [], count, totalPages: 2, page: page_ })).default(props("us", ["acne"], { page: String(page_) }))).props.children.some(child => child?.type === CategoryQuestions)
+  assert.equal(await shown(1, 13), true)
+  assert.equal(await shown(2, 13), false)
+  assert.equal(await shown(1, 0), false)
+})
+test("a category saved without a description gets one in search and on the page; saved copy always wins", async () => {
+  const seen = new Set()
+  for (const handle of ["body-care", "brightening-uneven-tone", "cleansers-body-washes", "deodorants-underarm-care", "exfoliants", "facial-oils", "masks-patches", "moisturizers-general", "serums-retinoids", "sets-bundles", "supplements", "toners-essences-pads"]) {
+    const category = { id: handle, handle, name: handle, description: "" }
+    const route = page(data(() => [category]))
+    const { description } = await route.generateMetadata(props("us", [handle]))
+    assert.ok(description.length > 100 && description.length <= 160, `${handle}: ${description.length}`)
+    seen.add(description)
+    const template = (await route.default(props("us", [handle]))).props.children.find(child => child.type === CategoryTemplate)
+    assert.equal(template.props.category.description, description)
+    const saved = page(data(() => [{ ...category, description: "Saved copy" }]))
+    assert.equal((await saved.generateMetadata(props("us", [handle]))).description, "Saved copy")
+  }
+  assert.equal(seen.size, 12)
+  const unknown = await page(data(() => [{ id: "x", handle: "new-range", name: "New", description: "" }])).generateMetadata(props("us", ["new-range"]))
+  assert.match(unknown.description, /^Shop New at Kovea Touch US\./)
 })
 for (const handle of ampersands) {
   test(`escaped route handle resolves the real category: ${handle}`, async () => {
@@ -130,7 +167,7 @@ test("later pages have their own title; page 1 is unchanged", async () => {
     const route = page(api, [], async () => ({ products: [], count: 13, totalPages: 2, page: page_ }))
     const metadata = await route.generateMetadata(props("us", ["acne"], { page: String(page_) }))
     assert.equal(metadata.title, title)
-    assert.equal(metadata.description, "Acne | Kovea Touch category.")
+    assert.equal(metadata.description, "Shop Acne at Kovea Touch US. Compare products, sizes and prices.")
   }
 })
 test("canonical query preserves pagination/filters and removes sorting, page 1 and campaign tracking", async () => {
