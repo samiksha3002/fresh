@@ -22,7 +22,7 @@ export default function ShippingPolicyPage() {
             We deliver to the United States, the United Kingdom and Australia. Some products are not available in every country.
           </p>
           <p>
-            The available delivery options and their charges are shown at checkout once you have entered your address. Delivery times depend on the availability of your items and the delivery option you choose. If your items show delivered but you never received them, let us know and we'll come to a resolution together.
+            The available delivery options and their charges are shown at checkout once you have entered your address. Delivery to the United States, the United Kingdom and Australia takes 15-20 days. If your items show delivered but you never received them, let us know and we'll come to a resolution together.
           </p>
         </section>
 

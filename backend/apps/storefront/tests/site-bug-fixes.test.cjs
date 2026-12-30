@@ -142,5 +142,6 @@ test("the review that names another company is not published", async () => {
 test("the shipping policy makes no next-day or worldwide promise", () => {
   const policy = fs.readFileSync(path.join(root, "app/[countryCode]/(main)/shipping-policy/page.tsx"), "utf8")
   assert.ok(!/next.day|any address in the world|international/i.test(policy))
+  assert.match(policy, /takes 15-20 days\./)
   for (const country of ["United States", "United Kingdom", "Australia"]) assert.ok(policy.includes(country))
 })
