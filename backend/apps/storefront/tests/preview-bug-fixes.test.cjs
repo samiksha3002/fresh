@@ -60,3 +60,8 @@ test("the shipping policy does not send shoppers to weights that are not shown",
   assert.ok(!/detail page/i.test(policy))
   assert.match(policy, /takes 15-20 days\./)
 })
+
+test("customers see Pay Later, the name checkout uses", () => {
+  assert.match(read("lib/constants.tsx"), /pp_system_default: \{\s*title: "Pay Later"/)
+  assert.ok(!/Manual Payment/.test(read("lib/constants.tsx")))
+})
