@@ -293,7 +293,7 @@ for (const status of ["ready", "unavailable", "error"]) {
     )
   })
 }
-function guardHarness(response, { hasCart = true, pending = false } = {}) {
+function guardHarness(response, { cart = "mismatch", pending = false, pathname = "/us/store" } = {}) {
   let state,
     effect,
     refreshes = 0,
@@ -304,10 +304,13 @@ function guardHarness(response, { hasCart = true, pending = false } = {}) {
     },
   }
   let n = 0
-  const Guard = load("modules/layout/components/cart-region-guard/index.tsx", {
+  let provided
+  const module = load("modules/layout/components/cart-region-guard/index.tsx", {
     "@lib/data/cart-region": { synchronizeCartRegion: async () => response },
-    "next/navigation": { useRouter: () => router },
+    "next/navigation": { useRouter: () => router, usePathname: () => pathname },
     react: {
+      createContext: () => ({ Provider: "provider" }),
+      useContext: () => provided,
       useState: (initial) => {
         const slot = n++
         return [
@@ -328,13 +331,16 @@ function guardHarness(response, { hasCart = true, pending = false } = {}) {
         },
       ],
     },
-  }).default
-  const render = (countryCode = "us") => {
-    n = 0
-    return Guard({ countryCode, hasCart, children: "priced-content" })
-  }
+  })
   return {
-    render,
+    // What a visitor sees: the page, any notice, and the cart's own contents.
+    render(countryCode = "us") {
+      n = 0
+      const tree = module.default({ countryCode, cart, children: "page" })
+      provided = tree.props.value
+      const [notice, page] = tree.props.children
+      return { status: provided.status, notice, page, cart: module.CartRegionContent({ children: "priced-cart" }) }
+    },
     start: () => effect(),
     run: async () => {
       const cleanup = effect()
@@ -345,48 +351,84 @@ function guardHarness(response, { hasCart = true, pending = false } = {}) {
     getTransition: () => transition,
   }
 }
-test("Country boundary hides stale commerce until synchronization and refresh", async () => {
+test("the page stays visible while only the cart waits for its new country", async () => {
   const h = guardHarness({ status: "ready", cartId: "existing" })
-  assert.equal(h.render().props["data-testid"], "cart-region-pending")
+  const before = h.render()
+  assert.equal(before.page, "page")
+  assert.ok(!before.notice)
+  assert.equal(before.cart.props["data-testid"], "cart-region-pending")
   await h.run()
   assert.equal(h.getRefreshes(), 1)
   assert.equal(h.getTransition(), 1)
-  assert.equal(h.render().props.children, "priced-content")
+  assert.equal(h.render().cart.props.children, "priced-cart")
 })
-test("No-cart visits render unchanged without synchronization", async () => {
-  const h = guardHarness({ status: "ready" }, { hasCart: false })
-  assert.equal(h.render().props.children, "priced-content")
+test("old cart prices stay hidden until the refreshed page has arrived", async () => {
+  const h = guardHarness({ status: "ready", cartId: "existing" }, { pending: true })
+  h.render()
+  await h.run()
+  assert.equal(h.render().cart.props["data-testid"], "cart-region-pending")
+})
+test("visits without cart prices to update render unchanged without synchronization", async () => {
+  const h = guardHarness({ status: "ready" }, { cart: "ready" })
+  assert.equal(h.render().cart.props.children, "priced-cart")
   await h.run()
   assert.equal(h.getRefreshes(), 0)
 })
-
-test("A new country never renders the previous country's verified cart", async () => {
+test("a new country never shows the previous country's verified cart", async () => {
   const h = guardHarness({ status: "ready", cartId: "existing" })
   h.render()
   await h.run()
-  assert.equal(h.render().props.children, "priced-content")
-  assert.equal(h.render("gb").props["data-testid"], "cart-region-pending")
+  assert.equal(h.render().status, "ready")
+  assert.equal(h.render("gb").cart.props["data-testid"], "cart-region-pending")
 })
-
-test("Leaving a country ignores its late synchronization result", async () => {
+test("leaving a country ignores its late synchronization result", async () => {
   const h = guardHarness({ status: "ready", cartId: "existing" })
   h.render()
   h.start()()
   await new Promise((resolve) => setImmediate(resolve))
   assert.equal(h.getRefreshes(), 0)
-  assert.equal(h.render().props["data-testid"], "cart-region-pending")
+  assert.equal(h.render().status, "pending")
 })
-test("Unavailable products show retry and previous-country recovery instead of checkout", async () => {
-  const h = guardHarness({
-    status: "unavailable",
-    message: "Unavailable in US",
-    previousCountry: "gb",
-  })
+test("unavailable products show a notice on pages and recovery instead of the cart", async () => {
+  const response = { status: "unavailable", message: "Unavailable in US", previousCountry: "gb" }
+  const h = guardHarness(response)
   h.render()
   await h.run()
-  const tree = h.render()
-  assert.equal(tree.props["data-testid"], "cart-region-error")
-  assert.ok(JSON.stringify(tree).includes("/gb/cart"))
-  assert.ok(!JSON.stringify(tree).includes("priced-content"))
+  const shown = h.render()
+  assert.equal(shown.page, "page")
+  assert.equal(shown.notice.props["data-testid"], "cart-region-notice")
+  assert.equal(shown.cart.props["data-testid"], "cart-region-error")
+  assert.ok(JSON.stringify(shown.cart).includes('"previousCountry":"gb"'))
+  assert.ok(!JSON.stringify(shown.cart).includes("priced-cart"))
   assert.equal(h.getRefreshes(), 0)
+  for (const pathname of ["/us/cart", "/us/checkout"]) {
+    const page = guardHarness(response, { pathname })
+    page.render()
+    await page.run()
+    assert.ok(!page.render().notice, pathname)
+  }
+})
+test("a cart that no longer exists is treated as empty", async () => {
+  const h = guardHarness({ status: "missing", message: "gone" }, { cart: "unknown" })
+  h.render()
+  await h.run()
+  const shown = h.render()
+  assert.ok(!shown.notice)
+  assert.equal(shown.cart.props.children, "priced-cart")
+})
+test("only carts with items from another country hold back the cart", async () => {
+  const state = async (cookie, cart) => {
+    const Layout = load("app/[countryCode]/layout.tsx", {
+      "@lib/data/cart": { retrieveCart: async () => cart },
+      "@lib/data/cookies": { getCartId: async () => cookie },
+      "@modules/layout/components/cart-region-guard": { __esModule: true, default: "guard" },
+    }).default
+    return (await Layout({ children: "page", params: Promise.resolve({ countryCode: "us" }) })).props.cart
+  }
+  const region = (iso_2) => ({ countries: [{ iso_2 }] })
+  assert.equal(await state(undefined, null), "ready")
+  assert.equal(await state("c", { region: region("gb"), items: [] }), "ready")
+  assert.equal(await state("c", { region: region("us"), items: [{}] }), "ready")
+  assert.equal(await state("c", { region: region("gb"), items: [{}] }), "mismatch")
+  assert.equal(await state("c", null), "unknown")
 })

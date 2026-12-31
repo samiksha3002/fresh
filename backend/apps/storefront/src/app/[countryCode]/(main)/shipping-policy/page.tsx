@@ -29,7 +29,7 @@ export default function ShippingPolicyPage() {
         {/* RATES & WEIGHTS */}
         <section className="space-y-4">
           <p>
-            Please also note that the shipping rates for many items we sell are weight-based. The weight of any such item can be found on its detail page. To reflect the policies of the shipping companies we use, all weights will be rounded up to the next full pound.
+            Please also note that the shipping rates for many items we sell are weight-based. To reflect the policies of the shipping companies we use, all weights will be rounded up to the next full pound.
           </p>
         </section>
 

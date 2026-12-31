@@ -4,7 +4,7 @@ import { breadcrumbs } from "@lib/util/structured-data"
 import { serializeProductJsonLd } from "@lib/util/product-jsonld"
 import { regionalAlternates } from "@lib/util/regional-alternates"
 import { getCategoryCountries } from "@lib/data/regional-indexing"
-import { getCatalogPage } from "@lib/data/catalog-page"
+import { getCategoryListing } from "@lib/data/store-filters"
 // Target path in your repo:
 // backend/apps/storefront/src/app/[countryCode]/(main)/categories/[...category]/page.tsx
 
@@ -68,7 +68,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 
   const [countries, listing] = await Promise.all([
     getCategoryCountries(productCategory.handle),
-    getCatalogPage(params.countryCode, searchParams.page, searchParams.sortBy, productCategory.id),
+    getCategoryListing(params.countryCode, searchParams.page, searchParams.sortBy, productCategory),
   ])
   if (!countries.includes(params.countryCode)) notFound()
 
@@ -101,7 +101,7 @@ export default async function CategoryPage(props: Props) {
     notFound()
   }
 
-  const listing = await getCatalogPage(params.countryCode, page, sortBy, productCategory.id)
+  const listing = await getCategoryListing(params.countryCode, page, sortBy, productCategory)
   const description = categoryIntro(productCategory)
 
   return (

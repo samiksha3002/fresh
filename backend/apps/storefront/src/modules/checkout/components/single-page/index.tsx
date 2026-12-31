@@ -137,7 +137,7 @@ export default function SinglePageCheckout({ cart: initial, customer, countryCod
         <p className="mt-1 text-[11px] leading-4 text-[#766c63]">Your order will be submitted for review. Submission does not confirm payment or dispatch.</p>
         {error && <div role="alert" className="mt-2 rounded-md border border-red-200 bg-red-50 p-2 text-xs text-red-800">{error}</div>}
         <div className={styles.submitRow}><div className={styles.actionTotal}><span>{!quoteId && !cart.shipping_methods?.length ? "Total before shipping" : "Total"}</span><strong>{convertToLocale({ amount: cart.total ?? 0, currency_code: cart.currency_code })}</strong></div>
-        <button type="submit" disabled={!quoteId || !valid || loading || placing || !marketReady} className="mt-3 min-h-11 w-full rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2563EB] px-4 py-2.5 text-xs font-medium uppercase tracking-widest text-white disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-10">{placing ? "Placing your order…" : loading ? "Updating totals…" : "Place Order"}</button>
+        <button type="submit" disabled={!quoteId || !valid || loading || placing || !marketReady} className="mt-3 min-h-11 w-full rounded-md bg-[#2b2724] hover:bg-[#4f4034] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#96745c] px-4 py-2.5 text-xs font-medium uppercase tracking-widest text-white disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-10">{placing ? "Placing your order…" : loading ? "Updating totals…" : "Place Order"}</button>
         </div>
       </div>
       </div>

@@ -1,3 +1,4 @@
+import { variantLabel } from "@lib/util/product"
 import { cookies } from "next/headers"
 import { notFound } from "next/navigation"
 import { checkoutRequest } from "@lib/data/checkout"
@@ -31,7 +32,7 @@ export default async function OrderReceived({ params }: { params: Promise<{ coun
     <h2 className="mt-9 text-xl">Order summary</h2>
     <ul className="mt-3 divide-y divide-[#e4ddd5]">{order.items?.map(item => <li key={item.id} className="flex gap-4 py-5">
       {item.thumbnail && <img alt={item.product_title || item.title} src={optimizedImage(item.thumbnail, 256)} className="h-20 w-16 rounded bg-[#f3eee7] object-contain" />}
-      <div className="flex-1"><p>{item.product_title || item.title}</p><p className="mt-1 text-sm text-[#766c63]">{item.variant_title}</p><p className="mt-2 text-sm">Qty {item.quantity} · {convertToLocale({ amount: item.unit_price, currency_code: order.currency_code })} each</p></div><p className="text-sm">{convertToLocale({ amount: item.total ?? 0, currency_code: order.currency_code })}</p>
+      <div className="flex-1"><p>{item.product_title || item.title}</p><p className="mt-1 text-sm text-[#766c63]">{variantLabel(item.variant_title)}</p><p className="mt-2 text-sm">Qty {item.quantity} · {convertToLocale({ amount: item.unit_price, currency_code: order.currency_code })} each</p></div><p className="text-sm">{convertToLocale({ amount: item.total ?? 0, currency_code: order.currency_code })}</p>
     </li>)}</ul>
     {/* The receipt endpoint returns shipping_total, not shipping_subtotal. */}
     <CartTotals totals={{ ...order, shipping_subtotal: order.shipping_subtotal ?? order.shipping_total }} />

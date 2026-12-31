@@ -55,6 +55,14 @@
    GLOBAL BASE STYLES
 ========================================== */
 
+/* The UI kit's own links, sale prices and selected options are blue. */
+:root:root {
+  --fg-interactive: #6f513b;
+  --fg-interactive-hover: var(--kt-primary);
+  --bg-interactive: #6f513b;
+  --border-interactive: #6f513b;
+}
+
 html {
   scroll-behavior: smooth;
 }

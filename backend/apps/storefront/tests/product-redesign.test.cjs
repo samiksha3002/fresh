@@ -24,6 +24,11 @@ function harness(file, mocks = {}, globals = {}) {
   }).outputText, { module, exports: module.exports, console, URLSearchParams, ...globals, require(name) {
     if (name in mocks) return mocks[name]
     if (name === 'react') return react
+    if (name === '@lib/util/product') {
+      const real = { exports: {} }
+      vm.runInNewContext(ts.transpileModule(fs.readFileSync(path.join(root, 'lib/util/product.ts'), 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, { module: real, exports: real.exports })
+      return real.exports
+    }
     if (name === 'react/jsx-runtime') return { jsx, jsxs: jsx }
     if (name === '@medusajs/ui') return { Button: 'button' }
     if (name === 'lodash') return { isEqual: (a, b) => JSON.stringify(a) === JSON.stringify(b) }

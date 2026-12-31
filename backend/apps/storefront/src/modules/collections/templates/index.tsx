@@ -4,6 +4,7 @@ import SkeletonProductGrid from "@modules/skeletons/templates/skeleton-product-g
 import RefinementList from "@modules/store/components/refinement-list"
 import { SortOptions } from "@modules/store/components/refinement-list/sort-products"
 import PaginatedProducts from "@modules/store/templates/paginated-products"
+import { collectionTitle } from "@lib/util/collection-title"
 import { HttpTypes } from "@medusajs/types"
 
 export default function CollectionTemplate({
@@ -25,7 +26,7 @@ export default function CollectionTemplate({
       <RefinementList sortBy={sort} />
       <div className="w-full">
         <div className="mb-8 text-2xl-semi">
-          <h1>{collection.title}</h1>
+          <h1>{collectionTitle(collection.title)}</h1>
         </div>
         <Suspense
           fallback={

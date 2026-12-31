@@ -10,6 +10,7 @@ import { convertToLocale } from "@lib/util/money"
 import { HttpTypes } from "@medusajs/types"
 import { Button } from "@medusajs/ui"
 import { lineEcommerceData } from "@lib/util/ecommerce"
+import { useCartRegion } from "@modules/layout/components/cart-region-guard"
 import DeleteButton from "@modules/common/components/delete-button"
 import LineItemOptions from "@modules/common/components/line-item-options"
 import LineItemPrice from "@modules/common/components/line-item-price"
@@ -70,6 +71,7 @@ const CartDropdown = ({
     }
   }, [activeTimer])
 
+  const cartRegion = useCartRegion()
   const pathname = usePathname()
 
   // open cart dropdown when modifying the cart items, but only if we're not on the cart page
@@ -112,7 +114,14 @@ const CartDropdown = ({
             <div className="p-4 flex items-center justify-center">
               <h3 className="text-large-semi">Cart</h3>
             </div>
-            {cartState && cartState.items?.length ? (
+            {cartRegion.status !== "ready" ? (
+              // These prices still belong to the previous country.
+              <p role="status" className="px-6 py-16 text-center">
+                {cartRegion.status === "pending"
+                  ? "Updating your cart for this country..."
+                  : cartRegion.message}
+              </p>
+            ) : cartState && cartState.items?.length ? (
               <>
                 <div className="overflow-y-scroll max-h-[402px] px-4 grid grid-cols-1 gap-y-8 no-scrollbar p-px">
                   {cartState.items

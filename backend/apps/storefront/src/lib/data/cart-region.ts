@@ -9,7 +9,7 @@ import { getRegion } from "./regions"
 export type CartRegionResult =
   | { status: "ready"; cartId?: string }
   | {
-      status: "unavailable" | "error"
+      status: "unavailable" | "error" | "missing"
       message: string
       previousCountry?: string
     }
@@ -28,11 +28,13 @@ export async function synchronizeCartRegion(
   if (!cartId) return { status: "ready" }
 
   let previousCountry: string | undefined
+  let readingCart = false
   try {
     const headers = await getAuthHeaders()
     const region = await getRegion(country)
     if (!region) throw new Error("Region unavailable")
 
+    readingCart = true
     // Cart prices may have changed in another tab. Do not use the render cache.
     const { cart } = await sdk.client.fetch<HttpTypes.StoreCartResponse>(
       `/store/carts/${cartId}`,
@@ -46,6 +48,7 @@ export async function synchronizeCartRegion(
         cache: "no-store",
       }
     )
+    readingCart = false
     previousCountry = cart.region?.countries
       ?.find((entry) =>
         ["us", "gb", "au"].includes(entry.iso_2?.toLowerCase() || "")
@@ -129,9 +132,13 @@ export async function synchronizeCartRegion(
       if (tag) revalidateTag(tag)
     }
     return { status: "ready", cartId }
-  } catch {
+  } catch (error) {
     return {
-      status: "error",
+      // Only a definite "not found" for this cart, never an outage.
+      status:
+        readingCart && (error as { status?: number })?.status === 404
+          ? "missing"
+          : "error",
       message:
         "We couldn't update your cart for this country. Please try again or return to your previous country to review your cart.",
       previousCountry,

@@ -47,7 +47,7 @@ function page(api, categories = [], getCatalogPage = async () => ({ products: []
     "@lib/util/structured-data": load("lib/util/structured-data.ts", { "./canonical-url": canonical, "../business-contact": load("lib/business-contact.ts") }),
     "@lib/util/regional-alternates": alternates,
     "@lib/data/regional-indexing": { getCategoryCountries: async () => ["us", "gb", "au"] },
-    "@lib/data/catalog-page": { getCatalogPage },
+    "@lib/data/store-filters": { getCategoryListing: (country, page, sort, category) => getCatalogPage(country, page, sort, category.id) },
     "@modules/categories/templates": { default: CategoryTemplate },
     "@modules/categories/components/questions": { default: CategoryQuestions },
     "next/navigation": { notFound: () => { throw Error("NEXT_NOT_FOUND") } },

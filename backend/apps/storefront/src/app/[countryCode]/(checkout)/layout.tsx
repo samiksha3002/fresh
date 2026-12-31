@@ -1,6 +1,7 @@
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import ChevronDown from "@modules/common/icons/chevron-down"
 import CommerceNavFrame from "@modules/layout/components/commerce-nav-frame"
+import { CartRegionContent } from "@modules/layout/components/cart-region-guard"
 import Nav from "@modules/layout/templates/nav"
 import MedusaCTA from "@modules/layout/components/medusa-cta"
 
@@ -39,7 +40,7 @@ export default async function CheckoutLayout({
           <div className="flex-1 basis-0" />
         </nav>
       </div>}><Nav countryCode={countryCode} /></CommerceNavFrame>
-      <div className="relative" data-testid="checkout-container">{children}</div>
+      <div className="relative" data-testid="checkout-container"><CartRegionContent>{children}</CartRegionContent></div>
       <div className="py-4 w-full flex items-center justify-center">
         <MedusaCTA />
       </div>

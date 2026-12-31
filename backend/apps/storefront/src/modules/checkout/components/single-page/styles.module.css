@@ -48,8 +48,8 @@
 .actionTotal { display:flex; flex-direction:column; min-width:100px; padding-left:2px; }
 .actionTotal span { font-size:10px; line-height:14px; font-weight:650; color:var(--kt-secondary); }
 .actionTotal strong { font-size:22px; font-weight:750; line-height:27px; color:var(--kt-primary); }
-.submitRow button { margin:0; flex:1; background:#2563EB; color:var(--kt-white); border-radius:7px; min-height:42px; font-size:12px; font-weight:750; letter-spacing:.08em; box-shadow:0 3px 8px var(--kt-shadow); transition:background-color 160ms,box-shadow 160ms; }
-.submitRow button:hover:not(:disabled) { background:#1D4ED8; box-shadow:0 4px 12px var(--kt-shadow); }
+.submitRow button { margin:0; flex:1; background:var(--kt-primary); color:var(--kt-white); border-radius:7px; min-height:42px; font-size:12px; font-weight:750; letter-spacing:.08em; box-shadow:0 3px 8px var(--kt-shadow); transition:background-color 160ms,box-shadow 160ms; }
+.submitRow button:hover:not(:disabled) { background:#4f4034; box-shadow:0 4px 12px var(--kt-shadow); }
 .submitRow button:focus-visible { outline:3px solid var(--kt-accent); outline-offset:3px; }
 @media(min-width:1600px) { .checkout { padding-top:20px; } .columns { grid-template-columns:minmax(380px,.85fr) minmax(0,1.65fr); gap:24px; } .formPanel { padding:14px; } .formPanel fieldset { gap:10px; } .formPanel fieldset > section,.completionSections > section { padding:12px!important; } .formPanel input:not([type="radio"]),.formPanel select { height:38px; } .formPanel label { font-size:12px; } .formPanel fieldset p { font-size:11px; line-height:16px; } }
 @media(max-width:1100px) { .columns { grid-template-columns:minmax(270px,.8fr) minmax(0,1.4fr); gap:12px; } .paymentNotes,.completionSections > section { grid-template-columns:1fr; } }
@@ -75,6 +75,7 @@
   justify-content:center;
   gap:16px;
   padding:16px;
+  position:static;
 }
 :global(body):has(.checkout) :global([data-testid="storefront-support"] > div:has(> button:is([aria-label="Chat with Kovea Touch on WhatsApp"],[aria-label="Contact Kovea Touch"]))) {
   position:relative!important;

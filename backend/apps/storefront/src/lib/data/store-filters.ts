@@ -77,3 +77,15 @@ export const getStoreCatalogPage = cache(
     }
   }
 )
+
+// Most sunscreens are filed under a skin concern, not under "Sunscreens". That
+// category also lists every product whose own name says it is a sunscreen.
+export const getCategoryListing = (
+  country: string,
+  page: string | undefined,
+  sortBy: SortOptions | undefined,
+  category: { id: string; handle: string }
+) =>
+  category.handle === "sunscreens"
+    ? getStoreCatalogPage(country, page, sortBy, category.handle)
+    : getCatalogPage(country, page, sortBy, category.id)

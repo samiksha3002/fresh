@@ -21,11 +21,18 @@ export default async function CountryLayout({
   const cartMatchesCountry = !!cart?.region?.countries?.some(
     (country) => country.iso_2?.toLowerCase() === countryCode.toLowerCase()
   )
+  // An empty cart has no prices to update; adding a product moves it.
+  const cartState =
+    !hasCart || cartMatchesCountry || cart?.items?.length === 0
+      ? "ready"
+      : cart
+      ? "mismatch"
+      : "unknown"
   return (
     <CartRegionGuard
       key={countryCode}
       countryCode={countryCode}
-      hasCart={hasCart && !cartMatchesCountry}
+      cart={cartState}
     >
       {children}
     </CartRegionGuard>

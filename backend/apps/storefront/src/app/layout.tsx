@@ -31,7 +31,9 @@ export default function RootLayout(props: { children: React.ReactNode }) {
           {props.children}
         </main>
 
-        <div data-testid="storefront-support" className="flex flex-wrap items-center justify-center gap-4 px-4 pt-4 pb-[calc(1rem+var(--mobile-cart-height,0px))] lg:block lg:p-0">
+        {/* On large screens this bar has its own strip at the bottom of the
+            window, so its buttons never lie on top of links or text. */}
+        <div data-testid="storefront-support" className="flex flex-wrap items-center justify-center gap-4 px-4 pt-4 pb-[calc(1rem+var(--mobile-cart-height,0px))] lg:sticky lg:bottom-0 lg:z-[95] lg:justify-end lg:gap-3 lg:border-t lg:border-[#2b2724]/10 lg:bg-[#faf9f6] lg:px-6 lg:py-1.5">
           <ConsultationPopup />
           <WhatsAppPopup />
           <AnalyticsConsentBanner />

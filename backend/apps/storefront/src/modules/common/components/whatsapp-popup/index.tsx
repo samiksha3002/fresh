@@ -27,10 +27,10 @@ export default function WhatsAppPopup() {
   }
 
   return (
-    <div className="relative lg:fixed lg:bottom-6 lg:right-6 z-[100]">
+    <div className="relative z-[100]">
       {/* WhatsApp Popup */}
       {showPopup && isOpen && (
-        <div className="fixed inset-x-4 bottom-[calc(1rem+var(--mobile-cart-height,0px))] lg:absolute lg:inset-x-auto lg:bottom-[72px] lg:right-0 lg:w-[300px] max-h-[70dvh] overflow-y-auto rounded-2xl border border-[#2b2724]/10 bg-white shadow-[0_12px_40px_rgba(43,39,36,0.16)]">
+        <div className="fixed inset-x-4 bottom-[calc(1rem+var(--mobile-cart-height,0px))] lg:absolute lg:inset-x-auto lg:bottom-[56px] lg:right-0 lg:w-[300px] max-h-[70dvh] overflow-y-auto rounded-2xl border border-[#2b2724]/10 bg-white shadow-[0_12px_40px_rgba(43,39,36,0.16)]">
           {/* Header */}
           <div className="flex items-start justify-between border-b border-[#2b2724]/10 px-5 py-4">
             <div>
@@ -91,7 +91,7 @@ export default function WhatsAppPopup() {
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label="Chat with Kovea Touch on WhatsApp"
-        className="flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_25px_rgba(37,211,102,0.28)] transition-all duration-300 hover:scale-105"
+        className="flex h-14 w-14 lg:h-11 lg:w-11 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_25px_rgba(37,211,102,0.28)] transition-all duration-300 hover:scale-105"
       >
         {isOpen ? (
           <span className="text-2xl font-light leading-none">×</span>

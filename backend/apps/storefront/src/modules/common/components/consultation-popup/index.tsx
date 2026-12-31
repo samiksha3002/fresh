@@ -22,13 +22,13 @@ export default function ConsultationPopup() {
   if (!showButton) return null
 
   return (
-    <div className="relative lg:fixed lg:bottom-[98px] lg:right-6 z-[99]">
+    <div className="relative z-[99]">
       {/* ====================================================== */}
       {/* CONSULTATION POPUP */}
       {/* ====================================================== */}
 
       {isOpen && (
-        <div className="fixed inset-x-4 bottom-[calc(1rem+var(--mobile-cart-height,0px))] lg:absolute lg:inset-x-auto lg:bottom-[70px] lg:right-0 lg:w-[310px] max-h-[70dvh] overflow-y-auto rounded-[20px] border border-[#2b2724]/10 bg-white shadow-[0_16px_50px_rgba(43,39,36,0.18)]">
+        <div className="fixed inset-x-4 bottom-[calc(1rem+var(--mobile-cart-height,0px))] lg:absolute lg:inset-x-auto lg:bottom-[56px] lg:right-0 lg:w-[310px] max-h-[70dvh] overflow-y-auto rounded-[20px] border border-[#2b2724]/10 bg-white shadow-[0_16px_50px_rgba(43,39,36,0.18)]">
           {/* Header */}
           <div className="flex items-start justify-between border-b border-[#2b2724]/10 px-5 py-4">
             <div>
@@ -111,7 +111,7 @@ export default function ConsultationPopup() {
         onClick={() => setIsOpen((prev) => !prev)}
         aria-label="Contact Kovea Touch"
         title="Contact Kovea Touch"
-        className={`group flex h-14 w-14 items-center justify-center rounded-full border transition-all duration-300 sm:h-[58px] sm:w-[58px] ${
+        className={`group flex h-14 w-14 items-center justify-center rounded-full border transition-all duration-300 sm:h-[58px] sm:w-[58px] lg:h-11 lg:w-11 ${
           isOpen
             ? "border-[#2b2724] bg-[#2b2724] text-white shadow-[0_10px_30px_rgba(43,39,36,0.24)]"
             : "border-[#2b2724]/10 bg-white text-[#2b2724] shadow-[0_8px_25px_rgba(43,39,36,0.14)] hover:-translate-y-0.5 hover:border-[#2b2724]/20 hover:bg-[#f7f3ee] hover:shadow-[0_12px_32px_rgba(43,39,36,0.20)]"

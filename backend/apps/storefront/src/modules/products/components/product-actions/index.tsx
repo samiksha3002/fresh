@@ -10,6 +10,7 @@ import EcommerceEvent from "@modules/common/components/ecommerce-event"
 import { useIntersection } from "@lib/hooks/use-in-view"
 import { HttpTypes } from "@medusajs/types"
 import { Button } from "@medusajs/ui"
+import { variantLabel } from "@lib/util/product"
 import Divider from "@modules/common/components/divider"
 import OptionSelect from "@modules/products/components/product-actions/option-select"
 import { isEqual } from "lodash"
@@ -265,12 +266,11 @@ export default function ProductActions({
           {selectedVariant?.sku && (
             <p className="text-xs text-[#8a7e73]">SKU: {selectedVariant.sku}</p>
           )}
-          {selectedVariant?.title &&
-            !/^default(?: variant)?$/i.test(selectedVariant.title) && (
-              <p className="text-xs text-[#6d655f]">
-                Pack / size: {selectedVariant.title}
-              </p>
-            )}
+          {variantLabel(selectedVariant?.title) && (
+            <p className="text-xs text-[#6d655f]">
+              Pack / size: {variantLabel(selectedVariant?.title)}
+            </p>
+          )}
           <div className="my-3 flex items-center justify-between gap-4">
             <label
               htmlFor="product-quantity"
