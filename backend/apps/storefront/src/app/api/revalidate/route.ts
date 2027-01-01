@@ -6,8 +6,8 @@ export const runtime = "nodejs"
 
 const digest = (value: string) => new Uint8Array(createHash("sha256").update(value).digest())
 
-// Call after catalogue changes to show them at once instead of within a minute
-// of the next visit: POST with "Authorization: Bearer <REVALIDATE_SECRET>".
+// Call after catalogue changes to show them at once instead of within about
+// ten minutes: POST with "Authorization: Bearer <REVALIDATE_SECRET>".
 export async function POST(request: Request) {
   const reply = (status: number, body: object) =>
     Response.json(body, { status, headers: { "Cache-Control": "no-store" } })

@@ -6,7 +6,7 @@ export const PERSONAL_COOKIES = ["_medusa_jwt", "_medusa_cart_id", "_medusa_loca
 export const GUEST_PREFIX = "/guest"
 
 const publicPages =
-  /^\/(?:us|gb|au)(?:\/(?:store|about|contact|faq|privacy-policy|refund-policy|shipping-policy|terms-of-service|blog|blog\/[^/]+|products\/[^/]+|collections\/[^/]+|categories\/.+))?\/?$/
+  /^\/(?:us|gb|au)(?:\/(?:store|about|contact|faq|how-to-order|privacy-policy|refund-policy|shipping-policy|terms-of-service|blog|blog\/[^/]+|products\/[^/]+|collections\/[^/]+|categories\/.+))?\/?$/
 
 // Page 2 and later of the store and category lists. The number moves into the
 // path because a cached page cannot read the query.

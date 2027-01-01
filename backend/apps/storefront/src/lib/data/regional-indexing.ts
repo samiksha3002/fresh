@@ -8,8 +8,8 @@ type Product = { handle: string; status: string; categories?: { handle: string }
 type Category = { handle: string; name?: string; is_active: boolean; is_internal: boolean }
 
 // Request-scoped memoization only: publication changes must not linger in SEO output.
-export const getRegionalMarkets = cache(async () => {
-  const regions = await listRegions()
+export const getRegionalMarkets = cache(async (maxAge?: number) => {
+  const regions = await listRegions(maxAge)
   if (!Array.isArray(regions)) throw new Error("Invalid regional response")
   const markets = new Map<string, string>()
   for (const region of regions) for (const { iso_2 } of region.countries || []) {

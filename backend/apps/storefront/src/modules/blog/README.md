@@ -20,8 +20,8 @@ added. Responses are validated and nonpublished articles are never rendered.
 retry error boundary rather than a successful empty state.
 
 The first listing page and articles are shared, like the other public pages: they
-are saved and refreshed in the background at most every 60 seconds, so an
-unpublished article disappears within about a minute of the next visit, or at
+are saved and refreshed in the background at most every ten minutes, so an
+unpublished article disappears within about ten minutes, or at
 once through `/api/revalidate`. If a refresh fails, the last complete page stays.
 Later listing pages, and shoppers with a cart or login, still read live data with
 a 10 second abort signal. React `cache` deduplicates metadata
@@ -32,7 +32,7 @@ browser history are not a live subscription to publication changes.
 The sitemap reads every published article in batches of 100 and adds its URL
 and modification date for supported countries intersected with actual regions.
 It preserves existing commerce URLs. The sitemap is saved and
-refreshed in the background at most every five minutes; if a refresh fails, the
+refreshed in the background at most once an hour; if a refresh fails, the
 last complete sitemap stays in place.
 
 ## Markdown and product links

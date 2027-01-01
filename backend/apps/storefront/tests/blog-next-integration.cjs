@@ -61,18 +61,18 @@ async function main() {
   // Shared pages with a refresh window short enough to observe here.
   for (const file of ["page.tsx", "[slug]/page.tsx"]) {
     const target = path.join(temp, "src/app/guest/[countryCode]/(main)/blog", file), source = fs.readFileSync(target, "utf8")
-    assert.match(source, /^export const revalidate = 60$/m)
-    fs.writeFileSync(target, source.replace(/^export const revalidate = 60$/m, "export const revalidate = 1"))
+    assert.match(source, /^export const revalidate = 600$/m)
+    fs.writeFileSync(target, source.replace(/^export const revalidate = 600$/m, "export const revalidate = 1"))
   }
   const renderFile = path.join(temp, "src/lib/util/guest-render.ts")
-  fs.writeFileSync(renderFile, fs.readFileSync(renderFile, "utf8").replace("GUEST_CACHE_SECONDS = 60", "GUEST_CACHE_SECONDS = 1"))
+  fs.writeFileSync(renderFile, fs.readFileSync(renderFile, "utf8").replace("GUEST_CACHE_SECONDS = 600", "GUEST_CACHE_SECONDS = 1"))
   for (const file of ["src/app/sitemap.ts", "src/middleware.ts", "tsconfig.json", "tailwind.config.js", "postcss.config.js"]) {
     fs.mkdirSync(path.dirname(path.join(temp, file)), { recursive: true }); fs.copyFileSync(path.join(app, file), path.join(temp, file))
   }
   // Same sitemap, with a refresh window short enough to observe here.
   const sitemapFile = path.join(temp, "src/app/sitemap.ts"), sitemapSource = fs.readFileSync(sitemapFile, "utf8")
-  assert.match(sitemapSource, /^export const revalidate = 300$/m)
-  fs.writeFileSync(sitemapFile, sitemapSource.replace(/^export const revalidate = 300$/m, "export const revalidate = 1"))
+  assert.match(sitemapSource, /^export const revalidate = 3600$/m)
+  fs.writeFileSync(sitemapFile, sitemapSource.replace(/^export const revalidate = 3600$/m, "export const revalidate = 1"))
   write("package.json", JSON.stringify({ private: true, dependencies: { next: "15.3.9", react: "19.0.5", "react-dom": "19.0.5" } }))
   write("next.config.js", 'module.exports = { experimental: { cpus: 2 }, typescript: { ignoreBuildErrors: true }, eslint: { ignoreDuringBuilds: true } }')
   write("src/app/layout.tsx", 'import "styles/globals.css"; export default function Layout({children}:any){return <html><body>{children}</body></html>}')

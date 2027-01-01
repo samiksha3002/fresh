@@ -52,6 +52,12 @@ sdk.client.fetch = async <T>(
   if (init.cache === "no-store" && isGuestRender() && !("authorization" in newHeaders)) {
     init.cache = "force-cache"
     init.next = { revalidate: GUEST_CACHE_SECONDS, tags: [GUEST_CACHE_TAG] }
+  } else if (
+    init.cache === "force-cache" && isGuestRender() &&
+    typeof init.next?.revalidate === "number" && init.next.revalidate < GUEST_CACHE_SECONDS
+  ) {
+    // One short-lived read would make Next.js rebuild the whole page that often.
+    init.next = { ...init.next, revalidate: GUEST_CACHE_SECONDS }
   }
   // The build has its own retries around these reads.
   const building = process.env.NEXT_PHASE === "phase-production-build"
