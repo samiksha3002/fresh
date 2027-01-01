@@ -57,7 +57,7 @@ const readDetails = (version: string) =>
 // and sales-channel access; prices and availability are calculated per region.
 export const getDiscoveryCatalog = cache(async (countryCode: string) => {
   // Which products are on sale, their prices and stock: as old as the page
-  // may be, so a minute, or an hour on shared pages.
+  // may be, so a minute, or ten on shared pages.
   const current = await everyPage(async (pageParam) => {
     const { response, nextPage } = await listProducts({
       countryCode,

@@ -63,14 +63,14 @@ test("filters, sorting, paging, variants and form posts are always rendered live
   }
   assert.equal((await visit("/us/products/cleanser", { method: "POST" })).cached, null)
 })
-test("shared pages are rebuilt at most once an hour, and no read shortens that", async () => {
+test("shared pages are rebuilt at most every ten minutes, and no read shortens that", async () => {
   const { GUEST_CACHE_SECONDS } = load("lib/util/guest-render.ts", { react: { cache: run => run } })
-  assert.equal(GUEST_CACHE_SECONDS, 3600)
+  assert.equal(GUEST_CACHE_SECONDS, 600)
   const files = fs.readdirSync(path.join(root, "app/guest"), { recursive: true }).filter(file => /(page|layout)\.tsx$/.test(file))
   const values = files.flatMap(file => [...read(`app/guest/${file}`).matchAll(/^export const revalidate = (\d+)$/gm)].map(match => Number(match[1])))
   assert.ok(values.length > 15)
   for (const value of values) assert.equal(value, GUEST_CACHE_SECONDS)
-  for (const file of files.filter(file => file.endsWith("page.tsx"))) assert.match(read(`app/guest/${file}`), /^export const revalidate = 3600$/m, file)
+  for (const file of files.filter(file => file.endsWith("page.tsx"))) assert.match(read(`app/guest/${file}`), /^export const revalidate = 600$/m, file)
 
   const reads = async guest => {
     const sent = []
@@ -88,9 +88,9 @@ test("shared pages are rebuilt at most once an hour, and no read shortens that",
     return sent
   }
   const [regions, products] = await reads(true)
-  assert.equal(regions.next.revalidate, 3600)
+  assert.equal(regions.next.revalidate, 600)
   assert.deepEqual([...regions.next.tags], ["regions"])
-  assert.equal(products.next.revalidate, 3600)
+  assert.equal(products.next.revalidate, 600)
   const [live, liveProducts] = await reads(false)
   assert.equal(live.next.revalidate, 60)
   assert.equal(liveProducts.cache, "no-store")

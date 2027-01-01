@@ -20,8 +20,8 @@ added. Responses are validated and nonpublished articles are never rendered.
 retry error boundary rather than a successful empty state.
 
 The first listing page and articles are shared, like the other public pages: they
-are saved and refreshed in the background at most once an hour, so an
-unpublished article disappears within about an hour, or at
+are saved and refreshed in the background at most every ten minutes, so an
+unpublished article disappears within about ten minutes, or at
 once through `/api/revalidate`. If a refresh fails, the last complete page stays.
 Later listing pages, and shoppers with a cart or login, still read live data with
 a 10 second abort signal. React `cache` deduplicates metadata

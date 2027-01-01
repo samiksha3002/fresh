@@ -7,7 +7,7 @@ export const GUEST_CACHE_TAG = "guest-catalog"
 // Rebuilding pages is what uses the hosting plan's CPU time. Must match the
 // "revalidate" value written out in every file of app/guest (Next.js only
 // accepts a plain number there).
-export const GUEST_CACHE_SECONDS = 3600
+export const GUEST_CACHE_SECONDS = 600
 
 // Wraps the entry points in app/guest so that catalogue reads made while
 // building a shared page may be reused. Shoppers' pages keep reading live data.
