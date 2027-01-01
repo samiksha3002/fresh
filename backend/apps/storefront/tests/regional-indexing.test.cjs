@@ -108,7 +108,7 @@ test("sitemap excludes unsupported regions, drafts, private categories and inval
   assert.deepEqual(Object.keys(product.alternates.languages).sort(), ["en-AU", "en-US", "x-default"])
   assert.ok(!byUrl.has("https://www.koveatouch.com/gb/products/cream"))
   assert.ok(f.calls.every(call => !call.options.headers && (call.url === "/store/regions"
-    ? call.options.next.revalidate <= 60 : call.options.cache === "no-store")))
+    ? call.options.next.revalidate <= 3600 : call.options.cache === "no-store")))
 })
 test("sitemap omits only categories proven empty; unknown memberships and failed reads do not count as empty", async () => {
   const url = "https://www.koveatouch.com/us/categories/lip-%26-eye-care"

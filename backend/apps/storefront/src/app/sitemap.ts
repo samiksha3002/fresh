@@ -8,7 +8,7 @@ import { regionalAlternates } from "@lib/util/regional-alternates"
 // copy that is refreshed in the background. When a refresh fails because the
 // backend is slow or down, the last complete copy stays in place.
 export const dynamic = "force-static"
-export const revalidate = 300
+export const revalidate = 3600
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (process.env.NEXT_PHASE !== "phase-production-build") return readSitemap()
@@ -16,7 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 }
 
 async function readSitemap(): Promise<MetadataRoute.Sitemap> {
-  const markets = await getRegionalMarkets()
+  const markets = await getRegionalMarkets(3600)
   const countries = Array.from(markets.keys())
   const [categories, posts] = await Promise.all([listIndexableCategories(), allPublishedBlogPosts()])
   const entries = new Map<string, MetadataRoute.Sitemap[number]>()

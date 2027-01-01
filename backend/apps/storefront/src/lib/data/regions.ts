@@ -6,13 +6,13 @@ import { HttpTypes } from "@medusajs/types"
 import { getCacheOptions } from "./cookies"
 import { cache } from "react"
 
-export const listRegions = cache(async () => {
+export const listRegions = cache(async (maxAge = 60) => {
   return sdk.client
     .fetch<{ regions: HttpTypes.StoreRegion[] }>(`/store/regions`, {
       method: "GET",
       // Every page needs these and they almost never change. Kept short so a
       // replaced region is picked up without a restart.
-      next: { revalidate: 60, tags: ["regions"] },
+      next: { revalidate: maxAge, tags: ["regions"] },
       cache: "force-cache",
       signal: AbortSignal.timeout(10000),
     })

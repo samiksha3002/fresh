@@ -13,6 +13,7 @@ const read = file => fs.readFileSync(path.join(root, file), "utf8")
 function load(file, mocks = {}, globals = {}) {
   const module = { exports: {} }
   const code = ts.transpileModule(read(file), {
+    fileName: file,
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, jsx: ts.JsxEmit.ReactJSX, esModuleInterop: true, resolveJsonModule: true },
   }).outputText
   vm.runInNewContext(code, {
@@ -37,7 +38,7 @@ const visit = async (url, { cookie, method = "GET" } = {}) => {
 
 test("first-time visitors get the shared page of their own market", async () => {
   for (const country of ["us", "gb", "au"]) {
-    for (const page of ["", "/store", "/products/cleanser", "/collections/skin-care", "/categories/hair-loss/care", "/about", "/faq", "/blog", "/blog/skin-care-guide"]) {
+    for (const page of ["", "/store", "/products/cleanser", "/collections/skin-care", "/categories/hair-loss/care", "/about", "/faq", "/how-to-order", "/blog", "/blog/skin-care-guide"]) {
       assert.equal((await visit(`/${country}${page}`)).cached, `/guest/${country}${page}`)
     }
   }
@@ -61,6 +62,38 @@ test("filters, sorting, paging, variants and form posts are always rendered live
     assert.equal((await visit(url)).cached, null, url)
   }
   assert.equal((await visit("/us/products/cleanser", { method: "POST" })).cached, null)
+})
+test("shared pages are rebuilt at most once an hour, and no read shortens that", async () => {
+  const { GUEST_CACHE_SECONDS } = load("lib/util/guest-render.ts", { react: { cache: run => run } })
+  assert.equal(GUEST_CACHE_SECONDS, 3600)
+  const files = fs.readdirSync(path.join(root, "app/guest"), { recursive: true }).filter(file => /(page|layout)\.tsx$/.test(file))
+  const values = files.flatMap(file => [...read(`app/guest/${file}`).matchAll(/^export const revalidate = (\d+)$/gm)].map(match => Number(match[1])))
+  assert.ok(values.length > 15)
+  for (const value of values) assert.equal(value, GUEST_CACHE_SECONDS)
+  for (const file of files.filter(file => file.endsWith("page.tsx"))) assert.match(read(`app/guest/${file}`), /^export const revalidate = 3600$/m, file)
+
+  const reads = async guest => {
+    const sent = []
+    class Medusa { client = { fetch: async (url, init) => { sent.push(init); return {} } } }
+    const { sdk } = load("lib/config.ts", {
+      "@medusajs/js-sdk": { __esModule: true, default: Medusa },
+      "@lib/util/get-locale-header": { getLocaleHeader: async () => ({ "x-medusa-locale": null }) },
+      "@lib/util/guest-render": { GUEST_CACHE_SECONDS, GUEST_CACHE_TAG: "g", isGuestRender: () => guest },
+      "@lib/util/request-lane": { requestLane: async () => undefined },
+      "@lib/util/catalog-read": load("lib/util/catalog-read.ts"),
+      react: { cache: run => run },
+    }, { structuredClone })
+    await sdk.client.fetch("/store/regions", { cache: "force-cache", next: { revalidate: 60, tags: ["regions"] } })
+    await sdk.client.fetch("/store/products", { cache: "no-store" })
+    return sent
+  }
+  const [regions, products] = await reads(true)
+  assert.equal(regions.next.revalidate, 3600)
+  assert.deepEqual([...regions.next.tags], ["regions"])
+  assert.equal(products.next.revalidate, 3600)
+  const [live, liveProducts] = await reads(false)
+  assert.equal(live.next.revalidate, 60)
+  assert.equal(liveProducts.cache, "no-store")
 })
 test("later store and category pages are shared under their own number", async () => {
   assert.equal((await visit("/us/store?page=2")).cached, "/guest/us/list-page/2/store")

@@ -56,7 +56,8 @@ const readDetails = (version: string) =>
 // Server-only, request-deduplicated catalog. The Store API enforces publication
 // and sales-channel access; prices and availability are calculated per region.
 export const getDiscoveryCatalog = cache(async (countryCode: string) => {
-  // Which products are on sale, their prices and stock: at most a minute old.
+  // Which products are on sale, their prices and stock: as old as the page
+  // may be, so a minute, or an hour on shared pages.
   const current = await everyPage(async (pageParam) => {
     const { response, nextPage } = await listProducts({
       countryCode,
